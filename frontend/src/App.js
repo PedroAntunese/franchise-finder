@@ -13,6 +13,8 @@ import Cadastro from "./pages/Cadastro.jsx";
 
 // Pós-login (Barbara)
 import Feed from "./pages/Feed.jsx";
+import Mensagens from "./pages/Mensagens.jsx";
+import Avisos from "./pages/Avisos.jsx";
 import EmConstrucao from "./pages/EmConstrucao.jsx";
 
 // Telas internas só abrem com sessão. Esconder a tela não protege os dados:
@@ -23,7 +25,7 @@ function Protegida({ children }) {
 }
 
 // Links que já aparecem nas telas, mas cujas páginas ainda não existem.
-const INTERNAS_EM_CONSTRUCAO = ["/rede", "/franquia", "/franquias", "/mensagens", "/avisos", "/perfil"];
+const INTERNAS_EM_CONSTRUCAO = ["/rede", "/franquia", "/franquias", "/perfil"];
 const PUBLICAS_EM_CONSTRUCAO = ["/sobre", "/ajuda", "/privacidade"];
 
 function App() {
@@ -37,6 +39,8 @@ function App() {
                 <Route path="/login-franqueador" element={<Navigate to="/login?perfil=franqueador" replace />} />
                 <Route path="/esqueci-senha" element={<EsqueciSenha />} />
                 <Route path="/feed" element={<Protegida><Feed /></Protegida>} />
+                <Route path="/mensagens" element={<Protegida><Mensagens /></Protegida>} />
+                <Route path="/avisos" element={<Protegida><Avisos /></Protegida>} />
 
                 {INTERNAS_EM_CONSTRUCAO.map(rota => (
                     <Route key={rota} path={rota} element={<Protegida><EmConstrucao /></Protegida>} />
