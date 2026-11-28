@@ -3,9 +3,6 @@ import AppHeader from "../components/AppHeader";
 import Icone from "../components/Icone";
 import "../styles/Avisos.css";
 
-// Avisos fixos por enquanto — a API ainda não tem notificações.
-// `destaque` é o trecho em negrito; `antes` e `depois` são o texto em volta dele.
-// `categoria` define em qual filtro o aviso aparece.
 const AVISOS_INICIAIS = [
   {
     id: 1,
@@ -74,7 +71,6 @@ export default function Avisos() {
 
   const naoLidos = avisos.filter((a) => !a.lido).length;
   const visiveis = avisos.filter(FILTROS.find((f) => f.id === filtro).mostra);
-  // Mantém a ordem dos grupos como aparecem na lista ("Hoje" antes de "Esta semana").
   const grupos = [...new Set(visiveis.map((a) => a.grupo))];
 
   function marcarComoLido(id) {

@@ -12,8 +12,6 @@ const MENU = [
   { id: "avisos", rotulo: "Avisos", rota: "/avisos", badge: 3 },
 ];
 
-// Cabeçalho azul das telas internas. `ativo` destaca o item do menu;
-// `children` é renderizado dentro da faixa azul, abaixo do menu.
 export default function AppHeader({ ativo, children }) {
   const usuario = obterUsuario();
 

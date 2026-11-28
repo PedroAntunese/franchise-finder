@@ -1,4 +1,3 @@
-// Ícones SVG simples usados nas telas internas (feed, franquia...)
 export default function Icone({ nome, tamanho = 20 }) {
   const props = {
     width: tamanho,

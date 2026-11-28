@@ -5,8 +5,6 @@ import { obterUsuario } from "../services/api";
 import { primeiroNome } from "../utils/usuario";
 import "../styles/Mensagens.css";
 
-// Conversas fixas por enquanto — a API ainda não tem mensagens.
-// `cor` é o fundo do avatar; sem cor, o avatar usa o azul claro padrão.
 function conversasIniciais(nomeUsuario) {
   return [
     {
@@ -73,7 +71,6 @@ function Avatar({ conversa }) {
 }
 
 export default function Mensagens() {
-  // A rota /mensagens é protegida em App.js, então aqui sempre existe um usuário salvo.
   const usuario = obterUsuario();
   const [conversas, setConversas] = useState(() =>
     conversasIniciais(primeiroNome(usuario.nome))
@@ -88,7 +85,6 @@ export default function Mensagens() {
     c.nome.toLowerCase().includes(busca.trim().toLowerCase())
   );
 
-  // Clicar numa conversa abre ela e zera as não lidas.
   function abrir(id) {
     setAtivaId(id);
     setConversas((lista) =>
@@ -96,7 +92,6 @@ export default function Mensagens() {
     );
   }
 
-  // Mantém a última mensagem visível.
   useEffect(() => {
     fimRef.current?.scrollIntoView({ block: "end" });
   }, [ativaId, ativa.mensagens.length]);

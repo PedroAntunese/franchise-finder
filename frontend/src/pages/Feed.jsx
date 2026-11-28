@@ -7,7 +7,6 @@ import { obterUsuario, encerrarSessao } from "../services/api";
 import { primeiroNome, iniciais, rotuloTipo } from "../utils/usuario";
 import "../styles/Feed.css";
 
-// Nome, e-mail e tipo vêm do login. O resto ainda é fixo: a API não tem esses dados.
 const perfilFixo = {
   cidade: "Sorocaba, SP",
   marcasSalvas: 12,
@@ -120,7 +119,6 @@ function Post({ post }) {
 
 export default function Feed() {
   const [aba, setAba] = useState("para-voce");
-  // A rota /feed é protegida em App.js, então aqui sempre existe um usuário salvo.
   const usuario = obterUsuario();
 
   return (
@@ -219,7 +217,6 @@ export default function Feed() {
             <nav>
               <Link to="/sobre">Sobre</Link> · <Link to="/ajuda">Ajuda</Link> ·{" "}
               <Link to="/privacidade">Privacidade</Link> ·{" "}
-              {/* Sair apaga o token do navegador; ele continua válido até expirar. */}
               <Link to="/" onClick={encerrarSessao}>Sair</Link>
             </nav>
             <p>Franchise Finder © {new Date().getFullYear()}</p>
