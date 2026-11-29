@@ -7,7 +7,8 @@ import errorHandler from './middlewares/errorHandler.js';
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+// Limite maior que o padrão (100 KB) porque os posts trazem até 5 fotos em base64.
+app.use(express.json({ limit: '15mb' }));
 app.use('/api', routes);
 app.use(naoEncontrada);
 app.use(errorHandler); // sempre por último
