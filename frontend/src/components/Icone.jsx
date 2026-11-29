@@ -114,6 +114,25 @@ export default function Icone({ nome, tamanho = 20 }) {
           <path d="M12 12c-3 0-6 4.5-6 6.5 0 1.5 1.2 2 2.5 2 1.4 0 2.2-.8 3.5-.8s2.1.8 3.5.8c1.3 0 2.5-.5 2.5-2 0-2-3-6.5-6-6.5z" />
         </svg>
       );
+    case "saude":
+      return (
+        <svg {...props}>
+          <path d="M3 12h4l2-5 4 10 2-5h6" />
+        </svg>
+      );
+    case "educacao":
+      return (
+        <svg {...props}>
+          <path d="M2 9l10-5 10 5-10 5z" />
+          <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" />
+        </svg>
+      );
+    case "ordenar":
+      return (
+        <svg {...props}>
+          <path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" />
+        </svg>
+      );
     case "estrela":
       return (
         <svg {...props}>
