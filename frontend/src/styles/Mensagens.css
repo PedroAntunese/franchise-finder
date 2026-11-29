@@ -1,0 +1,250 @@
+.msg-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.msg-caixa {
+  height: calc(100vh - 56px - 40px);
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  border-radius: 18px;
+}
+
+.msg-lista {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--fq-borda);
+}
+
+.msg-busca {
+  margin: 18px;
+  height: 42px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #c9cdd6;
+  border-radius: 8px;
+  color: var(--fq-cinza);
+}
+
+.msg-busca input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fq-texto);
+  font-size: 13px;
+}
+
+.msg-busca:focus-within {
+  border-color: var(--fq-azul);
+}
+
+.msg-lista ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  border-top: 1px solid var(--fq-borda);
+}
+
+.msg-item {
+  width: 100%;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.msg-item:hover {
+  background: #f6f8fc;
+}
+
+.msg-item.ativa {
+  background: #e8eefb;
+}
+
+.msg-item-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.msg-item-texto strong {
+  display: block;
+  color: var(--fq-azul-escuro);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.msg-item-texto small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+  color: var(--fq-cinza);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.msg-nao-lidas {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--fq-azul);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.msg-vazio {
+  padding: 18px;
+  color: var(--fq-cinza);
+  font-size: 12px;
+}
+
+.msg-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6ecfa;
+  color: var(--fq-azul);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.msg-avatar.escuro {
+  color: #ffffff;
+}
+
+.msg-conversa {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #f7f8fa;
+}
+
+.msg-topo {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--fq-borda);
+}
+
+.msg-topo div {
+  flex: 1;
+  min-width: 0;
+}
+
+.msg-topo strong {
+  display: block;
+  color: var(--fq-azul-escuro);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.msg-topo small {
+  color: var(--fq-cinza);
+  font-size: 12px;
+}
+
+.msg-mais {
+  padding: 4px;
+  border: none;
+  background: none;
+  color: var(--fq-texto);
+  cursor: pointer;
+}
+
+.msg-historico {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg-balao {
+  max-width: 70%;
+  margin: 0;
+  padding: 12px 14px;
+  align-self: flex-start;
+  border: 1px solid var(--fq-borda);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--fq-texto);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.msg-balao.minha {
+  align-self: flex-end;
+  border-color: var(--fq-azul);
+  background: var(--fq-azul);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.msg-envio {
+  padding: 18px;
+  display: flex;
+  gap: 10px;
+  background: #ffffff;
+  border-top: 1px solid var(--fq-borda);
+}
+
+.msg-envio input {
+  flex: 1;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #c9cdd6;
+  border-radius: 8px;
+  outline: none;
+  color: var(--fq-texto);
+  font-size: 13px;
+}
+
+.msg-envio input:focus {
+  border-color: var(--fq-azul);
+}
+
+.msg-envio .fq-btn {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .msg-caixa {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .msg-lista {
+    border-right: none;
+    border-bottom: 1px solid var(--fq-borda);
+  }
+
+  .msg-historico {
+    min-height: 320px;
+  }
+}

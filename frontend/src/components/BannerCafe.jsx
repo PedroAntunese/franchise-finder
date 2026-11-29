@@ -1,4 +1,3 @@
-// Ilustração da cafeteria usada como capa (placeholder até termos fotos reais)
 export default function BannerCafe({ className = "", altura = 158 }) {
   return (
     <svg

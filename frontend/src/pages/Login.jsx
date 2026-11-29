@@ -27,7 +27,7 @@ export default function Login() {
     setEnviando(true);
     try {
       await login({ ...valores, perfil: perfil.id });
-      navigate("/feed"); // por enquanto todos os perfis vão para o mesmo Feed
+      navigate("/feed");
     } catch (err) {
       setAviso(err.message);
       setEnviando(false);

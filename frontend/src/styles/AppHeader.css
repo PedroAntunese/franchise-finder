@@ -1,5 +1,3 @@
-/* Base das telas internas + cabeçalho azul (AppHeader) */
-
 .fq-page {
   --fq-azul: #0f3a8c;
   --fq-azul-escuro: #0b2c6e;
@@ -34,8 +32,6 @@
   border-radius: 14px;
   overflow: hidden;
 }
-
-/* Elementos compartilhados entre as telas internas */
 
 .fq-tag {
   padding: 3px 8px;
@@ -106,8 +102,6 @@
   color: var(--fq-azul);
   cursor: pointer;
 }
-
-/* Cabeçalho */
 
 .fq-header {
   background: linear-gradient(90deg, #13306e 0%, #1d4596 100%);
