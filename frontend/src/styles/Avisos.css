@@ -163,9 +163,57 @@
   font-size: 14px;
 }
 
+@media (max-width: 760px) {
+  .av-main {
+    padding: 20px 16px 24px;
+  }
+
+  /* Filtros numa faixa só, que rola para o lado em vez de quebrar em várias linhas. */
+  .av-filtros {
+    margin: 16px -16px 14px;
+    padding: 0 16px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .av-filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .av-filtros button {
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 560px) {
+  .av-main {
+    padding: 16px 0 24px;
+  }
+
   .av-cabecalho {
+    padding: 0 16px;
     flex-direction: column;
     align-items: flex-start;
+    gap: 6px;
+  }
+
+  .av-filtros {
+    margin: 14px 0 12px;
+  }
+
+  .av-lista {
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+
+  .av-lista h2 {
+    padding: 14px 16px 8px;
+  }
+
+  .av-item {
+    padding: 14px 16px;
+    gap: 12px;
   }
 }

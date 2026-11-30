@@ -61,3 +61,22 @@
     z-index: 1;
     pointer-events: none;
 }
+
+@media (max-width: 768px) {
+    .esqueci {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .esqueci .painel {
+        order: -1;
+        flex: none;
+        height: 140px;
+    }
+
+    .esqueci-form {
+        flex: none;
+        padding: 30px 20px;
+    }
+}

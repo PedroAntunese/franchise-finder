@@ -147,16 +147,43 @@
 
     .home {
         flex-direction: column;
+        height: auto;
+        min-height: 100vh;
     }
 
     .conteudo {
         padding: 30px 20px;
     }
 
+    .conteudo-interno h1 {
+        font-size: 24px;
+        margin: 0 0 8px;
+    }
+
+    .subtitulo {
+        margin-bottom: 24px;
+    }
+
     .painel {
         width: 100%;
         flex: none;
         height: 350px;
+    }
+
+    /* A marca vem primeiro no celular, como na abertura dos apps; os perfis ficam logo abaixo. */
+    .home .painel {
+        order: -1;
+        flex: none;
+        height: 240px;
+    }
+
+    .home .painel-frase p {
+        display: none;
+    }
+
+    .btn-ajuda-global {
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        left: 16px;
     }
 
     .painel-conteudo {
@@ -168,7 +195,8 @@
     }
 
     .painel-frase h1 {
-        font-size: 25px;
+        font-size: 24px;
+        margin-bottom: 0;
     }
 
 }
