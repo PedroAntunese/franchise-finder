@@ -1,0 +1,263 @@
+.config-pagina {
+  /* cores desta tela (definidas aqui pra não depender de nenhum CSS global) */
+  --azul-900: #0b2a6b;
+  --azul-800: #082d6d;
+  --azul-700: #0b3b8f;
+  --azul-100: #e8f0fd;
+  --texto: #4b5563;
+  --erro: #d32f2f;
+  --ok: #218838;
+  --fonte-corpo: "DM Sans", system-ui, sans-serif;
+
+  min-height: 100vh;
+  background: #f5f5f5;
+  font-family: var(--fonte-corpo);
+  color: var(--texto);
+}
+
+.config-corpo {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ---------- menu lateral ---------- */
+.config-menu,
+.config-card {
+  background: #fff;
+  border: 1px solid #e1e4ea;
+  border-radius: 20px;
+}
+
+.config-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+}
+
+.config-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  color: #4b5563;
+  font: 500 16px var(--fonte-corpo);
+  text-align: left;
+  cursor: pointer;
+}
+
+.config-menu-item svg {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.config-menu-item:hover {
+  background: #f3f6fc;
+}
+
+.config-menu-item.ativo {
+  background: var(--azul-100);
+  color: var(--azul-900);
+}
+
+/* ---------- cartão do conteúdo ---------- */
+.config-card {
+  padding: 24px;
+}
+
+.config-card h1 {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--azul-900);
+}
+
+.config-sub {
+  margin: 4px 0 20px;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+/* ---------- formulário ---------- */
+.config-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+/* ---------- campo (label + input + erro) ---------- */
+/* o erro ocupa um espaço reservado, então o formulário não "pula" quando ele aparece */
+.config-campo {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.config-campo label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.config-campo input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #c9ced6;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+.config-campo input:focus {
+  outline: none;
+  border-color: var(--azul-700);
+}
+
+.config-campo.invalido input {
+  border-color: var(--erro);
+}
+
+.config-campo input[readonly] {
+  cursor: default;
+}
+
+.config-campo-erro {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: var(--erro);
+  font-size: 12px;
+  line-height: 14px;
+}
+
+/* campo com botão dentro (Mostrar/Ocultar, Alterar) */
+.config-campo-acao {
+  position: relative;
+}
+
+.config-campo-acao input {
+  padding-right: 84px;
+}
+
+.config-campo-acao button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 8px;
+  background: none;
+  border: 0;
+  color: var(--azul-700);
+  font: 600 14px var(--fonte-corpo);
+  cursor: pointer;
+}
+
+.config-botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.config-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--azul-700);
+  font: 600 16px var(--fonte-corpo);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.config-btn-primario {
+  background: var(--azul-700);
+  color: #fff;
+}
+
+.config-btn-primario:hover {
+  background: var(--azul-800);
+}
+
+.config-btn-contorno {
+  background: #fff;
+  color: var(--azul-700);
+  font-weight: 500;
+}
+
+.config-btn-contorno:hover {
+  background: var(--azul-100);
+}
+
+.config-mensagem {
+  min-height: 22px;
+  margin-top: 12px;
+}
+
+.config-mensagem p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ok);
+}
+
+/* ---------- excluir conta ---------- */
+.config-perigo {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.config-excluir {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #b42318;
+  font: 500 16px var(--fonte-corpo);
+  cursor: pointer;
+}
+
+.config-excluir:hover {
+  text-decoration: underline;
+}
+
+.config-perigo p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 768px) {
+  .config-corpo {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .config-menu {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .config-menu-item {
+    white-space: nowrap;
+  }
+
+  .config-card {
+    padding: 18px;
+  }
+
+  .config-grade {
+    grid-template-columns: 1fr;
+  }
+}
