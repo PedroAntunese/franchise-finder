@@ -24,6 +24,13 @@ const pool = mysql.createPool({
   ...opcoesConexao,
   waitForConnections: true,
   connectionLimit: 10,
+  timezone: 'Z', // as datas que vêm do banco estão em UTC
+});
+
+// Cada conexão nova passa a falar em UTC, qualquer que seja o fuso do servidor MySQL.
+// Sem isso, uma API rodando no horário de Brasília lê as datas com 3 horas de diferença.
+pool.on('connection', (conexao) => {
+  conexao.query("SET time_zone = '+00:00'");
 });
 
 export async function testarConexao() {

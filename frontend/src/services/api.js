@@ -2,7 +2,7 @@
 import { respostaSimulada } from "./api_simulada";
 
 // O back-end roda em outra porta (3001), por isso a URL vem do frontend/.env.
-const URL_API = process.env.REACT_APP_API_URL || "http://localhost:3001/api";
+export const URL_API = process.env.REACT_APP_API_URL || "http://localhost:3001/api";
 // Enquanto o banco não está pronto, REACT_APP_SIMULAR_API=true responde sem chamar o servidor.
 const SIMULAR_API = process.env.REACT_APP_SIMULAR_API === "true";
 

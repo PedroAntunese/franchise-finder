@@ -1,62 +1,9 @@
 import React, { useState } from "react";
 import AppHeader from "../components/AppHeader";
 import Icone from "../components/Icone";
+import useListaSalva from "../hooks/useListaSalva";
+import { AVISOS, LIDOS_INICIAIS, LISTA_LIDOS } from "../data/avisos";
 import "../styles/Avisos.css";
-
-const AVISOS_INICIAIS = [
-  {
-    id: 1,
-    grupo: "Hoje",
-    categoria: "mensagens",
-    icone: "mensagens",
-    destaque: "Carla Mendes",
-    depois: " respondeu sua mensagem no Café Delícia.",
-    quando: "há 20 min",
-    lido: false,
-  },
-  {
-    id: 2,
-    grupo: "Hoje",
-    categoria: "marcas",
-    icone: "estrela",
-    antes: "Nova franquia ",
-    destaque: "92% compatível",
-    depois: " com o seu perfil: Café Delícia.",
-    quando: "há 2 h",
-    lido: false,
-  },
-  {
-    id: 3,
-    grupo: "Hoje",
-    categoria: "marcas",
-    icone: "curtir",
-    destaque: "PetMais",
-    depois: " curtiu seu comentário.",
-    quando: "há 5 h",
-    lido: false,
-  },
-  {
-    id: 4,
-    grupo: "Esta semana",
-    categoria: "marcas",
-    icone: "megafone",
-    destaque: "Barba Real",
-    depois: " publicou uma novidade.",
-    quando: "ontem",
-    lido: true,
-  },
-  {
-    id: 5,
-    grupo: "Esta semana",
-    categoria: "perfil",
-    icone: "olho",
-    antes: "Seu perfil teve ",
-    destaque: "32 visitas",
-    depois: " nesta semana.",
-    quando: "2 dias atrás",
-    lido: true,
-  },
-];
 
 const FILTROS = [
   { id: "todos", rotulo: "Todos", mostra: () => true },
@@ -66,7 +13,9 @@ const FILTROS = [
 ];
 
 export default function Avisos() {
-  const [avisos, setAvisos] = useState(AVISOS_INICIAIS);
+  // Os lidos ficam guardados: o sino do cabeçalho lê a mesma lista e atualiza junto.
+  const lidos = useListaSalva(LISTA_LIDOS, LIDOS_INICIAIS);
+  const avisos = AVISOS.map((a) => ({ ...a, lido: lidos.tem(a.id) }));
   const [filtro, setFiltro] = useState("todos");
 
   const naoLidos = avisos.filter((a) => !a.lido).length;
@@ -74,11 +23,11 @@ export default function Avisos() {
   const grupos = [...new Set(visiveis.map((a) => a.grupo))];
 
   function marcarComoLido(id) {
-    setAvisos((lista) => lista.map((a) => (a.id === id ? { ...a, lido: true } : a)));
+    if (!lidos.tem(id)) lidos.adicionar(id);
   }
 
   function marcarTodos() {
-    setAvisos((lista) => lista.map((a) => ({ ...a, lido: true })));
+    lidos.adicionar(...AVISOS.map((a) => a.id));
   }
 
   return (

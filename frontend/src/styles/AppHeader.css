@@ -104,8 +104,12 @@
 }
 
 .fq-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: linear-gradient(90deg, #13306e 0%, #1d4596 100%);
   color: #ffffff;
+  box-shadow: 0 1px 4px rgba(11, 44, 110, 0.25);
 }
 
 .fq-header-inner {
@@ -119,6 +123,11 @@
 }
 
 .fq-header-extra {
+  background: linear-gradient(90deg, #13306e 0%, #1d4596 100%);
+  color: #ffffff;
+}
+
+.fq-header-extra-inner {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 16px;

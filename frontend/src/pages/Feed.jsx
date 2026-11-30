@@ -1,44 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
-import BannerCafe from "../components/BannerCafe";
 import Icone from "../components/Icone";
+import PostFeed from "../components/PostFeed";
+import NovoPost from "../components/NovoPost";
+import useListaSalva from "../hooks/useListaSalva";
+import { LISTA_POSTS_SALVOS } from "../data/posts";
+import { LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
 import { obterUsuario, encerrarSessao } from "../services/api";
+import { listarPosts } from "../services/posts";
 import { primeiroNome, iniciais, rotuloTipo } from "../utils/usuario";
 import "../styles/Feed.css";
 
 const perfilFixo = {
   cidade: "Sorocaba, SP",
-  marcasSalvas: 12,
   visitas: 32,
   interesse: { segmentos: "Alimentação e Pets", faixa: "R$ 80 a 150 mil" },
 };
-
-const posts = [
-  {
-    id: 1,
-    marca: "Café Delícia",
-    logo: "Café",
-    tempo: "2h",
-    local: "Sorocaba, Av.SP",
-    numeros: [
-      { rotulo: "Investimento", valor: "R$ 95 mil" },
-      { rotulo: "Retorno", valor: "18 a 24 meses" },
-      { rotulo: "Unidades", valor: "142" },
-    ],
-    curtidas: 48,
-    comentarios: 6,
-    texto:
-      "Estamos abrindo novas unidades no interior de São Paulo. Conheça o modelo de negócio e converse com quem já opera.",
-    rota: "/franquia",
-  },
-];
 
 const emAlta = [
   { nome: "Pão Dourado", segmento: "Alimentação", icone: "alimentacao" },
   { nome: "Barba Real", segmento: "Beleza", icone: "beleza" },
   { nome: "PetMais", segmento: "Pets", icone: "pets" },
 ];
+
+// Só quem tem marca ou unidade publica. O back-end confere a mesma regra.
+const TIPOS_QUE_PUBLICAM = ["franqueador", "franqueado"];
 
 function saudacao() {
   const hora = new Date().getHours();
@@ -47,79 +34,21 @@ function saudacao() {
   return "Boa noite";
 }
 
-function Post({ post }) {
-  const [curtido, setCurtido] = useState(false);
-  const [salvo, setSalvo] = useState(false);
-
-  return (
-    <article className="fd-card fq-card">
-      <header className="fd-post-topo">
-        <div className="fd-post-logo">{post.logo}</div>
-        <div className="fd-post-info">
-          <div className="fd-post-nome">
-            <strong>{post.marca}</strong>
-            <span className="fq-tag">Franqueador</span>
-          </div>
-          <small>
-            {post.tempo} · {post.local}
-          </small>
-        </div>
-        <button type="button" className="fd-icone-btn" aria-label="Mais opções">
-          <Icone nome="mais" />
-        </button>
-      </header>
-
-      <BannerCafe altura={172} />
-
-      <dl className="fd-numeros">
-        {post.numeros.map((n) => (
-          <div key={n.rotulo}>
-            <dt>{n.rotulo}</dt>
-            <dd>{n.valor}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="fd-interacoes">
-        <button
-          type="button"
-          className={`fd-icone-btn${curtido ? " curtido" : ""}`}
-          aria-pressed={curtido}
-          aria-label="Curtir"
-          onClick={() => setCurtido(!curtido)}
-        >
-          <Icone nome="curtir" />
-          {post.curtidas + (curtido ? 1 : 0)}
-        </button>
-        <button type="button" className="fd-icone-btn" aria-label="Comentários">
-          <Icone nome="comentar" />
-          {post.comentarios}
-        </button>
-        <button
-          type="button"
-          className={`fd-icone-btn${salvo ? " salvo" : ""}`}
-          aria-pressed={salvo}
-          aria-label="Salvar"
-          onClick={() => setSalvo(!salvo)}
-        >
-          <Icone nome="salvar" />
-        </button>
-      </div>
-
-      <p className="fd-texto">{post.texto}</p>
-
-      <div className="fd-rodape-post">
-        <Link to={post.rota} className="fd-btn-detalhes">
-          Ver Detalhes
-        </Link>
-      </div>
-    </article>
-  );
-}
-
 export default function Feed() {
   const [aba, setAba] = useState("para-voce");
   const usuario = obterUsuario();
+  const postsSalvos = useListaSalva(LISTA_POSTS_SALVOS);
+  const franquiasSalvas = useListaSalva(LISTA_FRANQUIAS_SALVAS);
+  const [posts, setPosts] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    listarPosts()
+      .then(setPosts)
+      .catch((e) => setErro(e.message))
+      .finally(() => setCarregando(false));
+  }, []);
 
   return (
     <div className="fq-page">
@@ -169,7 +98,7 @@ export default function Feed() {
               <dl className="fd-perfil-numeros">
                 <div>
                   <dt>Marcas salvas</dt>
-                  <dd>{perfilFixo.marcasSalvas}</dd>
+                  <dd>{franquiasSalvas.ids.length}</dd>
                 </div>
                 <div>
                   <dt>Visitas</dt>
@@ -187,8 +116,23 @@ export default function Feed() {
         </aside>
 
         <section className="fd-feed" aria-label="Publicações">
+          {TIPOS_QUE_PUBLICAM.includes(usuario.tipo) && (
+            <NovoPost usuario={usuario} aoPublicar={(novo) => setPosts([novo, ...posts])} />
+          )}
+
+          {carregando && <p className="fd-aviso">Carregando publicações...</p>}
+          {erro && <p className="fd-aviso" role="alert">{erro}</p>}
+          {!carregando && !erro && posts.length === 0 && (
+            <p className="fd-aviso">Ainda não há publicações.</p>
+          )}
+
           {posts.map((post) => (
-            <Post key={post.id} post={post} />
+            <PostFeed
+              key={post.id}
+              post={post}
+              salvo={postsSalvos.tem(post.id)}
+              aoSalvar={() => postsSalvos.alternar(post.id)}
+            />
           ))}
         </section>
 

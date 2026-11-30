@@ -98,7 +98,7 @@ cd backend
 npm run migrate
 ```
 
-Num banco vazio, isso cria as tabelas `usuarios`, `franqueadores` e `franqueados`. O Knex registra na tabela `knex_migrations` o que já rodou em cada banco, então rodar de novo só aplica as migrations novas.
+Num banco vazio, isso cria as tabelas `usuarios`, `franqueadores`, `franqueados`, `posts`, `post_imagens`, `post_curtidas` e `post_comentarios`. O Knex registra na tabela `knex_migrations` o que já rodou em cada banco, então rodar de novo só aplica as migrations novas.
 
 | Comando | O que faz |
 |---|---|
@@ -159,6 +159,13 @@ Todos os endpoints ficam sob `http://localhost:3001/api`.
 | `GET` | `/usuarios/:id` | Sim | Busca um usuário pelo id. |
 | `PUT` | `/usuarios/:id` | Sim, só a própria conta | Atualiza nome e e-mail. |
 | `DELETE` | `/usuarios/:id` | Sim, só a própria conta | Remove a conta. |
+| `GET` | `/posts` | Sim | Lista os 50 posts mais recentes do Feed. |
+| `POST` | `/posts` | Sim, só `franqueador` e `franqueado` | Publica um post (veja abaixo). |
+| `GET` | `/posts/imagens/:id` | Não | Devolve o arquivo de uma foto de post, para usar no `<img src>`. |
+| `PUT` | `/posts/:id/curtida` | Sim | Curte o post. Curtir de novo não soma. Devolve `{ curtiu, curtidas }`. |
+| `DELETE` | `/posts/:id/curtida` | Sim | Tira a curtida. Devolve `{ curtiu, curtidas }`. |
+| `GET` | `/posts/:id/comentarios` | Sim | Lista os comentários do post, do mais antigo para o mais novo. |
+| `POST` | `/posts/:id/comentarios` | Sim | Comenta no post: `{ "texto": "..." }`, até 1000 caracteres. |
 
 ### O que o cadastro espera
 
@@ -171,6 +178,14 @@ Todo cadastro envia `tipo`, `nome`, `email` e `senha` (mínimo de 8 caracteres).
 | `investidor` | nenhum | só `usuarios` |
 
 As regras ficam em `backend/src/services/auth.service.js` e as gravações, em `backend/src/repositories/usuario.repository.js`. Para pedir um campo novo no cadastro, mude os dois arquivos e crie uma migration para a coluna.
+
+### Posts do Feed
+
+O `POST /posts` recebe `{ "legenda": "texto", "imagens": ["data:image/jpeg;base64,..."] }`. É preciso mandar a legenda, as fotos ou os dois. O limite é de 5 fotos, 2 MB por foto e 2000 caracteres na legenda (regras em `backend/src/services/post.service.js`).
+
+Antes de enviar, o front diminui cada foto para no máximo 1280 px e converte para JPEG (`frontend/src/utils/imagem.js`), o que deixa cada uma com uns 200 KB. As fotos ficam gravadas no banco, na tabela `post_imagens`, e a lista de posts traz só o endereço de cada foto (`/posts/imagens/:id`). Essa rota não pede token porque o `<img>` do navegador não consegue enviá-lo; quem tiver o endereço vê a foto.
+
+Cada post da lista vem com `curtidas`, `comentarios` (os totais) e `curtiu` (se quem está vendo já curtiu). Qualquer usuário logado, inclusive o investidor, pode curtir e comentar.
 
 Nas rotas autenticadas, envie o token no cabeçalho `Authorization: Bearer <token>`. Todo erro volta como JSON no formato `{ "erro": "mensagem" }`, inclusive rota inexistente (404).
 
@@ -189,7 +204,7 @@ Nas rotas autenticadas, envie o token no cabeçalho `Authorization: Bearer <toke
 
 Cada pull request e cada push na `main` rodam o workflow `.github/workflows/ci.yml` no GitHub Actions:
 
-- **Backend:** instala as dependências, verifica o código e roda `npm run migrate` num MySQL vazio criado só para o teste, conferindo que as tabelas `usuarios`, `franqueadores` e `franqueados` existem no final.
+- **Backend:** instala as dependências, verifica o código e roda `npm run migrate` num MySQL vazio criado só para o teste, conferindo que as tabelas `usuarios`, `franqueadores`, `franqueados`, `posts`, `post_imagens`, `post_curtidas` e `post_comentarios` existem no final.
 - **Frontend:** instala as dependências, roda os testes e gera o build de produção.
 
 O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o resultado aparece no pull request e na aba **Actions** do repositório.
@@ -231,7 +246,11 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/utils/validacao.js`, `validacaoFranquia.js` e `mascaras.js`: validação e máscaras (CPF, CNPJ, CEP) dos formulários.
 - `src/components/Assets/`: imagens usadas nas telas de entrada.
 - `src/components/AppHeader.jsx`, `BannerCafe.jsx`, `Icone.jsx`: componentes compartilhados das telas pós-login.
-- `src/pages/Feed.jsx`: tela inicial depois do login.
+- `src/pages/Feed.jsx`: tela inicial depois do login. Lista os posts e, para franqueadores e franqueados, mostra o `NovoPost`.
+- `src/components/NovoPost.jsx` e `PostFeed.jsx`: caixa "No que você está pensando?" para publicar e o cartão de cada post, com curtir e comentar.
+- `src/components/ComentariosPost.jsx`: comentários de um post, abertos pelo botão de comentar.
+- `src/components/VisualizadorDeFoto.jsx`: janela que mostra a foto ampliada por cima do Feed.
+- `src/services/posts.js`: chamadas da API de posts, curtidas e comentários.
 - `src/pages/EmConstrucao.jsx`: tela provisória dos links que ainda não têm página, e da página não encontrada.
 - `src/services/api.js`: `requisicao()` faz o `fetch`, envia JSON e o token. Também guarda e apaga a sessão no `localStorage`.
 - `src/services/api_simulada.js`: respostas falsas usadas quando `REACT_APP_SIMULAR_API=true`.

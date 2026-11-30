@@ -1,0 +1,81 @@
+.sv-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+.sv-main h1 {
+  margin: 0;
+  color: var(--fq-azul-escuro);
+  font-size: 26px;
+}
+
+.sv-subtitulo {
+  margin: 4px 0 0;
+  color: var(--fq-cinza);
+  font-size: 15px;
+}
+
+.sv-abas {
+  margin: 22px 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sv-abas button {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid #c9cdd6;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--fq-texto);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.sv-abas button:hover {
+  background: #f3f6fd;
+}
+
+.sv-abas button.ativo {
+  border-color: var(--fq-azul);
+  background: var(--fq-azul);
+  color: #ffffff;
+}
+
+.sv-total {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: #e6ecfa;
+  color: var(--fq-azul);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.sv-posts {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sv-vazio {
+  padding: 32px 0;
+  color: var(--fq-cinza);
+  font-size: 15px;
+  text-align: center;
+}
+
+.sv-vazio a {
+  color: var(--fq-azul);
+  text-decoration: underline;
+}

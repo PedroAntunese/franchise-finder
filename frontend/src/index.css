@@ -1,5 +1,11 @@
 * {
   box-sizing: border-box;
+}
+
+/* Só na raiz: em "*" o Chrome trava a rolagem da página com o mouse sobre
+   qualquer elemento com overflow: hidden (cards de franquia, posts do feed). */
+html,
+body {
   overscroll-behavior: none;
 }
 
