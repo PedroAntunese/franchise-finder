@@ -27,7 +27,7 @@ export default function Login() {
     setEnviando(true);
     try {
       await login({ ...valores, perfil: perfil.id });
-      navigate("/"); // trocar pela home de cada perfil quando existir
+      navigate("/feed");
     } catch (err) {
       setAviso(err.message);
       setEnviando(false);
@@ -49,7 +49,7 @@ export default function Login() {
           value={valores.senha} onChange={mudar} erro={erros.senha} />
         <div className="linha">
           <label className="lembrar"><input type="checkbox" /> Manter conectado</label>
-          <a href="#recuperar">Esqueci a senha</a>
+          <Link to={`/esqueci-senha?perfil=${perfil.id}`}>Esqueci a senha</Link>
         </div>
         <button className="btn btn-primario btn-bloco" type="submit" disabled={enviando}>
           {enviando ? "Entrando..." : "Entrar"}

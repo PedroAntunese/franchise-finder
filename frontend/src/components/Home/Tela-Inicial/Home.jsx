@@ -29,13 +29,15 @@ function Home() {
                     titulo="Franqueador"
                     descricao="Divulgue sua marca, encontre candidatos e acompanhe sua rede de unidades."
                     icone={<FaRegBuilding />}
-                    onEntrar={() => navigate("/login-franqueador")}
+                    onEntrar={() => navigate("/login?perfil=franqueador")}
+                    onCriar={() => navigate("/cadastro?perfil=franqueador")}
                     />
 
                 <CardPerfil
                     titulo="Franqueado"
                     descricao="Conecte-se à rede, acesse novidades e troque experiências com outras unidades."
                     icone={<FiHome />}
+                    onEntrar={() => navigate("/login?perfil=franqueado")}
                     semCadastro
                     />
 
@@ -43,6 +45,8 @@ function Home() {
                     titulo="Investidor"
                     descricao="Explore marcas e conteúdos da comunidade e conheça o universo das franquias"
                     icone={<FaRegUser />}
+                    onEntrar={() => navigate("/login?perfil=investidor")}
+                    onCriar={() => navigate("/cadastro?perfil=investidor")}
                     />
 
             </div>
@@ -114,10 +118,9 @@ function Home() {
 
                         <h2>Qual perfil escolher?</h2>
 
-                        <p> Luis é viado</p>
-                        <p> sdhishdjaijudaidsjp</p>
-                        <p> sdhishdjaijudaidsjp</p>
-                        <p> sdhishdjaijudaidsjp</p>
+                        <p><strong>Franqueador:</strong> você é dono de uma marca e quer divulgar a franquia e encontrar novos franqueados.</p>
+                        <p><strong>Franqueado:</strong> você já opera uma unidade e quer se conectar à rede da sua marca.</p>
+                        <p><strong>Investidor:</strong> você está procurando uma franquia para investir e quer conhecer as marcas.</p>
 
                     </div>
 

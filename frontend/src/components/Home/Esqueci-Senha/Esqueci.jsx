@@ -1,19 +1,20 @@
+import "../Login/Login.css"; // .mensagem-erro, .mensagem-sucesso e .cadastre-se vêm daqui
 import "./Esqueci.css";
 import logo from "../../Assets/img-ff-tela1.png";
 import logoMarca from "../../Assets/logo-ff.png";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import usePerfil from "../../../hooks/usePerfil";
 
 
 function EsqueciSenha() {
     const [email, setEmail] = useState("");
     const [erro, setErro] = useState("");
     const [enviado, setEnviado] = useState(false);
+    // Volta para o login do mesmo perfil de onde a pessoa veio (?perfil=...).
+    const perfil = usePerfil();
 
     function handleEnviar(e) {
-        console.log("Email: " + email)
-        
-    
-
         e.preventDefault();
 
         setErro("");
@@ -30,6 +31,7 @@ function EsqueciSenha() {
             return;
         }
 
+        // TODO: o back-end ainda não tem rota de recuperação de senha nem envio de e-mail.
         setEnviado(true);
     }
     return(
@@ -59,6 +61,8 @@ function EsqueciSenha() {
                     {erro && <p className="mensagem-erro">{erro}</p>}
                     {enviado && <p className="mensagem-sucesso">Enviamos um link para seu email. Confira sua caixa de entrada.</p>}
                 </div>
+
+                <p>Lembrou a senha? <Link className="cadastre-se" to={"/login?perfil=" + perfil.id}>Voltar para o login</Link></p>
 
                 </div>
             </section>

@@ -9,8 +9,8 @@ export const PERFIS = {
     descricao: "Conecte-se à rede, acesse novidades e troque experiências com outras unidades.",
     extra: "Nome da unidade ou franquia",
   },
-  convidado: {
-    nome: "Convidado",
+  investidor: {
+    nome: "Investidor",
     descricao: "Explore marcas e conteúdos da comunidade e conheça o universo das franquias.",
     extra: null,
   },

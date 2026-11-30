@@ -1,0 +1,68 @@
+// Respostas falsas usadas enquanto o banco de dados não está pronto.
+// Liga com REACT_APP_SIMULAR_API=true no frontend/.env. Nada aqui é gravado.
+// O formato imita o do back-end, assim as telas não mudam quando a API real entrar.
+
+// Posts e comentários do modo simulado. Somem ao recarregar a página.
+const postsSimulados = [];
+const comentariosSimulados = {}; // { idDoPost: [comentários] }
+
+function usuarioLogado() {
+    return JSON.parse(localStorage.getItem("franchise_usuario"));
+}
+
+export async function respostaSimulada(url, metodo, dados) {
+    if (url === "/auth/login" && metodo === "POST") {
+        return {
+            token: "token-simulado",
+            usuario: { id: 1, nome: "Usuário Teste", email: dados.email, tipo: "franqueador" }
+        };
+    }
+    if (url === "/auth/cadastro" && metodo === "POST") {
+        return { id: 1, nome: dados.nome, email: dados.email, tipo: dados.tipo };
+    }
+    if (url === "/posts" && metodo === "GET") {
+        return [...postsSimulados];
+    }
+    if (url === "/posts" && metodo === "POST") {
+        const usuario = usuarioLogado();
+        const post = {
+            id: postsSimulados.length + 1,
+            legenda: dados.legenda.trim(),
+            criadoEm: new Date().toISOString(),
+            autor: { id: usuario.id, nome: usuario.nome, tipo: usuario.tipo },
+            imagens: dados.imagens, // aqui a foto fica como data URL, sem passar por servidor
+            curtidas: 0,
+            comentarios: 0,
+            curtiu: false,
+        };
+        postsSimulados.unshift(post);
+        return post;
+    }
+
+    // /posts/7/curtida e /posts/7/comentarios
+    const [, idDoPost, acao] = url.match(/^\/posts\/(\d+)\/(curtida|comentarios)$/) || [];
+    const post = postsSimulados.find((p) => p.id === Number(idDoPost));
+    if (post && acao === "curtida") {
+        const curtiu = metodo === "PUT";
+        if (curtiu !== post.curtiu) post.curtidas += curtiu ? 1 : -1;
+        post.curtiu = curtiu;
+        return { curtiu, curtidas: post.curtidas };
+    }
+    if (post && acao === "comentarios") {
+        const lista = comentariosSimulados[post.id] || [];
+        comentariosSimulados[post.id] = lista;
+        if (metodo === "GET") return [...lista];
+
+        const usuario = usuarioLogado();
+        const comentario = {
+            id: lista.length + 1,
+            texto: dados.texto.trim(),
+            criadoEm: new Date().toISOString(),
+            autor: { id: usuario.id, nome: usuario.nome, tipo: usuario.tipo },
+        };
+        lista.push(comentario);
+        post.comentarios = lista.length;
+        return comentario;
+    }
+    throw new Error("A rota " + metodo + " " + url + " ainda não existe no modo simulado.");
+}

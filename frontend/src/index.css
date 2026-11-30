@@ -1,5 +1,11 @@
 * {
   box-sizing: border-box;
+}
+
+/* Só na raiz: em "*" o Chrome trava a rolagem da página com o mouse sobre
+   qualquer elemento com overflow: hidden (cards de franquia, posts do feed). */
+html,
+body {
   overscroll-behavior: none;
 }
 
@@ -10,4 +16,16 @@ body {
 
 #root {
   min-height: 100vh;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* O Safari do iPhone dá zoom na página ao focar um campo com fonte menor que 16px. */
+@media (max-width: 760px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
