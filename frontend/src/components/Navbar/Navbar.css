@@ -1,0 +1,154 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 72px;
+  padding: 0 24px;
+  background: linear-gradient(180deg, #1f4a9c 0%, #0e2257 100%);
+  color: #fff;
+  font-family: var(--fonte-corpo, "DM Sans", system-ui, sans-serif);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navbar-logo-azul {
+  color: #6db6ff;
+}
+
+.navbar-busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 180px;
+  height: 40px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: #dbe7ff;
+}
+
+.navbar-busca svg {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.navbar-busca input {
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font: 500 15px var(--fonte-corpo, "DM Sans", system-ui, sans-serif);
+}
+
+.navbar-busca input::placeholder {
+  color: #dbe7ff;
+}
+
+.navbar-itens {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.navbar-item,
+.navbar-eu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #b8cdf5;
+  font: 500 14px var(--fonte-corpo, "DM Sans", system-ui, sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.navbar-item svg {
+  font-size: 24px;
+}
+
+.navbar-item:hover,
+.navbar-eu:hover {
+  color: #fff;
+}
+
+.navbar-item.ativo,
+.navbar-eu.ativo {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.navbar-contador {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  min-width: 18px;
+  padding: 0 5px;
+  background: #e5484d;
+  color: #fff;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.navbar-divisor {
+  width: 1px;
+  height: 36px;
+  background: #3b5ea8;
+}
+
+.navbar-eu {
+  padding: 6px 8px;
+}
+
+.navbar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #dbe7fb;
+  color: #0b2a6b;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .navbar-busca {
+    display: none;
+  }
+
+  .navbar-logo span {
+    display: none; /* no celular fica só o ícone da marca */
+  }
+
+  .navbar-item {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
