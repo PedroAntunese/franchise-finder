@@ -230,8 +230,76 @@
   }
 }
 
+@media (max-width: 760px) {
+  .fr-main {
+    padding: 20px 16px 24px;
+  }
+
+  .fr-main h1 {
+    font-size: 22px;
+  }
+
+  .fr-subtitulo {
+    font-size: 14px;
+  }
+
+  .fr-barra {
+    margin: 16px 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  /* Filtros numa faixa só, que rola para o lado e vai até a borda da tela. */
+  .fr-filtros {
+    margin: 0 -16px;
+    padding: 0 16px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .fr-filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fr-filtros button,
+  .fr-ordem {
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .fr-ordem {
+    align-self: flex-start;
+  }
+
+  .fr-grade {
+    gap: 16px;
+  }
+
+  .fr-mais button {
+    width: 100%;
+  }
+}
+
 @media (max-width: 600px) {
   .fr-grade {
     grid-template-columns: 1fr;
+  }
+
+  .fr-capa {
+    height: 120px;
+  }
+
+  .fr-corpo {
+    padding: 16px 18px 18px;
+  }
+
+  .fr-corpo h2 {
+    font-size: 18px;
   }
 }

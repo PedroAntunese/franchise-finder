@@ -79,3 +79,38 @@
   color: var(--fq-azul);
   text-decoration: underline;
 }
+
+@media (max-width: 760px) {
+  .sv-main {
+    padding: 20px 16px 24px;
+  }
+
+  .sv-main h1 {
+    font-size: 22px;
+  }
+
+  .sv-subtitulo {
+    font-size: 14px;
+  }
+
+  .sv-abas {
+    margin: 16px 0;
+  }
+
+  .sv-abas button {
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .sv-posts {
+    max-width: 560px;
+    gap: 10px;
+  }
+}
+
+/* Os posts salvos vão de ponta a ponta, iguais aos do Feed. */
+@media (max-width: 560px) {
+  .sv-posts {
+    margin: 0 -16px;
+  }
+}

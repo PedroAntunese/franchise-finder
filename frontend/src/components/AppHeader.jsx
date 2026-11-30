@@ -29,7 +29,7 @@ export default function AppHeader({ ativo, children }) {
         <div className="fq-header-inner">
           <Link to="/feed" className="fq-logo">
             <span className="fq-logo-star" aria-hidden="true">✦</span>
-            <span>
+            <span className="fq-logo-texto">
               Franchise<em>Finder</em>
             </span>
           </Link>
@@ -38,6 +38,11 @@ export default function AppHeader({ ativo, children }) {
             <Icone nome="busca" tamanho={16} />
             <input type="search" placeholder="Buscar marcas" aria-label="Buscar marcas" />
           </label>
+
+          {/* No celular o "Eu" sobe para o topo e o menu vira a barra fixa embaixo, como nos apps de rede social. */}
+          <Link to="/perfil" className="fq-eu-topo" aria-label="Meu perfil">
+            <span className="fq-avatar-mini">{usuario ? iniciais(usuario.nome) : ""}</span>
+          </Link>
 
           <nav className="fq-nav">
             {menu.map((item) => (
@@ -60,7 +65,7 @@ export default function AppHeader({ ativo, children }) {
 
             <span className="fq-nav-divider" aria-hidden="true" />
 
-            <Link to="/perfil" className="fq-nav-item">
+            <Link to="/perfil" className="fq-nav-item fq-nav-eu">
               <span className="fq-avatar-mini">{usuario ? iniciais(usuario.nome) : ""}</span>
               Eu
             </Link>

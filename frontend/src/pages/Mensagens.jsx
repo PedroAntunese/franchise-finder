@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import Icone from "../components/Icone";
 import { obterUsuario } from "../services/api";
@@ -75,26 +76,37 @@ export default function Mensagens() {
   const [conversas, setConversas] = useState(() =>
     conversasIniciais(primeiroNome(usuario.nome))
   );
-  const [ativaId, setAtivaId] = useState(conversas[0].id);
+  // A conversa aberta fica na URL (?conversa=id): no celular, o "voltar" do aparelho fecha a conversa e volta para a lista.
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [busca, setBusca] = useState("");
   const [rascunho, setRascunho] = useState("");
   const fimRef = useRef(null);
 
-  const ativa = conversas.find((c) => c.id === ativaId);
+  const ativa = conversas.find((c) => c.id === params.get("conversa")) || conversas[0];
+  const ativaId = ativa.id;
+  const conversaAberta = params.has("conversa");
   const filtradas = conversas.filter((c) =>
     c.nome.toLowerCase().includes(busca.trim().toLowerCase())
   );
 
   function abrir(id) {
-    setAtivaId(id);
+    if (params.get("conversa") !== id) setParams({ conversa: id }, { state: { daLista: true } });
     setConversas((lista) =>
       lista.map((c) => (c.id === id && c.naoLidas ? { ...c, naoLidas: 0 } : c))
     );
   }
 
+  // Quem chegou por um link direto para a conversa não tem a lista no histórico para onde voltar.
+  function voltarParaLista() {
+    if (location.state?.daLista) navigate(-1);
+    else setParams({}, { replace: true });
+  }
+
   useEffect(() => {
     fimRef.current?.scrollIntoView({ block: "end" });
-  }, [ativaId, ativa.mensagens.length]);
+  }, [ativaId, ativa.mensagens.length, conversaAberta]);
 
   function enviar(evento) {
     evento.preventDefault();
@@ -116,7 +128,7 @@ export default function Mensagens() {
       <AppHeader ativo="mensagens" />
 
       <main className="msg-main">
-        <div className="fq-card msg-caixa">
+        <div className={`fq-card msg-caixa${conversaAberta ? " conversa-aberta" : ""}`}>
           <aside className="msg-lista">
             <label className="msg-busca">
               <Icone nome="busca" tamanho={16} />
@@ -161,6 +173,14 @@ export default function Mensagens() {
 
           <section className="msg-conversa" aria-label={`Conversa com ${ativa.nome}`}>
             <header className="msg-topo">
+              <button
+                type="button"
+                className="msg-voltar"
+                aria-label="Voltar para as conversas"
+                onClick={voltarParaLista}
+              >
+                <Icone nome="voltar" />
+              </button>
               <Avatar conversa={ativa} />
               <div>
                 <strong>

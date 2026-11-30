@@ -153,6 +153,12 @@ export default function Icone({ nome, tamanho = 20 }) {
           <circle cx="12" cy="12" r="3" />
         </svg>
       );
+    case "voltar":
+      return (
+        <svg {...props}>
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      );
     default:
       return null;
   }

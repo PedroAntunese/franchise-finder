@@ -236,6 +236,7 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 ### `frontend/`
 
 - `public/index.html`: documento HTML raiz.
+- `public/favicon.png`: ícone da aba do navegador (cópia de `src/components/Assets/logo-ff.png`).
 - `src/index.js`: ponto de entrada que monta a aplicação React.
 - `src/App.js`: componente raiz e rotas.
 - `src/components/Home/`: Tela-Inicial (escolha de perfil) e Esqueci-Senha, cada uma com seu CSS. A pasta `Login/` não é mais usada como tela; o `Login.css` dela ainda é importado pelo Esqueci-Senha.

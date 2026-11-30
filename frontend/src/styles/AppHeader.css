@@ -262,3 +262,85 @@
     gap: 0;
   }
 }
+
+.fq-eu-topo {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* Espaço para a barra de navegação fixa no rodapé não cobrir o fim da página. */
+  .fq-page {
+    padding-bottom: calc(57px + env(safe-area-inset-bottom));
+  }
+
+  .fq-header-inner {
+    height: 52px;
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .fq-logo-texto {
+    display: none;
+  }
+
+  .fq-search {
+    display: flex;
+    flex: 1;
+    width: auto;
+    height: 36px;
+  }
+
+  .fq-eu-topo {
+    display: flex;
+  }
+
+  .fq-eu-topo .fq-avatar-mini {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .fq-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    gap: 0;
+    background: #ffffff;
+    border-top: 1px solid var(--fq-borda);
+    box-shadow: 0 -2px 8px rgba(11, 44, 110, 0.08);
+  }
+
+  .fq-nav-item {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    padding: 0 2px;
+    gap: 3px;
+    color: var(--fq-cinza);
+    font-size: 10px;
+    border-bottom: none;
+    border-top: 2px solid transparent;
+  }
+
+  .fq-nav-item:hover {
+    color: var(--fq-azul);
+  }
+
+  .fq-nav-item.ativo {
+    color: var(--fq-azul);
+    border-top-color: var(--fq-azul);
+  }
+
+  .fq-badge {
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+
+  .fq-nav-divider,
+  .fq-nav-eu {
+    display: none;
+  }
+}

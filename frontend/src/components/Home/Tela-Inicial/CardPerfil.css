@@ -73,3 +73,36 @@
     color: #0b3b8f;
     font-size: 28px;
 }
+
+/* Em tela estreita os botões descem para uma linha própria, ocupando a largura do card. */
+@media (max-width: 600px) {
+    .card {
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 18px;
+        margin-bottom: 16px;
+    }
+
+    .card-icone {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .card-texto {
+        min-width: 0;
+        max-width: none;
+    }
+
+    .card-botao {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .card-botao-entrar,
+    .card-botao-criar {
+        flex: 1;
+        width: auto;
+        height: 44px;
+    }
+}
