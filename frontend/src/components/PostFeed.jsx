@@ -54,15 +54,6 @@ export default function PostFeed({ post, salvo, aoSalvar }) {
             <time dateTime={post.criadoEm}>{tempoDesde(post.criadoEm)}</time>
           </small>
         </div>
-        <button
-          type="button"
-          className={`fd-icone-btn${salvo ? " salvo" : ""}`}
-          aria-pressed={salvo}
-          aria-label={salvo ? "Remover das salvas" : "Salvar"}
-          onClick={aoSalvar}
-        >
-          <Icone nome="salvar" />
-        </button>
       </header>
 
       {post.legenda && <p className="fd-texto">{post.legenda}</p>}
@@ -98,6 +89,15 @@ export default function PostFeed({ post, salvo, aoSalvar }) {
         >
           <Icone nome="comentar" />
           {totalComentarios}
+        </button>
+        <button
+          type="button"
+          className={`fd-icone-btn fd-salvar${salvo ? " salvo" : ""}`}
+          aria-pressed={salvo}
+          aria-label={salvo ? "Remover das salvas" : "Salvar"}
+          onClick={aoSalvar}
+        >
+          <Icone nome="salvar" />
         </button>
       </div>
 

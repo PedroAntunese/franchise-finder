@@ -6,19 +6,17 @@ import useListaSalva from "../hooks/useListaSalva";
 import { AVISOS, LIDOS_INICIAIS, LISTA_LIDOS } from "../data/avisos";
 import "../styles/AppHeader.css";
 
-// "so" limita o item a alguns perfis: investidor não tem rede, só marcas salvas.
+// O mesmo menu para todos os perfis.
 const MENU = [
   { id: "inicio", rotulo: "Início", rota: "/feed" },
-  { id: "rede", rotulo: "Rede", rota: "/rede", so: ["franqueador", "franqueado"] },
   { id: "franquias", rotulo: "Franquias", rota: "/franquias" },
-  { id: "salvas", rotulo: "Salvas", rota: "/salvas", icone: "salvar", so: ["investidor"] },
+  { id: "salvas", rotulo: "Salvas", rota: "/salvas", icone: "salvar" },
   { id: "mensagens", rotulo: "Mensagens", rota: "/mensagens" },
-  { id: "avisos", rotulo: "Avisos", rota: "/avisos" },
+  { id: "avisos", rotulo: "Notificações", rota: "/avisos" },
 ];
 
 export default function AppHeader({ ativo, children }) {
   const usuario = obterUsuario();
-  const menu = MENU.filter((item) => !item.so || item.so.includes(usuario?.tipo));
   const lidos = useListaSalva(LISTA_LIDOS, LIDOS_INICIAIS);
   const badges = { avisos: AVISOS.filter((a) => !lidos.tem(a.id)).length };
 
@@ -45,7 +43,7 @@ export default function AppHeader({ ativo, children }) {
           </Link>
 
           <nav className="fq-nav">
-            {menu.map((item) => (
+            {MENU.map((item) => (
               <Link
                 key={item.id}
                 to={item.rota}
@@ -65,7 +63,7 @@ export default function AppHeader({ ativo, children }) {
 
             <span className="fq-nav-divider" aria-hidden="true" />
 
-            <Link to="/perfil" className="fq-nav-item fq-nav-eu">
+            <Link to="/perfil" className={`fq-nav-item fq-nav-eu${ativo === "eu" ? " ativo" : ""}`}>
               <span className="fq-avatar-mini">{usuario ? iniciais(usuario.nome) : ""}</span>
               Eu
             </Link>

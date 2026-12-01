@@ -228,6 +228,11 @@
   fill: #e5484d;
 }
 
+/* Salvar fica no fim da barra, separado de curtir e comentar. */
+.fd-salvar {
+  margin-left: auto;
+}
+
 .fd-icone-btn.salvo svg {
   color: var(--fq-azul);
   fill: var(--fq-azul);

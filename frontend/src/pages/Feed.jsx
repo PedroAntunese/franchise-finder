@@ -90,7 +90,7 @@ export default function Feed() {
               <span aria-hidden="true">✦</span>
             </div>
             <div className="fd-perfil-corpo">
-              <span className="fd-perfil-avatar">{iniciais(usuario.nome)}</span>
+              <Link to="/perfil" className="fd-perfil-avatar" aria-label="Meu perfil">{iniciais(usuario.nome)}</Link>
               <strong>{usuario.nome}</strong>
               <small>{rotuloTipo(usuario.tipo)}</small>
               <small>{perfilFixo.cidade}</small>

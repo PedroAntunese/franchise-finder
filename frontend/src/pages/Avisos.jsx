@@ -37,7 +37,7 @@ export default function Avisos() {
       <main className="av-main">
         <div className="av-cabecalho">
           <div>
-            <h1>Avisos</h1>
+            <h1>Notificações</h1>
             <p>
               {naoLidos === 0
                 ? "Tudo lido"

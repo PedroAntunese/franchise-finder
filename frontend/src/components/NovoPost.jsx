@@ -92,7 +92,7 @@ export default function NovoPost({ usuario, aoPublicar }) {
           onClick={() => campoArquivo.current.click()}
           disabled={fotos.length >= MAXIMO_DE_FOTOS || enviando}
         >
-          Fotos {fotos.length > 0 && `(${fotos.length}/${MAXIMO_DE_FOTOS})`}
+          Adicionar Foto {fotos.length > 0 && `(${fotos.length}/${MAXIMO_DE_FOTOS})`}
         </button>
         <input
           ref={campoArquivo}

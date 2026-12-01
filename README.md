@@ -252,6 +252,7 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/components/ComentariosPost.jsx`: comentários de um post, abertos pelo botão de comentar.
 - `src/components/VisualizadorDeFoto.jsx`: janela que mostra a foto ampliada por cima do Feed.
 - `src/services/posts.js`: chamadas da API de posts, curtidas e comentários.
+- `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed).
 - `src/pages/EmConstrucao.jsx`: tela provisória dos links que ainda não têm página, e da página não encontrada.
 - `src/services/api.js`: `requisicao()` faz o `fetch`, envia JSON e o token. Também guarda e apaga a sessão no `localStorage`.
 - `src/services/api_simulada.js`: respostas falsas usadas quando `REACT_APP_SIMULAR_API=true`.

@@ -32,7 +32,8 @@ export default function SecaoConta({ usuario }) {
     if (valores.nome.trim().length < 3) e.nome = "Digite seu nome completo.";
     if (!emailValido(valores.email)) e.email = "Digite um e-mail válido.";
     const digitos = somenteDigitos(valores.telefone).length;
-    if (digitos !== 10 && digitos !== 11) e.telefone = "Digite um telefone com DDD.";
+    // Telefone é opcional, mas se for preenchido precisa ter DDD.
+    if (digitos && digitos !== 10 && digitos !== 11) e.telefone = "Digite um telefone com DDD.";
 
     if (alterandoSenha) {
       const erroSenha = validarSenha(senhas.nova);
