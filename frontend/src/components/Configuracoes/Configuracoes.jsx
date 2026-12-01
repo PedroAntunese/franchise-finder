@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { TbUserCog, TbArticle, TbLock, TbBellCog, TbAdjustments, TbHelpCircle } from "react-icons/tb";
+import { useNavigate } from "react-router-dom";
+import { TbUserCog, TbArticle, TbLock, TbBellCog, TbAdjustments, TbHelpCircle, TbLogout } from "react-icons/tb";
 import AppHeader from "../AppHeader";
-import { obterUsuario } from "../../services/api";
+import { obterUsuario, encerrarSessao } from "../../services/api";
 import { buscarMinhaConta } from "../../services/usuarios";
 import SecaoConta from "./SecaoConta";
 import SecaoPublicacoes from "./SecaoPublicacoes";
@@ -21,6 +22,7 @@ const SECOES = [
 const TIPOS_QUE_PUBLICAM = ["franqueador", "franqueado"];
 
 export default function Configuracoes() {
+  const navigate = useNavigate();
   const publica = TIPOS_QUE_PUBLICAM.includes(obterUsuario()?.tipo);
   const secoes = SECOES.filter((s) => !s.publicaPosts || publica);
   const [secao, setSecao] = useState("conta");
@@ -33,6 +35,12 @@ export default function Configuracoes() {
       .then(setConta)
       .catch((e) => setErro(e.message));
   }, []);
+
+  // replace: o "voltar" do navegador não reabre as Configurações depois de sair.
+  function sair() {
+    encerrarSessao();
+    navigate("/", { replace: true });
+  }
 
   return (
     <div className="fq-page config-pagina">
@@ -52,6 +60,11 @@ export default function Configuracoes() {
               {rotulo}
             </button>
           ))}
+
+          <button type="button" className="config-menu-item config-menu-sair" onClick={sair}>
+            <TbLogout aria-hidden="true" />
+            Sair
+          </button>
         </nav>
 
         <main className="config-card">

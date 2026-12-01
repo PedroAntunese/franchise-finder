@@ -68,6 +68,26 @@
   color: var(--azul-900);
 }
 
+/* "Sair" não é uma seção: fica separado das outras opções por uma linha */
+.config-menu-sair {
+  position: relative;
+  margin-top: 9px;
+  color: #b42318;
+}
+
+.config-menu-sair::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 4px;
+  right: 4px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.config-menu-sair:hover {
+  background: #fef3f2;
+}
+
 /* ---------- cartão do conteúdo ---------- */
 .config-card {
   padding: 24px;
@@ -364,6 +384,20 @@
 
   .config-menu-item {
     white-space: nowrap;
+  }
+
+  /* no celular o menu vira uma linha: o separador passa a ser vertical */
+  .config-menu-sair {
+    margin: 0 0 0 9px;
+  }
+
+  .config-menu-sair::before {
+    top: 4px;
+    bottom: 4px;
+    left: -6px;
+    right: auto;
+    border-top: 0;
+    border-left: 1px solid #e5e7eb;
   }
 
   .config-card {
