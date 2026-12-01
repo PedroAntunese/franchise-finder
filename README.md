@@ -251,6 +251,7 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/components/NovoPost.jsx` e `PostFeed.jsx`: caixa "No que você está pensando?" para publicar e o cartão de cada post, com curtir e comentar.
 - `src/components/ComentariosPost.jsx`: comentários de um post, abertos pelo botão de comentar.
 - `src/components/VisualizadorDeFoto.jsx`: janela que mostra a foto ampliada por cima do Feed.
+- `src/components/DetalhesFranquia.jsx`: janela com os dados de uma franquia, aberta pela busca do cabeçalho (`AppHeader`) e pelo "Ver detalhes" do `CardFranquia`, sem sair da tela atual.
 - `src/services/posts.js`: chamadas da API de posts, curtidas e comentários.
 - `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed).
 - `src/pages/EmConstrucao.jsx`: tela provisória dos links que ainda não têm página, e da página não encontrada.
