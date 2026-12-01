@@ -12,19 +12,14 @@
 .split a{color:var(--azul-600)}
 .split :focus-visible{outline:3px solid #8fb2f5;outline-offset:2px}
 
-/* Painel e logo com as mesmas medidas da tela inicial (Home.css), para a imagem não mudar de tamanho ao trocar de tela. */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.split .painel{background:var(--azul-700) url("../assets/compass-bg.svg") no-repeat 10% 45%/105% auto;padding:35px;position:sticky;top:0;height:100vh;overflow:hidden}
-.split .marca{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.split .marca img{width:50px;height:50px}
-.split .marca strong{font:800 1.9rem var(--fonte-titulo);display:block;line-height:1}
-.split .marca span{font-size:.85rem;color:#cfdcf7}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split .painel-textos h2,.split .painel-frase h1{font-family:inherit;color:#fff}
 .split .conteudo{padding:64px 8vw 48px;max-width:820px;width:100%}
 .split .conteudo>h1{font-size:2rem;margin-bottom:8px}
 .split .sub{margin-bottom:32px}
 
 .split .conteudo{display:block;flex:none}
-.split .painel::after{content:none}
+@media (max-width:768px){.split{grid-template-columns:1fr}.split .painel{order:-1;height:240px}}
 
 .split .btn{display:inline-flex;align-items:center;justify-content:center;font:600 .95rem var(--fonte-corpo);padding:11px 20px;border-radius:8px;border:1.5px solid var(--azul-600);text-decoration:none;cursor:pointer;transition:background .15s}
 .split .btn-primario{background:var(--azul-600);color:#fff}
