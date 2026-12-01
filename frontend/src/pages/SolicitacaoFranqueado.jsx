@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiHome } from "react-icons/fi";
-import imagemPainel from "../components/Assets/img-ff-tela1.png";
-import logoMarca from "../components/Assets/logo-ff.png";
+import PainelMarca from "../components/PainelMarca";
 import { aplicarMascara } from "../utils/mascaras";
 import { cnpjValido } from "../utils/validacaoFranquia";
 import "../components/Home/Tela-Inicial/Home.css";
@@ -106,20 +105,7 @@ export default function SolicitacaoFranqueado() {
                 </div>
             </section>
 
-            <aside className="painel">
-                <img className="painel-imagem" src={imagemPainel} alt="Imagem do Franchise Finder" />
-                <div className="painel-conteudo">
-                    <div className="painel-topo">
-                        <div className="painel-marca">
-                            <img className="logo-marca" src={logoMarca} alt="Logo Franchise Finder" />
-                            <div className="painel-textos">
-                                <h2>Franchise Finder</h2>
-                                <p>Rede de oportunidades</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </aside>
+            <PainelMarca />
 
             <button className="btn-ajuda-global" onClick={() => setMostrarAjuda(true)} aria-label="Ajuda">
                 ?

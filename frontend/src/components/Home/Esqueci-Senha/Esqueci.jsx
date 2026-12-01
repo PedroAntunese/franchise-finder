@@ -1,7 +1,6 @@
 import "../Login/Login.css"; // .mensagem-erro, .mensagem-sucesso e .cadastre-se vêm daqui
 import "./Esqueci.css";
-import logo from "../../Assets/img-ff-tela1.png";
-import logoMarca from "../../Assets/logo-ff.png";
+import PainelMarca from "../../PainelMarca";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import usePerfil from "../../../hooks/usePerfil";
@@ -67,34 +66,7 @@ function EsqueciSenha() {
                 </div>
             </section>
         
-            <aside className="painel">
-          
-                <img
-                    className="painel-imagem"
-                    src={logo}
-                    alt="Imagem do Franchise Finder"
-                />
-                         
-                <div className="painel-conteudo">
-                    <div className="painel-topo">
-          
-                        <div className="painel-marca">
-          
-                            <img
-                                className="logo-marca"
-                                src={logoMarca}
-                                alt="Logo Franchise Finder"
-                            />
-                            <div className="painel-textos">
-                                <h2>Franchise Finder</h2>
-                                <p>Rede de oportunidades</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </aside>
+            <PainelMarca />
 
         </div>
 
