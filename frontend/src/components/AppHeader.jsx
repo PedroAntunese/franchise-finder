@@ -7,6 +7,7 @@ import { iniciais } from "../utils/usuario";
 import useListaSalva from "../hooks/useListaSalva";
 import { AVISOS, LIDOS_INICIAIS, LISTA_LIDOS } from "../data/avisos";
 import { FRANQUIAS, ICONE_SEGMENTO } from "../data/franquias";
+import logoMarca from "./Assets/logo-ff.png";
 import "../styles/AppHeader.css";
 
 // O mesmo menu para todos os perfis.
@@ -80,7 +81,7 @@ export default function AppHeader({ ativo, children }) {
       <header className="fq-header">
         <div className="fq-header-inner">
           <Link to="/feed" className="fq-logo">
-            <span className="fq-logo-star" aria-hidden="true">✦</span>
+            <img className="fq-logo-img" src={logoMarca} alt="" />
             <span className="fq-logo-texto">
               Franchise<em>Finder</em>
             </span>

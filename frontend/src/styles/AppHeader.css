@@ -149,9 +149,11 @@
   font-weight: 400;
 }
 
-.fq-logo-star {
-  font-size: 22px;
-  font-style: normal;
+.fq-logo-img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .fq-search {
