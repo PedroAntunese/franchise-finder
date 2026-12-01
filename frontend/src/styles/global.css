@@ -54,11 +54,10 @@
 .split .check{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;font-size:.9rem;cursor:pointer}
 .split .check input{margin-top:3px}
 .split .erro-termos{margin:-14px 0 16px}
-/* No celular o painel azul vira uma faixa com a marca no topo, e o formulário ocupa a tela. */
+/* No celular o painel vira uma faixa no topo com a mesma altura da tela inicial. */
 @media (max-width:768px){
 .split{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-.split .painel{order:-1;position:static;height:auto;padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top));background-size:cover}
-.split .marca img{width:36px;height:36px}
+.split .painel{order:-1;position:static;height:240px;padding:25px;padding-top:calc(25px + env(safe-area-inset-top));background-size:cover}
 .split .marca strong{font-size:1.35rem}
 .split .conteudo{padding:28px 20px 40px}
 .split .conteudo>h1{font-size:1.6rem}
