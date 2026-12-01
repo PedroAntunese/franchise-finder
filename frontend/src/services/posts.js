@@ -9,6 +9,19 @@ export function publicarPost(legenda, imagens) {
     return requisicao("/posts", "POST", { legenda, imagens });
 }
 
+// Posts do usuário logado, para a aba "Minhas publicações" das Configurações.
+export function listarMeusPosts() {
+    return requisicao("/posts/meus");
+}
+
+export function atualizarPost(id, legenda) {
+    return requisicao(`/posts/${id}`, "PUT", { legenda });
+}
+
+export function excluirPost(id) {
+    return requisicao(`/posts/${id}`, "DELETE");
+}
+
 // A API devolve o endereço da foto sem o servidor ("/posts/imagens/7").
 // No modo simulado a foto já vem pronta ("data:image/jpeg;base64,...").
 export function enderecoDaImagem(imagem) {

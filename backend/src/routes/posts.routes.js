@@ -12,6 +12,11 @@ router.use(autenticar); // tudo abaixo exige login
 router.get('/', controller.listar); // todo usuário logado vê o feed
 router.post('/', autorizar('franqueador', 'franqueado'), controller.criar); // investidor não publica
 
+// Só o autor edita ou exclui (conferido no service)
+router.get('/meus', controller.listarMeus);
+router.put('/:id', controller.atualizar);
+router.delete('/:id', controller.excluir);
+
 // Curtir e comentar: qualquer usuário logado
 router.put('/:id/curtida', controller.curtir);
 router.delete('/:id/curtida', controller.descurtir);

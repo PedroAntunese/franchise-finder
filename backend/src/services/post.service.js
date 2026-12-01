@@ -33,6 +33,35 @@ export async function criar(usuarioId, dados) {
   return formatar(await repositorio.buscarPorId(postId, usuarioId));
 }
 
+// ---------- Minhas publicações ----------
+
+export async function listarDoAutor(usuarioId) {
+  const posts = await repositorio.listarDoAutor(usuarioId);
+  return posts.map(formatar);
+}
+
+// Por enquanto só a legenda muda; as fotos continuam as mesmas.
+export async function atualizar(postId, usuarioId, dados) {
+  await garantirQueEDoAutor(postId, usuarioId);
+
+  const legenda = typeof dados.legenda === 'string' ? dados.legenda.trim() : '';
+  if (legenda.length > TAMANHO_MAXIMO_DA_LEGENDA) {
+    recusar(`A legenda pode ter no máximo ${TAMANHO_MAXIMO_DA_LEGENDA} caracteres`);
+  }
+  // Mesma regra da publicação: um post sem foto precisa de legenda.
+  if (!legenda && (await repositorio.contarImagens(postId)) === 0) {
+    recusar('Escreva uma legenda: este post não tem fotos');
+  }
+
+  await repositorio.atualizarLegenda(postId, legenda || null);
+  return formatar(await repositorio.buscarPorId(postId, usuarioId));
+}
+
+export async function excluir(postId, usuarioId) {
+  await garantirQueEDoAutor(postId, usuarioId);
+  await repositorio.excluir(postId);
+}
+
 export async function buscarImagem(id) {
   const imagem = await repositorio.buscarImagem(id);
   if (!imagem) throw new AppError('Imagem não encontrada', 404);
@@ -74,6 +103,12 @@ export async function comentar(postId, usuarioId, dados) {
 
 async function garantirQueExiste(postId) {
   if (!(await repositorio.existe(postId))) throw new AppError('Post não encontrado', 404);
+}
+
+async function garantirQueEDoAutor(postId, usuarioId) {
+  const autorId = await repositorio.buscarAutor(postId);
+  if (autorId === undefined) throw new AppError('Post não encontrado', 404);
+  if (autorId !== usuarioId) throw new AppError('Sem permissão para esta ação', 403);
 }
 
 // Converte a data URL em { tipo, dados } para gravar no banco.

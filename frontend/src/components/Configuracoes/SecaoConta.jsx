@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CampoConta from "./CampoConta";
+import JanelaConfirmacao from "../JanelaConfirmacao";
 import { emailValido, mascaraTelefone, somenteDigitos, validarSenha } from "./validacoes";
 import { atualizarConta, excluirConta } from "../../services/usuarios";
 
@@ -24,6 +25,7 @@ export default function SecaoConta({ conta, aoSalvar }) {
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState({ texto: "", erro: false });
   const [enviando, setEnviando] = useState(false);
+  const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
 
   function mudar(e) {
     const { name, value } = e.target;
@@ -88,9 +90,6 @@ export default function SecaoConta({ conta, aoSalvar }) {
   }
 
   async function excluir() {
-    const certeza = window.confirm("Excluir sua conta? Essa ação remove seus dados e não pode ser desfeita.");
-    if (!certeza) return;
-
     setEnviando(true);
     try {
       await excluirConta();
@@ -98,6 +97,7 @@ export default function SecaoConta({ conta, aoSalvar }) {
     } catch (e) {
       setMensagem({ texto: e.message, erro: true });
       setEnviando(false);
+      setConfirmandoExclusao(false);
     }
   }
 
@@ -146,9 +146,24 @@ export default function SecaoConta({ conta, aoSalvar }) {
       </form>
 
       <section className="config-perigo">
-        <button className="config-excluir" type="button" onClick={excluir} disabled={enviando}>Excluir conta</button>
+        <button className="config-excluir" type="button" onClick={() => setConfirmandoExclusao(true)} disabled={enviando}>
+          Excluir conta
+        </button>
         <p>Essa ação remove seus dados e não pode ser desfeita.</p>
       </section>
+
+      {confirmandoExclusao && (
+        <JanelaConfirmacao
+          titulo="Excluir sua conta?"
+          texto="Seus dados, publicações, curtidas e comentários serão removidos. Essa ação não pode ser desfeita."
+          rotuloConfirmar="Excluir conta"
+          rotuloOcupado="Excluindo..."
+          perigo
+          ocupado={enviando}
+          aoConfirmar={excluir}
+          aoCancelar={() => setConfirmandoExclusao(false)}
+        />
+      )}
     </>
   );
 }

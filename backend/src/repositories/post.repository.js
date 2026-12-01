@@ -36,6 +36,19 @@ export async function buscarPorId(id, usuarioId) {
   return (await juntarImagens(posts))[0];
 }
 
+// Posts de um autor, para a tela "Minhas publicações". Sem LIMIT: é só o que a pessoa publicou.
+export async function listarDoAutor(autorId) {
+  const [posts] = await db.query(
+    `SELECT ${COLUNAS_DO_POST}
+       FROM posts p
+       JOIN usuarios u ON u.id = p.usuario_id
+      WHERE p.usuario_id = ?
+      ORDER BY p.criado_em DESC, p.id DESC`,
+    [autorId, autorId]
+  );
+  return juntarImagens(posts);
+}
+
 // Coloca em cada post a lista com os ids das fotos dele.
 async function juntarImagens(posts) {
   if (posts.length === 0) return [];
@@ -80,6 +93,25 @@ export async function criar(usuarioId, legenda, imagens) {
   } finally {
     conexao.release(); // devolve a conexão para o pool
   }
+}
+
+export async function buscarAutor(id) {
+  const [linhas] = await db.query('SELECT usuario_id FROM posts WHERE id = ?', [id]);
+  return linhas[0]?.usuario_id;
+}
+
+export async function atualizarLegenda(id, legenda) {
+  await db.query('UPDATE posts SET legenda = ? WHERE id = ?', [legenda, id]);
+}
+
+export async function contarImagens(id) {
+  const [linhas] = await db.query('SELECT COUNT(*) AS total FROM post_imagens WHERE post_id = ?', [id]);
+  return Number(linhas[0].total);
+}
+
+// As fotos, curtidas e comentários saem junto pelo ON DELETE CASCADE das migrations.
+export async function excluir(id) {
+  await db.query('DELETE FROM posts WHERE id = ?', [id]);
 }
 
 export async function existe(id) {

@@ -162,6 +162,9 @@ Todos os endpoints ficam sob `http://localhost:3001/api`.
 | `DELETE` | `/usuarios/:id` | Sim, só a própria conta | Remove a conta e, em cascata, o perfil, os posts, as curtidas e os comentários dela. |
 | `GET` | `/posts` | Sim | Lista os 50 posts mais recentes do Feed. |
 | `POST` | `/posts` | Sim, só `franqueador` e `franqueado` | Publica um post (veja abaixo). |
+| `GET` | `/posts/meus` | Sim | Lista todos os posts do usuário logado, no mesmo formato do Feed (aba "Minhas publicações"). |
+| `PUT` | `/posts/:id` | Sim, só o autor | Altera a legenda: `{ "legenda": "..." }`. As fotos não mudam. Um post sem fotos não pode ficar sem legenda. Devolve o post atualizado. |
+| `DELETE` | `/posts/:id` | Sim, só o autor | Exclui o post e, em cascata, as fotos, curtidas e comentários dele. |
 | `GET` | `/posts/imagens/:id` | Não | Devolve o arquivo de uma foto de post, para usar no `<img src>`. |
 | `PUT` | `/posts/:id/curtida` | Sim | Curte o post. Curtir de novo não soma. Devolve `{ curtiu, curtidas }`. |
 | `DELETE` | `/posts/:id/curtida` | Sim | Tira a curtida. Devolve `{ curtiu, curtidas }`. |
@@ -254,10 +257,11 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/components/ComentariosPost.jsx`: comentários de um post, abertos pelo botão de comentar.
 - `src/components/VisualizadorDeFoto.jsx`: janela que mostra a foto ampliada por cima do Feed.
 - `src/components/DetalhesPerfil.jsx`: janela com o perfil público de quem publicou, aberta ao clicar no nome ou na foto do autor de um post. Reaproveita a janela de `DetalhesFranquia.css`.
+- `src/components/JanelaConfirmacao.jsx`: janela de confirmação usada no lugar do `window.confirm` (excluir conta, excluir publicação). Estilos em `src/styles/JanelaConfirmacao.css`.
 - `src/components/DetalhesFranquia.jsx`: janela com os dados de uma franquia, aberta pela busca do cabeçalho (`AppHeader`) e pelo "Ver detalhes" do `CardFranquia`, sem sair da tela atual.
 - `src/services/posts.js`: chamadas da API de posts, curtidas e comentários.
 - `src/services/usuarios.js`: busca, atualiza e exclui a conta logada (tela de Configurações) e mantém a sessão do navegador em dia.
-- `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed).
+- `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed). `SecaoConta.jsx` cuida dos dados de acesso e `SecaoPublicacoes.jsx` da aba "Minhas publicações" (editar a legenda ou excluir os próprios posts), que só aparece para franqueador e franqueado.
 - `src/pages/EmConstrucao.jsx`: tela provisória dos links que ainda não têm página, e da página não encontrada.
 - `src/services/api.js`: `requisicao()` faz o `fetch`, envia JSON e o token. Também guarda e apaga a sessão no `localStorage`.
 - `src/services/api_simulada.js`: respostas falsas usadas quando `REACT_APP_SIMULAR_API=true`.
