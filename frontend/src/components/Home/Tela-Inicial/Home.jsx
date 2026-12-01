@@ -4,8 +4,7 @@ import "./Home.css"
 import { FaRegBuilding } from "react-icons/fa";
 import { FaRegUser } from "react-icons/fa";
 import { FiHome } from "react-icons/fi";
-import logo from "../../Assets/img-ff-tela1.png";
-import logoMarca from "../../Assets/logo-ff.png";
+import PainelMarca from "../../PainelMarca";
 import { useNavigate } from "react-router-dom";
 
 
@@ -52,43 +51,7 @@ function Home() {
             </div>
 
         </section>
-        <aside className="painel">
-
-                <img
-                    className="painel-imagem"
-                    src={logo}
-                    alt="Imagem do Franchise Finder"
-                />
-               
-                <div className="painel-conteudo">
-                    <div className="painel-topo">
-
-                        <div className="painel-marca">
-
-                            <img
-                                className="logo-marca"
-                                src={logoMarca}
-                                alt="Logo Franchise Finder"
-                            />
-
-                            <div className="painel-textos">
-
-                                <h2>Franchise Finder</h2>
-                                <p>Rede de oportunidades</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="painel-frase">
-
-                        <h1>Chegou a sua hora de crescer!</h1>
-
-                        <p>
-                            Encontre oportunidades, conecte-se a grandes marcas
-                            e descubra novos caminhos para empreender.
-                        </p>
-                    </div>
-                </div>
-            </aside>
+        <PainelMarca />
 
           <button
                 className="btn-ajuda-global"

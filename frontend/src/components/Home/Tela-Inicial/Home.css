@@ -1,24 +1,31 @@
+/* No computador quem rola é só a coluna da esquerda: se a página inteira rolasse,
+   a barra de rolagem (~15px) apareceria em umas telas e não em outras e empurraria
+   o painel, que pareceria mudar de tamanho ao trocar de tela. */
 .home {
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
 }
 
 /* LADO ESQUERDO (opções de login) */
 .conteudo {
     flex: 1;
-    padding: 60px;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 60px clamp(24px, 4vw, 60px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
 }
 
+/* Centraliza com margem automática em vez de justify-content: center, que corta
+   o topo do conteúdo quando ele passa da altura da coluna (zoom alto). */
 .conteudo-interno {
     display: flex;
     flex-direction: column;
     width: 100%;
     max-width: 700px;
-    margin-bottom: 25px;
+    margin: auto 0;
+    padding-bottom: 25px;
 }
 
 .subtitulo {
@@ -30,9 +37,11 @@
 /* LADO DIREITO - PAINEL */
 
 /* Fixo na tela enquanto o lado esquerdo rola: com zoom alto os cards passam
-   da altura da janela e o painel não pode acabar no meio da página. */
+   da altura da janela e o painel não pode acabar no meio da página.
+   A largura é fixa em metade da janela (igual ao .split do global.css) para a
+   imagem não mudar de tamanho entre a Home e as telas de login. */
 .painel {
-    flex: 1;
+    flex: 0 0 50vw;
     background-color: #0b3b8f;
     color: white;
     position: sticky;
@@ -100,6 +109,7 @@
     flex-direction: row;
     align-items: center;
     gap: 12px;
+    text-decoration: none;
 }
 
 .painel .logo-marca {
@@ -135,13 +145,15 @@
     font-size: 32px;
     font-weight: 700;
     font-style: italic;
-    margin-bottom: 12px;
+    margin: 0.67em 0 12px;
 }
 
+/* Margens explícitas porque o global.css zera as margens dentro do .split (Entrar e Criar conta). */
 .painel-frase p {
     font-size: 16px;
     line-height: 1.5;
     max-width: 400px;
+    margin: 0 0 16px;
 }
 
 
@@ -157,6 +169,7 @@
 
     .conteudo {
         padding: 30px 20px;
+        overflow-y: visible;
     }
 
     .conteudo-interno h1 {
@@ -182,7 +195,7 @@
         height: 240px;
     }
 
-    .home .painel-frase p {
+    .painel-frase p {
         display: none;
     }
 

@@ -4,13 +4,16 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    flex-wrap: wrap;
     gap: 24px;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
 }
 
+/* Como o painel ocupa sempre metade da janela, em notebooks os botões descem
+   para a linha de baixo em vez de espremer o texto. */
 .card-texto {
-    flex: 1;
+    flex: 1 1 160px;
     max-width: 320px;
 }
 

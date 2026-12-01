@@ -243,6 +243,7 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/components/Home/`: Tela-Inicial (escolha de perfil) e Esqueci-Senha, cada uma com seu CSS. A pasta `Login/` não é mais usada como tela; o `Login.css` dela ainda é importado pelo Esqueci-Senha.
 - `src/pages/Login.jsx` e `src/pages/Cadastro.jsx`: telas de Entrar e Criar conta de todos os perfis. O perfil vem na URL (`/login?perfil=franqueador`, `franqueado` ou `investidor`) e é lido por `src/hooks/usePerfil.js` a partir de `src/utils/perfis.js`.
 - `src/layouts/AuthLayout.jsx`: layout das telas de Entrar e Criar conta. Os estilos ficam em `src/styles/global.css`, com todas as regras dentro de `.split` para não afetar as outras telas.
+- `src/components/PainelMarca.jsx`: painel da direita (imagem, logo e frase) usado em todas as telas de entrada: tela inicial, Entrar, Criar conta, solicitação do franqueado e Esqueci a senha. Os estilos ficam no `Home.css` da Tela-Inicial.
 - `src/components/CampoTexto.jsx` e `CamposEndereco.jsx`: campos dos formulários de Entrar e Criar conta. O endereço é preenchido pelo CEP (`src/services/cep.js`, ViaCEP).
 - `src/services/auth.js`: `login()` e `cadastrar()`, que usam a `requisicao()` de `api.js`.
 - `src/utils/validacao.js`, `validacaoFranquia.js` e `mascaras.js`: validação e máscaras (CPF, CNPJ, CEP) dos formulários.

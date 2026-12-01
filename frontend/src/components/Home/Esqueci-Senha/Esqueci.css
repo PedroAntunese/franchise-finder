@@ -4,7 +4,8 @@
 }
 .esqueci-form {
     flex: 1;
-    padding: 60px;
+    min-width: 0;
+    padding: 60px clamp(24px, 4vw, 60px);
     display: flex;
     flex-direction: column;
     justify-content: center;
