@@ -4,7 +4,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import CampoTexto from "../components/CampoTexto";
 import CamposEndereco from "../components/CamposEndereco";
 import usePerfil from "../hooks/usePerfil";
-import { cadastrar } from "../services/auth";
+import { cadastrar, login } from "../services/auth";
 import { validarCadastro } from "../utils/validacao";
 import { validarResponsavel } from "../utils/validacaoFranquia";
 import { aplicarMascara, somenteDigitos } from "../utils/mascaras";
@@ -53,15 +53,24 @@ export default function Cadastro() {
           }
         : { nome: v.nome, email: v.email, senha: v.senha, nomeUnidade: v.extra };
       await cadastrar({ ...dados, perfil: perfil.id });
-      setAviso({ texto: "Conta criada! Redirecionando para o login...", ok: true });
-      setTimeout(() => navigate(`/login?perfil=${perfil.id}`), 1200);
     } catch (err) {
       setAviso({ texto: err.message, ok: false });
       setEnviando(false);
+      return;
+    }
+
+    // O cadastro não devolve token, então entramos com os dados recém-criados
+    // para não obrigar a pessoa a digitar tudo de novo na tela de login.
+    try {
+      await login({ email: valores.email, senha: valores.senha });
+      navigate("/feed");
+    } catch {
+      setAviso({ texto: "Conta criada! Faça login para continuar.", ok: true });
+      setTimeout(() => navigate(`/login?perfil=${perfil.id}`), 1500);
     }
   }
 
-  return (
+  return (  
     <AuthLayout>
       <Link className="voltar" to="/">← Trocar perfil</Link>
       <span className="etiqueta-perfil">{perfil.nome}</span>

@@ -1,14 +1,21 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../layouts/AuthLayout";
+import SolicitacaoFranqueado from "./SolicitacaoFranqueado";
 import CampoTexto from "../components/CampoTexto";
 import usePerfil from "../hooks/usePerfil";
 import { login } from "../services/auth";
 import { validarLogin } from "../utils/validacao";
 import "../styles/global.css";
 
+// O franqueado não entra com senha: ele pede acesso ao franqueador da marca.
 export default function Login() {
   const perfil = usePerfil();
+  if (perfil.id === "franqueado") return <SolicitacaoFranqueado />;
+  return <EntrarComSenha perfil={perfil} />;
+}
+
+function EntrarComSenha({ perfil }) {
   const navigate = useNavigate();
   const [valores, setValores] = useState({ email: "", senha: "" });
   const [erros, setErros] = useState({});

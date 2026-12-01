@@ -1,6 +1,6 @@
 .home {
     display: flex;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 /* LADO ESQUERDO (opções de login) */
@@ -29,11 +29,15 @@
 
 /* LADO DIREITO - PAINEL */
 
+/* Fixo na tela enquanto o lado esquerdo rola: com zoom alto os cards passam
+   da altura da janela e o painel não pode acabar no meio da página. */
 .painel {
     flex: 1;
     background-color: #0b3b8f;
     color: white;
-    position: relative;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
     height: 100vh;
     overflow: hidden;
 }
@@ -165,6 +169,7 @@
     }
 
     .painel {
+        position: relative;
         width: 100%;
         flex: none;
         height: 350px;

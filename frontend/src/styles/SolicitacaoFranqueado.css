@@ -1,0 +1,140 @@
+/* Reaproveita o layout da Home (Home.css) e os estilos do CardPerfil;
+   aqui ficam só os ajustes do formulário de solicitação. */
+
+.solicitacao h1 {
+    margin: 0 0 8px;
+}
+
+.solicitacao .subtitulo {
+    margin-bottom: 40px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.solicitacao-voltar {
+    align-self: flex-start;
+    margin-bottom: 24px;
+    color: #0b3b8f;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.solicitacao-voltar:hover {
+    text-decoration: underline;
+}
+
+.solicitacao-card {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 0;
+    padding: 32px;
+}
+
+.solicitacao-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 8px;
+}
+
+.solicitacao-cabecalho .card-texto {
+    max-width: none;
+}
+
+.solicitacao-campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #0b2a6b;
+}
+
+.solicitacao-campo input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #d1d8e6;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 15px;
+    color: #111827;
+    background-color: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.solicitacao-campo input:focus {
+    outline: none;
+    border-color: #0b3b8f;
+    box-shadow: 0 0 0 3px rgba(11, 59, 143, 0.15);
+}
+
+.solicitacao-campo.invalido input {
+    border-color: #d32f2f;
+}
+
+.solicitacao-erro {
+    margin: 6px 0 0;
+    color: #d32f2f;
+    font-size: 14px;
+}
+
+.solicitacao-enviar {
+    width: 100%;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+/* POP-UP DE CONFIRMAÇÃO */
+
+.solicitacao-confirmacao {
+    text-align: center;
+}
+
+.solicitacao-confirmacao p {
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.solicitacao-confirmacao strong {
+    color: #0b2a6b;
+}
+
+.solicitacao-confirmacao .solicitacao-enviar {
+    margin-top: 16px;
+}
+
+.solicitacao-confirmacao-icone {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: #e8f0fd;
+    color: #0b3b8f;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .solicitacao .subtitulo {
+        margin-bottom: 24px;
+    }
+
+    .solicitacao-card {
+        padding: 20px;
+        flex-wrap: nowrap;
+    }
+
+    .solicitacao-cabecalho {
+        gap: 16px;
+    }
+
+    .modal-ajuda {
+        padding: 28px 22px;
+    }
+}
