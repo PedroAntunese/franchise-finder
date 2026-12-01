@@ -21,6 +21,19 @@ function assinar(ouvinte) {
   };
 }
 
+// As listas são guardadas pelo e-mail. Quando a pessoa troca o e-mail nas Configurações,
+// as salvas e os avisos lidos vão junto para a chave nova, senão sumiriam da tela.
+export function trocarDonoDasListas(emailAntigo, emailNovo) {
+  const sufixo = `_${emailAntigo}`;
+  Object.keys(localStorage)
+    .filter((k) => k.startsWith("franchise_") && k.endsWith(sufixo))
+    .forEach((k) => {
+      localStorage.setItem(k.slice(0, -sufixo.length) + `_${emailNovo}`, localStorage.getItem(k));
+      localStorage.removeItem(k);
+    });
+  ouvintes.forEach((ouvinte) => ouvinte());
+}
+
 // "padrao" deve ser uma constante fora do componente, para não recriar a lista a cada render.
 export default function useListaSalva(nome, padrao = []) {
   const texto = useSyncExternalStore(assinar, () => localStorage.getItem(chave(nome)));

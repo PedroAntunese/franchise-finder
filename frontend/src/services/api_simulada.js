@@ -20,6 +20,27 @@ export async function respostaSimulada(url, metodo, dados) {
     if (url === "/auth/cadastro" && metodo === "POST") {
         return { id: 1, nome: dados.nome, email: dados.email, tipo: dados.tipo };
     }
+    if (url === "/auth/eu" && metodo === "GET") {
+        return { telefone: null, ...usuarioLogado() };
+    }
+    if (/^\/usuarios\/\d+$/.test(url) && metodo === "PUT") {
+        const { senhaAtual, novaSenha, ...resto } = dados;
+        return { ...usuarioLogado(), ...resto, telefone: resto.telefone || null };
+    }
+    if (/^\/usuarios\/\d+$/.test(url) && metodo === "DELETE") {
+        return null;
+    }
+    const [, idDoPerfil] = url.match(/^\/usuarios\/(\d+)\/perfil$/) || [];
+    if (idDoPerfil && metodo === "GET") {
+        const autor = postsSimulados.find((p) => p.autor.id === Number(idDoPerfil))?.autor || usuarioLogado();
+        return {
+            ...autor,
+            membroDesde: new Date().toISOString(),
+            cidade: null,
+            unidade: null,
+            publicacoes: postsSimulados.filter((p) => p.autor.id === autor.id).length,
+        };
+    }
     if (url === "/posts" && metodo === "GET") {
         return [...postsSimulados];
     }

@@ -211,6 +211,16 @@
   color: var(--ok);
 }
 
+.config-mensagem p.erro {
+  color: var(--erro);
+}
+
+.config-btn:disabled,
+.config-excluir:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* ---------- excluir conta ---------- */
 .config-perigo {
   margin-top: 8px;

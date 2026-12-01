@@ -18,6 +18,7 @@ import Avisos from "./pages/Avisos.jsx";
 import Franquias from "./pages/Franquias.jsx";
 import Salvas from "./pages/Salvas.jsx";
 import EmConstrucao from "./pages/EmConstrucao.jsx";
+import Configuracoes from "./components/Configuracoes/Configuracoes.jsx";
 
 // Telas internas só abrem com sessão. Esconder a tela não protege os dados:
 // a checagem de verdade acontece no servidor, que exige o token nas rotas protegidas.
@@ -27,7 +28,7 @@ function Protegida({ children }) {
 }
 
 // Links que já aparecem nas telas, mas cujas páginas ainda não existem.
-const INTERNAS_EM_CONSTRUCAO = ["/rede", "/franquia", "/perfil"];
+const INTERNAS_EM_CONSTRUCAO = ["/rede", "/franquia"];
 const PUBLICAS_EM_CONSTRUCAO = ["/sobre", "/ajuda", "/privacidade"];
 
 function App() {
@@ -45,6 +46,7 @@ function App() {
                 <Route path="/avisos" element={<Protegida><Avisos /></Protegida>} />
                 <Route path="/franquias" element={<Protegida><Franquias /></Protegida>} />
                 <Route path="/salvas" element={<Protegida><Salvas /></Protegida>} />
+                <Route path="/perfil" element={<Protegida><Configuracoes /></Protegida>} />
 
                 {INTERNAS_EM_CONSTRUCAO.map(rota => (
                     <Route key={rota} path={rota} element={<Protegida><EmConstrucao /></Protegida>} />
