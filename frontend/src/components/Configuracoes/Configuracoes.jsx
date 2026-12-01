@@ -1,22 +1,30 @@
 import { useEffect, useState } from "react";
-import { TbUserCog, TbLock, TbBellCog, TbAdjustments, TbHelpCircle } from "react-icons/tb";
+import { TbUserCog, TbArticle, TbLock, TbBellCog, TbAdjustments, TbHelpCircle } from "react-icons/tb";
 import AppHeader from "../AppHeader";
+import { obterUsuario } from "../../services/api";
 import { buscarMinhaConta } from "../../services/usuarios";
 import SecaoConta from "./SecaoConta";
+import SecaoPublicacoes from "./SecaoPublicacoes";
 import "./Configuracoes.css";
 
-// Seções do menu lateral. Só "Conta" está pronta; as outras mostram "em construção".
+// Seções do menu lateral. "Conta" e "Minhas publicações" estão prontas; as outras mostram "em construção".
+// "publicaPosts": só aparece para quem pode publicar no Feed (o investidor não publica).
 const SECOES = [
   { id: "conta", rotulo: "Conta", icone: TbUserCog },
+  { id: "publicacoes", rotulo: "Minhas publicações", icone: TbArticle, publicaPosts: true },
   { id: "privacidade", rotulo: "Privacidade", icone: TbLock },
   { id: "notificacoes", rotulo: "Notificações", icone: TbBellCog },
   { id: "dados", rotulo: "Dados do investidor", icone: TbAdjustments },
   { id: "ajuda", rotulo: "Ajuda", icone: TbHelpCircle },
 ];
 
+const TIPOS_QUE_PUBLICAM = ["franqueador", "franqueado"];
+
 export default function Configuracoes() {
+  const publica = TIPOS_QUE_PUBLICAM.includes(obterUsuario()?.tipo);
+  const secoes = SECOES.filter((s) => !s.publicaPosts || publica);
   const [secao, setSecao] = useState("conta");
-  const atual = SECOES.find((s) => s.id === secao);
+  const atual = secoes.find((s) => s.id === secao);
   const [conta, setConta] = useState(null);
   const [erro, setErro] = useState("");
 
@@ -32,7 +40,7 @@ export default function Configuracoes() {
 
       <div className="config-corpo">
         <nav className="config-menu" aria-label="Configurações">
-          {SECOES.map(({ id, rotulo, icone: Icone }) => (
+          {secoes.map(({ id, rotulo, icone: Icone }) => (
             <button
               key={id}
               type="button"
@@ -47,7 +55,9 @@ export default function Configuracoes() {
         </nav>
 
         <main className="config-card">
-          {secao !== "conta" ? (
+          {secao === "publicacoes" ? (
+            <SecaoPublicacoes />
+          ) : secao !== "conta" ? (
             <>
               <h1>{atual.rotulo}</h1>
               <p className="config-sub">Esta seção ainda está em construção.</p>

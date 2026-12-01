@@ -1,0 +1,84 @@
+.jc-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* acima do cabeçalho fixo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: rgba(11, 22, 48, 0.55);
+}
+
+.jc-janela {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(11, 44, 110, 0.3);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.jc-janela h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0b2a6b;
+}
+
+.jc-janela p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #4b5563;
+}
+
+.jc-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.jc-btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font: 600 15px "DM Sans", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.jc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.jc-btn-cancelar {
+  background: #fff;
+  border: 1px solid #c9ced6;
+  color: #4b5563;
+}
+
+.jc-btn-cancelar:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.jc-btn-confirmar {
+  background: #0b3b8f;
+  border: 1px solid #0b3b8f;
+  color: #fff;
+}
+
+.jc-btn-confirmar:hover:not(:disabled) {
+  background: #082d6d;
+}
+
+.jc-btn-confirmar.perigo {
+  background: #b42318;
+  border-color: #b42318;
+}
+
+.jc-btn-confirmar.perigo:hover:not(:disabled) {
+  background: #912018;
+}

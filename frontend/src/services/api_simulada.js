@@ -5,6 +5,7 @@
 // Posts e comentários do modo simulado. Somem ao recarregar a página.
 const postsSimulados = [];
 const comentariosSimulados = {}; // { idDoPost: [comentários] }
+let ultimoIdDePost = 0; // contador, e não o tamanho da lista, para não repetir id depois de uma exclusão
 
 function usuarioLogado() {
     return JSON.parse(localStorage.getItem("franchise_usuario"));
@@ -47,7 +48,7 @@ export async function respostaSimulada(url, metodo, dados) {
     if (url === "/posts" && metodo === "POST") {
         const usuario = usuarioLogado();
         const post = {
-            id: postsSimulados.length + 1,
+            id: ++ultimoIdDePost,
             legenda: dados.legenda.trim(),
             criadoEm: new Date().toISOString(),
             autor: { id: usuario.id, nome: usuario.nome, tipo: usuario.tipo },
@@ -58,6 +59,19 @@ export async function respostaSimulada(url, metodo, dados) {
         };
         postsSimulados.unshift(post);
         return post;
+    }
+    if (url === "/posts/meus" && metodo === "GET") {
+        return postsSimulados.filter((p) => p.autor.id === usuarioLogado().id);
+    }
+    const [, idEditado] = url.match(/^\/posts\/(\d+)$/) || [];
+    const indice = postsSimulados.findIndex((p) => p.id === Number(idEditado));
+    if (indice >= 0 && metodo === "PUT") {
+        postsSimulados[indice].legenda = dados.legenda.trim();
+        return { ...postsSimulados[indice] };
+    }
+    if (indice >= 0 && metodo === "DELETE") {
+        postsSimulados.splice(indice, 1);
+        return null;
     }
 
     // /posts/7/curtida e /posts/7/comentarios

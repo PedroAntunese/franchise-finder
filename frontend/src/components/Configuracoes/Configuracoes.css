@@ -247,6 +247,109 @@
   color: #6b7280;
 }
 
+/* ---------- minhas publicações ---------- */
+.config-vazio {
+  margin: 0;
+  padding: 32px 0;
+  text-align: center;
+  color: #6b7280;
+}
+
+.config-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.config-post {
+  padding: 16px;
+  border: 1px solid #e1e4ea;
+  border-radius: 14px;
+}
+
+.config-post-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.config-post-numeros {
+  display: flex;
+  gap: 14px;
+}
+
+.config-post-numeros span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.config-post-legenda {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #1f2937;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.config-campo textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #c9ced6;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  color: #1f2937;
+  resize: vertical;
+}
+
+.config-campo textarea:focus {
+  outline: none;
+  border-color: var(--azul-700);
+}
+
+.config-post-fotos {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.config-post-fotos img {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.config-btn-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+.config-btn-perigo {
+  background: #fff;
+  border-color: #b42318;
+  color: #b42318;
+  font-weight: 500;
+}
+
+.config-btn-perigo:hover {
+  background: #fef3f2;
+}
+
 /* ---------- celular ---------- */
 @media (max-width: 768px) {
   .config-corpo {
