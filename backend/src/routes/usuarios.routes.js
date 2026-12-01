@@ -8,6 +8,7 @@ router.use(autenticar); // tudo abaixo exige login
 
 router.get('/', controller.listar);
 router.get('/:id', controller.buscarPorId);
+router.get('/:id/perfil', controller.buscarPerfil); // aberto ao clicar no autor de um post
 router.put('/:id', apenasProprio, controller.atualizar);
 router.delete('/:id', apenasProprio, controller.remover);
 

@@ -13,4 +13,12 @@ export const FRANQUIAS = [
   { id: 12, nome: "Doce Encanto", segmento: "Alimentação", cidade: "Votorantim", investimento: 65, retorno: [12, 16], compatibilidade: 52, cor: "#8a4a2a" },
 ];
 
+export const ICONE_SEGMENTO = {
+  "Alimentação": "alimentacao",
+  "Pets": "pets",
+  "Beleza": "beleza",
+  "Saúde": "saude",
+  "Educação": "educacao",
+};
+
 export const LISTA_FRANQUIAS_SALVAS = "franquias_salvas";

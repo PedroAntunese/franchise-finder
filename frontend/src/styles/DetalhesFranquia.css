@@ -1,0 +1,149 @@
+.df-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* acima do cabeçalho fixo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: rgba(11, 22, 48, 0.55);
+}
+
+.df-janela {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--fq-texto);
+  box-shadow: 0 12px 40px rgba(11, 44, 110, 0.3);
+}
+
+.df-capa {
+  position: relative;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.df-capa-icone {
+  display: flex;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.df-fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.df-fechar:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.df-corpo {
+  padding: 20px 22px 22px;
+}
+
+.df-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.df-titulo h2 {
+  margin: 0;
+  color: var(--fq-azul-escuro);
+  font-size: 22px;
+}
+
+.df-compat {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #e3f5e6;
+  color: #1c6b2c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.df-dados {
+  margin: 18px 0 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.df-dados div {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--fq-fundo);
+}
+
+.df-dados dt {
+  color: var(--fq-cinza);
+  font-size: 12px;
+}
+
+.df-dados dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.df-salvar {
+  width: 100%;
+  height: 46px;
+  border: 1.5px solid var(--fq-azul);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--fq-azul);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.df-salvar:hover {
+  background: #f3f6fd;
+}
+
+.df-salvar.salva {
+  background: var(--fq-azul);
+  color: #ffffff;
+}
+
+.df-salvar.salva svg {
+  fill: currentColor;
+}
+
+@media (max-width: 760px) {
+  /* No celular a janela sobe da parte de baixo da tela, como nos apps. */
+  .df-fundo {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .df-janela {
+    max-width: none;
+    max-height: 90%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

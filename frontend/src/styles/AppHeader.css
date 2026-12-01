@@ -344,3 +344,106 @@
     display: none;
   }
 }
+
+/* Lista de resultados da busca, presa logo abaixo do campo. */
+.fq-busca {
+  position: relative;
+}
+
+.fq-busca-resultados {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  width: 340px;
+  max-height: 360px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--fq-borda);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--fq-texto);
+  box-shadow: 0 8px 24px rgba(11, 44, 110, 0.18);
+}
+
+.fq-busca-resultados li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fq-busca-resultados li.destaque {
+  background: #eef2fb;
+}
+
+.fq-busca-resultados li.fq-busca-vazio {
+  color: var(--fq-cinza);
+  font-size: 13px;
+  cursor: default;
+}
+
+.fq-busca-icone {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.fq-busca-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.fq-busca-texto strong {
+  overflow: hidden;
+  color: var(--fq-azul-escuro);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fq-busca-texto small {
+  color: var(--fq-cinza);
+  font-size: 12px;
+}
+
+.fq-busca-valor {
+  flex-shrink: 0;
+  color: var(--fq-cinza);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .fq-busca {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .fq-busca {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* No celular a lista ocupa a largura da tela, abaixo da barra do topo. */
+  .fq-busca-resultados {
+    position: fixed;
+    top: 58px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100vh - 140px);
+  }
+}

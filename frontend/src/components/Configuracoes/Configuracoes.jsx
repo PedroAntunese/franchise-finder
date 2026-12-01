@@ -1,16 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TbUserCog, TbLock, TbBellCog, TbAdjustments, TbHelpCircle } from "react-icons/tb";
-import Navbar from "../../components/Navbar/Navbar";
+import AppHeader from "../AppHeader";
+import { buscarMinhaConta } from "../../services/usuarios";
 import SecaoConta from "./SecaoConta";
 import "./Configuracoes.css";
-
-// Usuário de exemplo. Quando houver login de verdade, estes dados virão do backend.
-const USUARIO_EXEMPLO = {
-  nome: "Matheus Prado",
-  email: "matheus@email.com",
-  telefone: "(15) 99999-0000",
-  avisos: 3,
-};
 
 // Seções do menu lateral. Só "Conta" está pronta; as outras mostram "em construção".
 const SECOES = [
@@ -24,10 +17,18 @@ const SECOES = [
 export default function Configuracoes() {
   const [secao, setSecao] = useState("conta");
   const atual = SECOES.find((s) => s.id === secao);
+  const [conta, setConta] = useState(null);
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    buscarMinhaConta()
+      .then(setConta)
+      .catch((e) => setErro(e.message));
+  }, []);
 
   return (
-    <div className="config-pagina">
-      <Navbar ativo="eu" usuario={USUARIO_EXEMPLO} />
+    <div className="fq-page config-pagina">
+      <AppHeader ativo="eu" />
 
       <div className="config-corpo">
         <nav className="config-menu" aria-label="Configurações">
@@ -46,13 +47,17 @@ export default function Configuracoes() {
         </nav>
 
         <main className="config-card">
-          {secao === "conta" ? (
-            <SecaoConta usuario={USUARIO_EXEMPLO} />
-          ) : (
+          {secao !== "conta" ? (
             <>
               <h1>{atual.rotulo}</h1>
               <p className="config-sub">Esta seção ainda está em construção.</p>
             </>
+          ) : conta ? (
+            <SecaoConta conta={conta} aoSalvar={setConta} />
+          ) : (
+            <p className="config-sub" role={erro ? "alert" : "status"}>
+              {erro || "Carregando seus dados..."}
+            </p>
           )}
         </main>
       </div>

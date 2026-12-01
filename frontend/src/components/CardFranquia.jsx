@@ -1,16 +1,13 @@
-import { Link } from "react-router-dom";
+import { useCallback, useState } from "react";
 import Icone from "./Icone";
+import DetalhesFranquia from "./DetalhesFranquia";
+import { ICONE_SEGMENTO } from "../data/franquias";
 import "../styles/Franquias.css";
 
-const ICONE_SEGMENTO = {
-  "Alimentação": "alimentacao",
-  "Pets": "pets",
-  "Beleza": "beleza",
-  "Saúde": "saude",
-  "Educação": "educacao",
-};
-
 export default function CardFranquia({ franquia, salva, aoSalvar }) {
+  const [detalhesAbertos, setDetalhesAbertos] = useState(false);
+  const fecharDetalhes = useCallback(() => setDetalhesAbertos(false), []);
+
   return (
     <article className="fr-card">
       <div className="fr-capa" style={{ background: franquia.cor }}>
@@ -39,10 +36,12 @@ export default function CardFranquia({ franquia, salva, aoSalvar }) {
         <p className="fr-numeros">
           R$ {franquia.investimento} mil · {franquia.retorno[0]} a {franquia.retorno[1]} meses
         </p>
-        <Link to="/franquia" className="fr-detalhes">
+        <button type="button" className="fr-detalhes" onClick={() => setDetalhesAbertos(true)}>
           Ver detalhes
-        </Link>
+        </button>
       </div>
+
+      {detalhesAbertos && <DetalhesFranquia franquia={franquia} aoFechar={fecharDetalhes} />}
     </article>
   );
 }

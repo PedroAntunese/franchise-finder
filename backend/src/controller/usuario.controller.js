@@ -8,6 +8,10 @@ export async function buscarPorId(req, res) {
   res.json(await service.buscarPorId(req.params.id));
 }
 
+export async function buscarPerfil(req, res) {
+  res.json(await service.buscarPerfil(req.params.id));
+}
+
 export async function atualizar(req, res) {
   res.json(await service.atualizar(req.params.id, req.body ?? {}));
 }
