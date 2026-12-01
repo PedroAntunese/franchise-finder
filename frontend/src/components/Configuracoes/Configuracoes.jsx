@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TbUserCog, TbLock, TbBellCog, TbAdjustments, TbHelpCircle } from "react-icons/tb";
 import AppHeader from "../AppHeader";
-import { obterUsuario } from "../../services/api";
+import { buscarMinhaConta } from "../../services/usuarios";
 import SecaoConta from "./SecaoConta";
 import "./Configuracoes.css";
 
@@ -17,8 +17,14 @@ const SECOES = [
 export default function Configuracoes() {
   const [secao, setSecao] = useState("conta");
   const atual = SECOES.find((s) => s.id === secao);
-  // A sessão ainda não guarda telefone; o campo começa vazio até o backend devolvê-lo.
-  const usuario = { telefone: "", ...obterUsuario() };
+  const [conta, setConta] = useState(null);
+  const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    buscarMinhaConta()
+      .then(setConta)
+      .catch((e) => setErro(e.message));
+  }, []);
 
   return (
     <div className="fq-page config-pagina">
@@ -41,13 +47,17 @@ export default function Configuracoes() {
         </nav>
 
         <main className="config-card">
-          {secao === "conta" ? (
-            <SecaoConta usuario={usuario} />
-          ) : (
+          {secao !== "conta" ? (
             <>
               <h1>{atual.rotulo}</h1>
               <p className="config-sub">Esta seção ainda está em construção.</p>
             </>
+          ) : conta ? (
+            <SecaoConta conta={conta} aoSalvar={setConta} />
+          ) : (
+            <p className="config-sub" role={erro ? "alert" : "status"}>
+              {erro || "Carregando seus dados..."}
+            </p>
           )}
         </main>
       </div>

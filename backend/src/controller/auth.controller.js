@@ -10,5 +10,5 @@ export async function login(req, res) {
 }
 
 export async function eu(req, res) {
-  res.json(await usuarios.buscarPorId(req.usuario.id));
+  res.json(await usuarios.buscarConta(req.usuario.id));
 }

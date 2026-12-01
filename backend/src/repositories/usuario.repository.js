@@ -3,6 +3,8 @@ import db from '../config/db.js';
 
 // Colunas que podem sair da API. A senha_hash nunca entra nesta lista.
 const COLUNAS_PUBLICAS = 'id, nome, email, tipo, criado_em';
+// O telefone só aparece para o próprio dono da conta, não na lista de usuários.
+const COLUNAS_DA_CONTA = `${COLUNAS_PUBLICAS}, telefone`;
 
 export async function listar() {
   const [linhas] = await db.query(`SELECT ${COLUNAS_PUBLICAS} FROM usuarios ORDER BY id DESC`);
@@ -12,6 +14,33 @@ export async function listar() {
 export async function buscarPorId(id) {
   const [linhas] = await db.query(`SELECT ${COLUNAS_PUBLICAS} FROM usuarios WHERE id = ?`, [id]);
   return linhas[0];
+}
+
+export async function buscarConta(id) {
+  const [linhas] = await db.query(`SELECT ${COLUNAS_DA_CONTA} FROM usuarios WHERE id = ?`, [id]);
+  return linhas[0];
+}
+
+// Perfil público, mostrado ao clicar no autor de um post. Do franqueador sai só a cidade,
+// nunca CPF nem endereço.
+export async function buscarPerfil(id) {
+  const [linhas] = await db.query(
+    `SELECT u.id, u.nome, u.tipo, u.criado_em,
+            fr.cidade, fr.estado, fo.nome_unidade,
+            (SELECT COUNT(*) FROM posts p WHERE p.usuario_id = u.id) AS publicacoes
+       FROM usuarios u
+       LEFT JOIN franqueadores fr ON fr.usuario_id = u.id
+       LEFT JOIN franqueados fo ON fo.usuario_id = u.id
+      WHERE u.id = ?`,
+    [id]
+  );
+  return linhas[0];
+}
+
+// Usado só para conferir a senha atual antes de trocá-la.
+export async function buscarSenhaHash(id) {
+  const [linhas] = await db.query('SELECT senha_hash FROM usuarios WHERE id = ?', [id]);
+  return linhas[0]?.senha_hash;
 }
 
 // Usado só no login: aqui o hash da senha vem junto, para comparar.
@@ -63,11 +92,12 @@ export async function criar(usuario, perfil) {
   }
 }
 
-export async function atualizar(id, { nome, email }) {
-  const [resultado] = await db.query(
-    'UPDATE usuarios SET nome = ?, email = ? WHERE id = ?',
-    [nome, email, id]
-  );
+// senhaHash só vem quando a pessoa troca a senha; sem ele, a senha atual continua.
+export async function atualizar(id, { nome, email, telefone, senhaHash }) {
+  const colunas = { nome, email, telefone };
+  if (senhaHash) colunas.senha_hash = senhaHash;
+
+  const [resultado] = await db.query('UPDATE usuarios SET ? WHERE id = ?', [colunas, id]);
   return resultado.affectedRows > 0;
 }
 

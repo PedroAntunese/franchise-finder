@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Icone from "./Icone";
 import ComentariosPost from "./ComentariosPost";
 import VisualizadorDeFoto from "./VisualizadorDeFoto";
+import DetalhesPerfil from "./DetalhesPerfil";
 import { enderecoDaImagem, curtirPost } from "../services/posts";
 import { iniciais, rotuloTipo } from "../utils/usuario";
 import "../styles/Feed.css";
@@ -25,6 +26,9 @@ export default function PostFeed({ post, salvo, aoSalvar }) {
   const [totalComentarios, setTotalComentarios] = useState(post.comentarios);
   const [comentariosAbertos, setComentariosAbertos] = useState(false);
   const [fotoAberta, setFotoAberta] = useState(null); // posição da foto na janela, ou null se fechada
+  const [perfilAberto, setPerfilAberto] = useState(false);
+  // Fica igual entre renders: a janela usa como dependência do efeito que escuta o Esc.
+  const fecharPerfil = useCallback(() => setPerfilAberto(false), []);
 
   // Muda na tela na hora e depois confirma com o servidor. Se der erro, volta como estava.
   async function alternarCurtida() {
@@ -44,10 +48,15 @@ export default function PostFeed({ post, salvo, aoSalvar }) {
   return (
     <article className="fd-card fq-card">
       <header className="fd-post-topo">
-        <div className="fd-post-logo">{iniciais(autor.nome)}</div>
+        <button type="button" className="fd-post-logo" aria-label={`Ver perfil de ${autor.nome}`}
+          onClick={() => setPerfilAberto(true)}>
+          {iniciais(autor.nome)}
+        </button>
         <div className="fd-post-info">
           <div className="fd-post-nome">
-            <strong>{autor.nome}</strong>
+            <button type="button" className="fd-post-autor" onClick={() => setPerfilAberto(true)}>
+              {autor.nome}
+            </button>
             <span className="fq-tag">{rotuloTipo(autor.tipo)}</span>
           </div>
           <small>
@@ -104,6 +113,8 @@ export default function PostFeed({ post, salvo, aoSalvar }) {
       {comentariosAbertos && (
         <ComentariosPost postId={post.id} aoComentar={() => setTotalComentarios((n) => n + 1)} />
       )}
+
+      {perfilAberto && <DetalhesPerfil autor={autor} aoFechar={fecharPerfil} />}
 
       {fotoAberta !== null && (
         <VisualizadorDeFoto fotos={fotos} inicial={fotoAberta} aoFechar={() => setFotoAberta(null)} />

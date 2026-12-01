@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import Icone from "../components/Icone";
 import PostFeed from "../components/PostFeed";
 import NovoPost from "../components/NovoPost";
+import DetalhesFranquia from "../components/DetalhesFranquia";
 import useListaSalva from "../hooks/useListaSalva";
 import { LISTA_POSTS_SALVOS } from "../data/posts";
-import { LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
+import { FRANQUIAS, ICONE_SEGMENTO, LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
 import { obterUsuario, encerrarSessao } from "../services/api";
 import { listarPosts } from "../services/posts";
 import { primeiroNome, iniciais, rotuloTipo } from "../utils/usuario";
@@ -18,11 +19,8 @@ const perfilFixo = {
   interesse: { segmentos: "Alimentação e Pets", faixa: "R$ 80 a 150 mil" },
 };
 
-const emAlta = [
-  { nome: "Pão Dourado", segmento: "Alimentação", icone: "alimentacao" },
-  { nome: "Barba Real", segmento: "Beleza", icone: "beleza" },
-  { nome: "PetMais", segmento: "Pets", icone: "pets" },
-];
+// Ids de data/franquias.js, para o clique abrir os dados da mesma franquia que aparece em /franquias.
+const emAlta = [4, 3, 2].map((id) => FRANQUIAS.find((f) => f.id === id));
 
 // Só quem tem marca ou unidade publica. O back-end confere a mesma regra.
 const TIPOS_QUE_PUBLICAM = ["franqueador", "franqueado"];
@@ -42,6 +40,9 @@ export default function Feed() {
   const [posts, setPosts] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const [franquiaAberta, setFranquiaAberta] = useState(null);
+  // Fica igual entre renders: a janela usa como dependência do efeito que escuta o Esc.
+  const fecharFranquia = useCallback(() => setFranquiaAberta(null), []);
 
   useEffect(() => {
     listarPosts()
@@ -141,12 +142,14 @@ export default function Feed() {
             <h2>Franquias em alta</h2>
             <ul className="fd-em-alta">
               {emAlta.map((f) => (
-                <li key={f.nome}>
+                <li key={f.id}>
                   <span className="fd-em-alta-icone">
-                    <Icone nome={f.icone} tamanho={16} />
+                    <Icone nome={ICONE_SEGMENTO[f.segmento]} tamanho={16} />
                   </span>
                   <div>
-                    <Link to="/franquia">{f.nome}</Link>
+                    <button type="button" className="fd-em-alta-nome" onClick={() => setFranquiaAberta(f)}>
+                      {f.nome}
+                    </button>
                     <small>{f.segmento}</small>
                   </div>
                 </li>
@@ -156,6 +159,8 @@ export default function Feed() {
               Ver todas
             </Link>
           </section>
+
+          {franquiaAberta && <DetalhesFranquia franquia={franquiaAberta} aoFechar={fecharFranquia} />}
 
           <footer className="fd-rodape">
             <nav>

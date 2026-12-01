@@ -154,11 +154,12 @@ Todos os endpoints ficam sob `http://localhost:3001/api`.
 |---|---|---|---|
 | `POST` | `/auth/cadastro` | Não | Cria uma conta de `franqueador`, `franqueado` ou `investidor` (veja abaixo o que cada um envia). |
 | `POST` | `/auth/login` | Não | Retorna o token JWT e os dados do usuário. |
-| `GET` | `/auth/eu` | Sim | Dados do usuário logado. Serve para conferir se o token ainda vale. |
+| `GET` | `/auth/eu` | Sim | Dados do usuário logado, com o `telefone` (que não aparece nas outras rotas). Serve para conferir se o token ainda vale. |
 | `GET` | `/usuarios` | Sim | Lista os usuários. |
 | `GET` | `/usuarios/:id` | Sim | Busca um usuário pelo id. |
-| `PUT` | `/usuarios/:id` | Sim, só a própria conta | Atualiza nome e e-mail. |
-| `DELETE` | `/usuarios/:id` | Sim, só a própria conta | Remove a conta. |
+| `GET` | `/usuarios/:id/perfil` | Sim | Perfil público: `nome`, `tipo`, `membroDesde`, `cidade` (franqueador), `unidade` (franqueado) e o número de `publicacoes`. Sem e-mail, telefone ou documentos. |
+| `PUT` | `/usuarios/:id` | Sim, só a própria conta | Atualiza `nome`, `email` e `telefone` (opcional, com DDD). Para trocar a senha, envie também `senhaAtual` e `novaSenha`. Devolve a conta atualizada. |
+| `DELETE` | `/usuarios/:id` | Sim, só a própria conta | Remove a conta e, em cascata, o perfil, os posts, as curtidas e os comentários dela. |
 | `GET` | `/posts` | Sim | Lista os 50 posts mais recentes do Feed. |
 | `POST` | `/posts` | Sim, só `franqueador` e `franqueado` | Publica um post (veja abaixo). |
 | `GET` | `/posts/imagens/:id` | Não | Devolve o arquivo de uma foto de post, para usar no `<img src>`. |
@@ -251,8 +252,10 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/components/NovoPost.jsx` e `PostFeed.jsx`: caixa "No que você está pensando?" para publicar e o cartão de cada post, com curtir e comentar.
 - `src/components/ComentariosPost.jsx`: comentários de um post, abertos pelo botão de comentar.
 - `src/components/VisualizadorDeFoto.jsx`: janela que mostra a foto ampliada por cima do Feed.
+- `src/components/DetalhesPerfil.jsx`: janela com o perfil público de quem publicou, aberta ao clicar no nome ou na foto do autor de um post. Reaproveita a janela de `DetalhesFranquia.css`.
 - `src/components/DetalhesFranquia.jsx`: janela com os dados de uma franquia, aberta pela busca do cabeçalho (`AppHeader`) e pelo "Ver detalhes" do `CardFranquia`, sem sair da tela atual.
 - `src/services/posts.js`: chamadas da API de posts, curtidas e comentários.
+- `src/services/usuarios.js`: busca, atualiza e exclui a conta logada (tela de Configurações) e mantém a sessão do navegador em dia.
 - `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed).
 - `src/pages/EmConstrucao.jsx`: tela provisória dos links que ainda não têm página, e da página não encontrada.
 - `src/services/api.js`: `requisicao()` faz o `fetch`, envia JSON e o token. Também guarda e apaga a sessão no `localStorage`.
