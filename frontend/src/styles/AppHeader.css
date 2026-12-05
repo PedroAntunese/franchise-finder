@@ -347,6 +347,27 @@
   }
 }
 
+/* "!" vermelho no avatar: o franqueador ainda não preencheu os dados do investidor. */
+.fq-eu-topo {
+  position: relative;
+}
+
+.fq-pendencia {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
 /* Lista de resultados da busca, presa logo abaixo do campo. */
 .fq-busca {
   position: relative;
@@ -416,12 +437,6 @@
 }
 
 .fq-busca-texto small {
-  color: var(--fq-cinza);
-  font-size: 12px;
-}
-
-.fq-busca-valor {
-  flex-shrink: 0;
   color: var(--fq-cinza);
   font-size: 12px;
 }

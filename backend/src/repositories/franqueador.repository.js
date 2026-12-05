@@ -15,6 +15,25 @@ export async function buscarEmpresaPorCnpj(cnpj) {
   return linhas[0] ?? null;
 }
 
+// Dados da empresa informados no cadastro, mostrados nas Configurações do próprio franqueador.
+// Contas criadas antes do cadastro com empresa (migration 20261204000000) não têm empresa e guardam
+// o endereço em franqueadores; por isso o COALESCE e os campos da empresa podem vir nulos.
+export async function buscarEmpresaDoUsuario(usuarioId) {
+  const [linhas] = await db.query(
+    `SELECT em.cnpj, em.razao_social AS razaoSocial, em.segmento,
+            COALESCE(ee.cep, fr.cep) AS cep, COALESCE(ee.rua, fr.rua) AS rua,
+            COALESCE(ee.numero, fr.numero) AS numero, COALESCE(ee.complemento, fr.complemento) AS complemento,
+            COALESCE(ee.bairro, fr.bairro) AS bairro, COALESCE(ee.cidade, fr.cidade) AS cidade,
+            COALESCE(ee.estado, fr.estado) AS estado
+       FROM franqueadores fr
+       LEFT JOIN empresas em ON em.usuario_id = fr.usuario_id
+       LEFT JOIN enderecos_empresa ee ON ee.empresa_id = em.id
+      WHERE fr.usuario_id = ?`,
+    [usuarioId]
+  );
+  return linhas[0] ?? null;
+}
+
 // As quatro gravações são tudo ou nada: se qualquer uma falhar, o rollback desfaz as anteriores.
 export async function criar({ usuario, responsavel, empresa, endereco }) {
   const conexao = await db.getConnection();

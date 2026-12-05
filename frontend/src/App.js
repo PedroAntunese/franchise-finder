@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { obterToken } from "./services/api";
+import { obterToken, obterUsuario } from "./services/api";
+import { conferirSessao } from "./services/usuarios";
 
 // Entrada (Matheus)
 import Home from "./components/Home/Tela-Inicial/Home.jsx";
@@ -23,8 +24,23 @@ import Configuracoes from "./components/Configuracoes/Configuracoes.jsx";
 // Telas internas só abrem com sessão. Esconder a tela não protege os dados:
 // a checagem de verdade acontece no servidor, que exige o token nas rotas protegidas.
 function Protegida({ children }) {
+    // As telas leem a sessão ao renderizar. Se a conferência mudar a sessão, a chave nova
+    // remonta a tela com o nome atualizado (ou manda para o login, se o token venceu).
+    const [versao, setVersao] = useState(0);
+    useEffect(() => {
+        let ativo = true;
+        const nomeAntes = obterUsuario()?.nome;
+        if (obterToken()) {
+            conferirSessao().then(() => {
+                const mudou = !obterToken() || obterUsuario()?.nome !== nomeAntes;
+                if (ativo && mudou) setVersao((v) => v + 1);
+            });
+        }
+        return () => { ativo = false; };
+    }, []);
+
     if (!obterToken()) return <Navigate to="/login" replace />;
-    return children;
+    return <React.Fragment key={versao}>{children}</React.Fragment>;
 }
 
 // Links que já aparecem nas telas, mas cujas páginas ainda não existem.

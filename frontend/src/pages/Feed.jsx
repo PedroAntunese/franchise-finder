@@ -7,7 +7,8 @@ import NovoPost from "../components/NovoPost";
 import DetalhesFranquia from "../components/DetalhesFranquia";
 import useListaSalva from "../hooks/useListaSalva";
 import { LISTA_POSTS_SALVOS } from "../data/posts";
-import { FRANQUIAS, ICONE_SEGMENTO, LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
+import { ICONE_SEGMENTO, LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
+import useFranquias from "../hooks/useFranquias";
 import { obterUsuario, encerrarSessao } from "../services/api";
 import { listarPosts } from "../services/posts";
 import { nomeDeTratamento, iniciais, rotuloTipo } from "../utils/usuario";
@@ -18,9 +19,6 @@ const perfilFixo = {
   visitas: 32,
   interesse: { segmentos: "Alimentação e Pets", faixa: "R$ 80 a 150 mil" },
 };
-
-// Ids de data/franquias.js, para o clique abrir os dados da mesma franquia que aparece em /franquias.
-const emAlta = [4, 3, 2].map((id) => FRANQUIAS.find((f) => f.id === id));
 
 // Só quem tem marca ou unidade publica. O back-end confere a mesma regra.
 const TIPOS_QUE_PUBLICAM = ["franqueador", "franqueado"];
@@ -37,6 +35,11 @@ export default function Feed() {
   const usuario = obterUsuario();
   const postsSalvos = useListaSalva(LISTA_POSTS_SALVOS);
   const franquiasSalvas = useListaSalva(LISTA_FRANQUIAS_SALVAS);
+  const { franquias } = useFranquias();
+  // As três marcas cadastradas mais recentemente (a API já devolve nessa ordem).
+  const novas = franquias.slice(0, 3);
+  // Conta só as salvas que ainda existem, como a página Salvas.
+  const totalSalvas = franquias.filter((f) => franquiasSalvas.tem(f.id)).length;
   const [posts, setPosts] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
@@ -99,7 +102,7 @@ export default function Feed() {
               <dl className="fd-perfil-numeros">
                 <div>
                   <dt>Marcas salvas</dt>
-                  <dd>{franquiasSalvas.ids.length}</dd>
+                  <dd>{totalSalvas}</dd>
                 </div>
                 <div>
                   <dt>Visitas</dt>
@@ -139,9 +142,10 @@ export default function Feed() {
 
         <aside className="fd-coluna">
           <section className="fq-card fd-box">
-            <h2>Franquias em alta</h2>
+            <h2>Novas franquias</h2>
+            {novas.length === 0 && <p className="fd-em-alta-vazio">Nenhuma franquia cadastrada ainda.</p>}
             <ul className="fd-em-alta">
-              {emAlta.map((f) => (
+              {novas.map((f) => (
                 <li key={f.id}>
                   <span className="fd-em-alta-icone">
                     <Icone nome={ICONE_SEGMENTO[f.segmento]} tamanho={16} />

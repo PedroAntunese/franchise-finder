@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CampoConta from "./CampoConta";
+import DadosEmpresa from "./DadosEmpresa";
 import JanelaConfirmacao from "../JanelaConfirmacao";
 import { emailValido, mascaraTelefone, somenteDigitos, validarSenha } from "./validacoes";
 import { atualizarConta, excluirConta } from "../../services/usuarios";
@@ -146,6 +147,8 @@ export default function SecaoConta({ conta, aoSalvar }) {
           {mensagem.texto && <p className={mensagem.erro ? "erro" : ""}>{mensagem.texto}</p>}
         </div>
       </form>
+
+      {conta.tipo === "franqueador" && <DadosEmpresa empresa={conta.empresa} endereco={conta.endereco} />}
 
       <section className="config-perigo">
         <button className="config-excluir" type="button" onClick={() => setConfirmandoExclusao(true)} disabled={enviando}>

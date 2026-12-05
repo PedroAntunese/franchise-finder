@@ -1,3 +1,5 @@
+// Marcas fictícias, usadas só pelo modo simulado (api_simulada.js). Com a API real, as franquias
+// são os franqueadores cadastrados (GET /franquias), carregadas pelo hook useFranquias.
 export const FRANQUIAS = [
   { id: 1, nome: "Café Delícia", segmento: "Alimentação", cidade: "Sorocaba", investimento: 95, retorno: [18, 24], compatibilidade: 92, cor: "#5b3a2b" },
   { id: 2, nome: "PetMais", segmento: "Pets", cidade: "Campinas", investimento: 78, retorno: [14, 20], compatibilidade: 88, cor: "#1f5f6b" },
@@ -21,4 +23,15 @@ export const ICONE_SEGMENTO = {
   "Educação": "educacao",
 };
 
-export const LISTA_FRANQUIAS_SALVAS = "franquias_salvas";
+// Cor da capa do card, por segmento: as franquias cadastradas não têm cor própria.
+export const COR_SEGMENTO = {
+  "Alimentação": "#5b3a2b",
+  "Pets": "#1f5f6b",
+  "Beleza": "#6a407b",
+  "Saúde": "#234b9a",
+  "Educação": "#2f6b50",
+};
+
+// Nome novo de propósito: a lista antiga ("franquias_salvas") guardava ids das marcas fictícias,
+// que coincidiriam com ids das empresas reais e marcariam como salva uma marca que ninguém salvou.
+export const LISTA_FRANQUIAS_SALVAS = "marcas_salvas";

@@ -20,6 +20,24 @@ export async function atualizarConta(dados) {
     return conta;
 }
 
+// A sessão guarda o nome do momento do login. Se ele mudar depois (ex.: login feito antes de a
+// razão social virar o nome de exibição), o cabeçalho e o Feed ficariam com o nome velho até sair e
+// entrar de novo. Por isso a conta é conferida uma vez por carregamento do app.
+let conferencia = null;
+export function conferirSessao() {
+    if (!conferencia) {
+        conferencia = buscarMinhaConta()
+            .then((conta) => {
+                const antes = obterUsuario();
+                const nome = conta.nomeExibicao ?? conta.nome;
+                if (antes && antes.nome !== nome) salvarSessao(obterToken(), { ...antes, nome });
+            })
+            // 401: a requisicao() já encerrou a sessão. Outros erros (API fora) não mudam nada.
+            .catch(() => {});
+    }
+    return conferencia;
+}
+
 export async function excluirConta() {
     await requisicao(`/usuarios/${obterUsuario().id}`, "DELETE");
     encerrarSessao();

@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/usuario.repository.js';
+import * as franqueadores from '../repositories/franqueador.repository.js';
 import AppError from '../utils/AppError.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -14,10 +15,21 @@ export async function buscarPorId(id) {
 }
 
 // Dados da própria conta, com o telefone. Usado pela tela de Configurações.
+// O franqueador recebe também a empresa e o endereço do cadastro, no mesmo formato do corpo
+// de POST /auth/cadastro/franqueador.
 export async function buscarConta(id) {
   const usuario = await repo.buscarConta(id);
   if (!usuario) throw new AppError('Usuário não encontrado', 404);
-  return usuario;
+  if (usuario.tipo !== 'franqueador') return usuario;
+
+  const dados = await franqueadores.buscarEmpresaDoUsuario(id);
+  if (!dados) return { ...usuario, empresa: null, endereco: null };
+  const { cnpj, razaoSocial, segmento, ...endereco } = dados;
+  return {
+    ...usuario,
+    empresa: cnpj ? { cnpj, razaoSocial, segmento } : null,
+    endereco: endereco.cep ? endereco : null,
+  };
 }
 
 // O que qualquer usuário logado pode ver de outro: sem e-mail, telefone ou documentos.

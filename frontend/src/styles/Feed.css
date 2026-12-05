@@ -319,6 +319,12 @@ button.fd-post-logo {
   font-size: 10px;
 }
 
+.fd-em-alta-vazio {
+  margin: 0;
+  color: var(--fq-cinza);
+  font-size: 12px;
+}
+
 .fd-ver-todas {
   display: inline-block;
   margin-top: 12px;

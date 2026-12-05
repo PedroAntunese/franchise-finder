@@ -5,8 +5,10 @@ import DetalhesFranquia from "./DetalhesFranquia";
 import { obterUsuario } from "../services/api";
 import { iniciais } from "../utils/usuario";
 import useListaSalva from "../hooks/useListaSalva";
+import useFranquias from "../hooks/useFranquias";
+import useDadosPendentes from "../hooks/useDadosPendentes";
 import { AVISOS, LIDOS_INICIAIS, LISTA_LIDOS } from "../data/avisos";
-import { FRANQUIAS, ICONE_SEGMENTO } from "../data/franquias";
+import { ICONE_SEGMENTO } from "../data/franquias";
 import logoMarca from "./Assets/logo-ff.png";
 import "../styles/AppHeader.css";
 
@@ -30,6 +32,7 @@ export default function AppHeader({ ativo, children }) {
   const usuario = obterUsuario();
   const lidos = useListaSalva(LISTA_LIDOS, LIDOS_INICIAIS);
   const badges = { avisos: AVISOS.filter((a) => !lidos.tem(a.id)).length };
+  const dadosPendentes = useDadosPendentes();
 
   // A busca não sai da tela atual: os resultados aparecem numa lista logo abaixo do campo
   // e a franquia escolhida abre numa janela por cima da página.
@@ -39,9 +42,10 @@ export default function AppHeader({ ativo, children }) {
   const [franquiaAberta, setFranquiaAberta] = useState(null);
   const fecharDetalhes = useCallback(() => setFranquiaAberta(null), []);
 
+  const { franquias } = useFranquias();
   const termo = normalizar(busca.trim());
   const resultados = termo
-    ? FRANQUIAS.filter((f) => normalizar(`${f.nome} ${f.segmento} ${f.cidade}`).includes(termo)).slice(0, MAX_RESULTADOS)
+    ? franquias.filter((f) => normalizar(`${f.nome} ${f.segmento} ${f.cidade}`).includes(termo)).slice(0, MAX_RESULTADOS)
     : [];
   const mostrarLista = listaAberta && termo !== "";
 
@@ -133,7 +137,6 @@ export default function AppHeader({ ativo, children }) {
                           {f.segmento} · {f.cidade}
                         </small>
                       </span>
-                      <span className="fq-busca-valor">R$ {f.investimento} mil</span>
                     </li>
                   ))
                 )}
@@ -142,8 +145,10 @@ export default function AppHeader({ ativo, children }) {
           </div>
 
           {/* No celular o "Eu" sobe para o topo e o menu vira a barra fixa embaixo, como nos apps de rede social. */}
-          <Link to="/perfil" className="fq-eu-topo" aria-label="Meu perfil">
+          <Link to="/perfil" className="fq-eu-topo"
+            aria-label={dadosPendentes ? "Meu perfil: preencha os dados do investidor" : "Meu perfil"}>
             <span className="fq-avatar-mini">{usuario ? iniciais(usuario.nome) : ""}</span>
+            {dadosPendentes && <span className="fq-pendencia" aria-hidden="true">!</span>}
           </Link>
 
           <nav className="fq-nav">
@@ -168,7 +173,12 @@ export default function AppHeader({ ativo, children }) {
             <span className="fq-nav-divider" aria-hidden="true" />
 
             <Link to="/perfil" className={`fq-nav-item fq-nav-eu${ativo === "eu" ? " ativo" : ""}`}>
-              <span className="fq-avatar-mini">{usuario ? iniciais(usuario.nome) : ""}</span>
+              <span className="fq-nav-icon">
+                <span className="fq-avatar-mini">{usuario ? iniciais(usuario.nome) : ""}</span>
+                {dadosPendentes && (
+                  <span className="fq-pendencia" role="img" aria-label="Preencha os dados do investidor">!</span>
+                )}
+              </span>
               Eu
             </Link>
           </nav>

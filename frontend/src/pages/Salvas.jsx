@@ -4,7 +4,8 @@ import AppHeader from "../components/AppHeader";
 import CardFranquia from "../components/CardFranquia";
 import PostFeed from "../components/PostFeed";
 import useListaSalva from "../hooks/useListaSalva";
-import { FRANQUIAS, LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
+import useFranquias from "../hooks/useFranquias";
+import { LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
 import { LISTA_POSTS_SALVOS } from "../data/posts";
 import { listarPosts } from "../services/posts";
 import "../styles/Salvas.css";
@@ -12,6 +13,7 @@ import "../styles/Salvas.css";
 // Reúne o que o usuário logado salvou: franquias (em /franquias) e publicações (no Feed).
 export default function Salvas() {
   const [aba, setAba] = useState("franquias");
+  const { franquias: todasAsFranquias } = useFranquias();
   const franquiasSalvas = useListaSalva(LISTA_FRANQUIAS_SALVAS);
   const postsSalvos = useListaSalva(LISTA_POSTS_SALVOS);
   const [todosOsPosts, setTodosOsPosts] = useState([]);
@@ -21,7 +23,7 @@ export default function Salvas() {
     listarPosts().then(setTodosOsPosts).catch(() => setTodosOsPosts([]));
   }, []);
 
-  const franquias = FRANQUIAS.filter((f) => franquiasSalvas.tem(f.id));
+  const franquias = todasAsFranquias.filter((f) => franquiasSalvas.tem(f.id));
   const posts = todosOsPosts.filter((p) => postsSalvos.tem(p.id));
 
   const abas = [

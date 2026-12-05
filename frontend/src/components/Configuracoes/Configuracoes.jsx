@@ -6,9 +6,12 @@ import { obterUsuario, encerrarSessao } from "../../services/api";
 import { buscarMinhaConta } from "../../services/usuarios";
 import SecaoConta from "./SecaoConta";
 import SecaoPublicacoes from "./SecaoPublicacoes";
+import SecaoDadosInvestidor from "./SecaoDadosInvestidor";
+import useDadosPendentes from "../../hooks/useDadosPendentes";
 import "./Configuracoes.css";
 
-// Seções do menu lateral. "Conta" e "Minhas publicações" estão prontas; as outras mostram "em construção".
+// Seções do menu lateral. "Conta", "Minhas publicações" e, para o franqueador, "Dados do investidor"
+// estão prontas; as outras mostram "em construção".
 // "publicaPosts": só aparece para quem pode publicar no Feed (o investidor não publica).
 const SECOES = [
   { id: "conta", rotulo: "Conta", icone: TbUserCog },
@@ -23,7 +26,9 @@ const TIPOS_QUE_PUBLICAM = ["franqueador", "franqueado"];
 
 export default function Configuracoes() {
   const navigate = useNavigate();
-  const publica = TIPOS_QUE_PUBLICAM.includes(obterUsuario()?.tipo);
+  const tipo = obterUsuario()?.tipo;
+  const publica = TIPOS_QUE_PUBLICAM.includes(tipo);
+  const dadosPendentes = useDadosPendentes();
   const secoes = SECOES.filter((s) => !s.publicaPosts || publica);
   const [secao, setSecao] = useState("conta");
   const atual = secoes.find((s) => s.id === secao);
@@ -58,6 +63,9 @@ export default function Configuracoes() {
             >
               <Icone aria-hidden="true" />
               {rotulo}
+              {id === "dados" && dadosPendentes && (
+                <span className="config-pendente" role="img" aria-label="Dados pendentes">!</span>
+              )}
             </button>
           ))}
 
@@ -70,6 +78,8 @@ export default function Configuracoes() {
         <main className="config-card">
           {secao === "publicacoes" ? (
             <SecaoPublicacoes />
+          ) : secao === "dados" && tipo === "franqueador" ? (
+            <SecaoDadosInvestidor />
           ) : secao !== "conta" ? (
             <>
               <h1>{atual.rotulo}</h1>

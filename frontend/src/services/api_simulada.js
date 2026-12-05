@@ -1,14 +1,44 @@
 // Respostas falsas usadas enquanto o banco de dados não está pronto.
 // Liga com REACT_APP_SIMULAR_API=true no frontend/.env. Nada aqui é gravado.
 // O formato imita o do back-end, assim as telas não mudam quando a API real entrar.
+import { FRANQUIAS } from "../data/franquias";
 
 // Posts e comentários do modo simulado. Somem ao recarregar a página.
 const postsSimulados = [];
 const comentariosSimulados = {}; // { idDoPost: [comentários] }
 let ultimoIdDePost = 0; // contador, e não o tamanho da lista, para não repetir id depois de uma exclusão
 
+// Dados do investidor do modo simulado. Os mesmos campos obrigatórios do back-end (franquia.service.js).
+const OBRIGATORIOS_DO_INVESTIDOR = [
+    "investimentoMinimo", "investimentoMaximo", "taxaFranquia", "royalties",
+    "faturamentoMedio", "paybackMeses", "unidadesProprias", "unidadesFranqueadas",
+];
+let dadosInvestidorSimulados = { fotos: [] };
+
+function dadosInvestidorCompletos() {
+    const { fotos, ...resto } = dadosInvestidorSimulados;
+    const campos = Object.fromEntries(Object.entries(resto).map(([nome, valor]) => [nome, valor === "" ? null : valor]));
+    const faltando = OBRIGATORIOS_DO_INVESTIDOR.filter((nome) => campos[nome] == null);
+    if (fotos.length === 0) faltando.push("fotos");
+    return { ...campos, fotos, faltando, completo: faltando.length === 0 };
+}
+
 function usuarioLogado() {
     return JSON.parse(localStorage.getItem("franchise_usuario"));
+}
+
+// Como o /auth/eu: o franqueador recebe também a empresa e o endereço do cadastro.
+function contaSimulada() {
+    const usuario = usuarioLogado();
+    if (usuario?.tipo !== "franqueador") return usuario;
+    return {
+        ...usuario,
+        empresa: { cnpj: "11222333000181", razaoSocial: "Franquia Simulada Ltda", segmento: "Alimentação" },
+        endereco: {
+            cep: "01310100", rua: "Avenida Paulista", numero: "1000", complemento: null,
+            bairro: "Bela Vista", cidade: "São Paulo", estado: "SP",
+        },
+    };
 }
 
 export async function respostaSimulada(url, metodo, dados) {
@@ -31,12 +61,22 @@ export async function respostaSimulada(url, metodo, dados) {
     if (url === "/auth/solicitacao-franqueado" && metodo === "POST") {
         return { parceira: true, marca: "Franquia Simulada" };
     }
+    if (url === "/franquias" && metodo === "GET") {
+        return FRANQUIAS.map(({ id, nome, segmento, cidade }) => ({ id, nome, segmento, cidade, estado: "SP", franqueadorId: null }));
+    }
+    if (url === "/franquias/minha/dados-investidor") {
+        if (metodo === "PUT") {
+            const { fotos, ...numeros } = dados;
+            dadosInvestidorSimulados = { ...numeros, fotos };
+        }
+        return dadosInvestidorCompletos();
+    }
     if (url === "/auth/eu" && metodo === "GET") {
-        return { telefone: null, ...usuarioLogado() };
+        return { telefone: null, ...contaSimulada() };
     }
     if (/^\/usuarios\/\d+$/.test(url) && metodo === "PUT") {
         const { senhaAtual, novaSenha, ...resto } = dados;
-        return { ...usuarioLogado(), ...resto, telefone: resto.telefone || null };
+        return { ...contaSimulada(), ...resto, telefone: resto.telefone || null };
     }
     if (/^\/usuarios\/\d+$/.test(url) && metodo === "DELETE") {
         return null;
