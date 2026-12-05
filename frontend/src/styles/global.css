@@ -29,7 +29,7 @@
 .split .btn{display:inline-flex;align-items:center;justify-content:center;font:600 .95rem var(--fonte-corpo);padding:11px 20px;border-radius:8px;border:1.5px solid #0b3b8f;text-decoration:none;cursor:pointer;transition:background .15s,box-shadow .15s}
 .split .btn-primario{background:#0b3b8f;color:#fff}
 .split .btn-primario:hover{background:#082d6d;box-shadow:0 4px 12px rgba(11,59,143,.25)}
-.split .btn-primario:disabled{opacity:.7;cursor:wait}
+.split .btn-primario:disabled{opacity:.7;cursor:not-allowed}
 .split .btn-contorno{background:#fff;color:#0b3b8f}
 .split .btn-contorno:hover{background:var(--azul-100)}
 .split .btn-bloco{width:100%;padding:13px}

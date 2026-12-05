@@ -19,6 +19,7 @@ import Avisos from "./pages/Avisos.jsx";
 import Franquias from "./pages/Franquias.jsx";
 import Salvas from "./pages/Salvas.jsx";
 import EmConstrucao from "./pages/EmConstrucao.jsx";
+import PaginaLegal from "./pages/PaginaLegal.jsx";
 import Configuracoes from "./components/Configuracoes/Configuracoes.jsx";
 
 // Telas internas só abrem com sessão. Esconder a tela não protege os dados:
@@ -45,7 +46,7 @@ function Protegida({ children }) {
 
 // Links que já aparecem nas telas, mas cujas páginas ainda não existem.
 const INTERNAS_EM_CONSTRUCAO = ["/rede", "/franquia"];
-const PUBLICAS_EM_CONSTRUCAO = ["/sobre", "/ajuda", "/privacidade"];
+const PUBLICAS_EM_CONSTRUCAO = ["/sobre", "/ajuda"];
 
 function App() {
     return (
@@ -57,6 +58,8 @@ function App() {
                 {/* Endereço antigo do login, mantido para links e favoritos que ainda apontem para ele. */}
                 <Route path="/login-franqueador" element={<Navigate to="/login?perfil=franqueador" replace />} />
                 <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+                <Route path="/termos" element={<PaginaLegal documento="termos" />} />
+                <Route path="/privacidade" element={<PaginaLegal documento="privacidade" />} />
                 <Route path="/feed" element={<Protegida><Feed /></Protegida>} />
                 <Route path="/mensagens" element={<Protegida><Mensagens /></Protegida>} />
                 <Route path="/avisos" element={<Protegida><Avisos /></Protegida>} />

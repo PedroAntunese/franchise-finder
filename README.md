@@ -300,6 +300,8 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/services/usuarios.js`: busca, atualiza e exclui a conta logada (tela de Configurações) e mantém a sessão do navegador em dia.
 - `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed). `SecaoConta.jsx` cuida dos dados de acesso e, para o franqueador, mostra em `DadosEmpresa.jsx` a empresa e o endereço do cadastro (só leitura); `SecaoPublicacoes.jsx` da aba "Minhas publicações" (editar a legenda ou excluir os próprios posts), que só aparece para franqueador e franqueado.
 - `src/pages/EmConstrucao.jsx`: tela provisória dos links que ainda não têm página, e da página não encontrada.
+- `src/data/documentosLegais.js`: textos dos Termos de Uso e da Política de Privacidade. São exibidos por `src/components/DocumentoLegal.jsx` (estilos em `src/styles/DocumentoLegal.css`) nas páginas públicas `/termos` e `/privacidade` (`src/pages/PaginaLegal.jsx`) e na janela aberta pelo aceite do cadastro.
+- `src/components/AceiteTermos.jsx`: checkbox "Li e aceito" das telas de Criar conta. Os links abrem o texto numa janela sem sair do formulário, e o botão final de criar conta só fica habilitado com o checkbox marcado.
 - `src/services/api.js`: `requisicao()` faz o `fetch`, envia JSON e o token. Também guarda e apaga a sessão no `localStorage`.
 - `src/services/api_simulada.js`: respostas falsas usadas quando `REACT_APP_SIMULAR_API=true`.
 - `src/utils/usuario.js`: nome, iniciais e rótulo do tipo do usuário logado.

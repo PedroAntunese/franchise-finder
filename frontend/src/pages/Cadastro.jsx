@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../layouts/AuthLayout";
 import CampoTexto from "../components/CampoTexto";
+import AceiteTermos from "../components/AceiteTermos";
 import CadastroFranqueador from "./CadastroFranqueador";
 import usePerfil from "../hooks/usePerfil";
 import { cadastrar, login } from "../services/auth";
@@ -85,13 +86,10 @@ function CadastroSimples({ perfil }) {
         <CampoTexto id="confirmar" label="Confirmar senha" senha autoComplete="new-password"
           value={valores.confirmar} onChange={mudar} erro={erros.confirmar} />
 
-        <label className="check">
-          <input type="checkbox" name="termos" checked={valores.termos} onChange={mudar} />
-          <span>Li e aceito os <a href="#termos">termos de uso</a> e a <a href="#privacidade">política de privacidade</a>.</span>
-        </label>
-        {erros.termos && <div className="erro erro-termos">{erros.termos}</div>}
+        <AceiteTermos marcado={valores.termos} onChange={mudar} erro={erros.termos} />
 
-        <button className="btn btn-primario btn-bloco" type="submit" disabled={enviando}>
+        <button className="btn btn-primario btn-bloco" type="submit" disabled={!valores.termos || enviando}
+          title={valores.termos ? undefined : "Aceite os termos de uso e a política de privacidade para continuar."}>
           {enviando ? "Criando..." : "Criar conta"}
         </button>
       </form>
