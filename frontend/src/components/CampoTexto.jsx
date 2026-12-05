@@ -1,13 +1,16 @@
 import { useState } from "react";
 
-export default function CampoTexto({ id, label, erro, senha = false, type = "text", ...resto }) {
+// dica: regra do campo mostrada abaixo dele enquanto não há erro (ex.: tamanho mínimo da senha).
+export default function CampoTexto({ id, label, erro, dica, senha = false, type = "text", ...resto }) {
   const [visivel, setVisivel] = useState(false);
+  const descricao = erro ? `${id}-erro` : dica ? `${id}-dica` : undefined;
   const input = (
     <input
       id={id}
       name={id}
       type={senha && !visivel ? "password" : type}
       aria-invalid={!!erro}
+      aria-describedby={descricao}
       {...resto}
     />
   );
@@ -25,7 +28,11 @@ export default function CampoTexto({ id, label, erro, senha = false, type = "tex
       ) : (
         input
       )}
-      {erro && <div className="erro">{erro}</div>}
+      {erro ? (
+        <div className="erro" id={`${id}-erro`}>{erro}</div>
+      ) : (
+        dica && <div className="dica" id={`${id}-dica`}>{dica}</div>
+      )}
     </div>
   );
 }

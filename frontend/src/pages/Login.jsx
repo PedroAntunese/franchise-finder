@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthLayout from "../layouts/AuthLayout";
 import SolicitacaoFranqueado from "./SolicitacaoFranqueado";
 import CampoTexto from "../components/CampoTexto";
@@ -17,9 +17,12 @@ export default function Login() {
 
 function EntrarComSenha({ perfil }) {
   const navigate = useNavigate();
-  const [valores, setValores] = useState({ email: "", senha: "" });
+  // Quem acabou de se cadastrar chega aqui com a mensagem de sucesso e o e-mail já preenchido.
+  const { state } = useLocation();
+  const [valores, setValores] = useState({ email: state?.email || "", senha: "" });
   const [erros, setErros] = useState({});
   const [aviso, setAviso] = useState("");
+  const sucesso = state?.mensagem;
   const [enviando, setEnviando] = useState(false);
 
   const mudar = (e) => setValores({ ...valores, [e.target.name]: e.target.value });
@@ -44,11 +47,12 @@ function EntrarComSenha({ perfil }) {
   return (
     <AuthLayout>
       <Link className="voltar" to="/">← Trocar perfil</Link>
-      <span className="etiqueta-perfil">{perfil.nome}</span>
+      <span className="etiqueta-perfil">Acesso do {perfil.nome}</span>
       <h1>Entrar na sua conta</h1>
       <p className="sub">Use seu e-mail e senha para continuar.</p>
 
       {aviso && <div className="aviso visivel" role="alert">{aviso}</div>}
+      {!aviso && sucesso && <div className="aviso visivel ok" role="status">{sucesso}</div>}
       <form onSubmit={enviar} noValidate>
         <CampoTexto id="email" label="E-mail" type="email" placeholder="voce@exemplo.com"
           autoComplete="email" value={valores.email} onChange={mudar} erro={erros.email} />

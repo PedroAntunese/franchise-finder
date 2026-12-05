@@ -51,7 +51,9 @@ export async function requisicao(url, metodo = "GET", dados = null) {
     if (!resposta.ok) {
         // Token vencido ou inválido: limpamos a sessão para a próxima tela pedir login.
         if (resposta.status === 401 && token && url !== "/auth/login") encerrarSessao();
-        throw new Error(conteudo.erro || "Não foi possível concluir a operação.");
+        const erro = new Error(conteudo.erro || "Não foi possível concluir a operação.");
+        erro.campo = conteudo.campo; // erros de formulário dizem qual campo destacar
+        throw erro;
     }
     return conteudo; // JSON da resposta já convertido em objeto/array JavaScript
 }

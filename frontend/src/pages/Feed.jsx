@@ -10,7 +10,7 @@ import { LISTA_POSTS_SALVOS } from "../data/posts";
 import { FRANQUIAS, ICONE_SEGMENTO, LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
 import { obterUsuario, encerrarSessao } from "../services/api";
 import { listarPosts } from "../services/posts";
-import { primeiroNome, iniciais, rotuloTipo } from "../utils/usuario";
+import { nomeDeTratamento, iniciais, rotuloTipo } from "../utils/usuario";
 import "../styles/Feed.css";
 
 const perfilFixo = {
@@ -56,7 +56,7 @@ export default function Feed() {
       <AppHeader ativo="inicio">
         <div className="fd-boas-vindas">
           <p>
-            {saudacao()}, {primeiroNome(usuario.nome)}
+            {saudacao()}, {nomeDeTratamento(usuario)}
           </p>
           <h1>Franquias para você em Sorocaba e região</h1>
         </div>

@@ -3,14 +3,13 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import * as repositorio from '../repositories/usuario.repository.js';
 import AppError from '../utils/AppError.js';
-import { cpfValido } from '../utils/cpf.js';
-import { limparDoc } from '../utils/documentos.js';
 
-// Os três perfis da tela inicial. O valor é gravado na coluna usuarios.tipo.
-const TIPOS_DE_CONTA = ['franqueador', 'franqueado', 'investidor'];
+// Perfis que se cadastram por esta rota. O valor é gravado na coluna usuarios.tipo.
+// O franqueador não entra aqui: ele tem rota própria (franqueador.service.js), que exige a empresa.
+const TIPOS_DE_CONTA = ['franqueado', 'investidor'];
 
-const FORMATO_DE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TAMANHO_MINIMO_DA_SENHA = 8; // o mesmo que a tela de cadastro pede
+export const FORMATO_DE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const TAMANHO_MINIMO_DA_SENHA = 8; // o mesmo que a tela de cadastro pede
 
 // ---------- Cadastro ----------
 
@@ -28,9 +27,8 @@ export async function cadastrar(dados) {
     recusar(`A senha precisa ter pelo menos ${TAMANHO_MINIMO_DA_SENHA} caracteres`);
   }
 
-  // 2. Dados que só alguns perfis têm (o investidor não tem nenhum extra)
+  // 2. Dados que só o franqueado tem (o investidor não tem nenhum extra)
   let perfil = null;
-  if (tipo === 'franqueador') perfil = lerDadosDoFranqueador(dados);
   if (tipo === 'franqueado') perfil = lerDadosDoFranqueado(dados);
 
   // 3. Grava no banco. A senha nunca é salva: só o hash dela.
@@ -39,44 +37,9 @@ export async function cadastrar(dados) {
   try {
     return await repositorio.criar({ nome, email, senhaHash, tipo }, perfil);
   } catch (erro) {
-    if (erro.code === 'ER_DUP_ENTRY') {
-      // O MySQL diz qual regra barrou, ex.: "... for key 'franqueadores.uq_franqueadores_cpf'"
-      const regraQueBarrou = erro.sqlMessage.split(' for key ').pop();
-      const campoRepetido = regraQueBarrou.includes('cpf') ? 'CPF' : 'E-mail';
-      throw new AppError(`${campoRepetido} já cadastrado`, 409);
-    }
+    if (erro.code === 'ER_DUP_ENTRY') throw new AppError('E-mail já cadastrado', 409);
     throw erro;
   }
-}
-
-// Formulário do franqueador: dados pessoais + endereço
-function lerDadosDoFranqueador(dados) {
-  const franqueador = {
-    sobrenome: texto(dados.sobrenome),
-    idade: Number(dados.idade),
-    cpf: limparDoc(dados.cpf),
-    cep: limparDoc(dados.cep),
-    rua: texto(dados.rua),
-    numero: texto(dados.numero),
-    complemento: texto(dados.complemento),
-    bairro: texto(dados.bairro),
-    cidade: texto(dados.cidade),
-    estado: texto(dados.estado).toUpperCase(),
-  };
-
-  if (!franqueador.sobrenome) recusar('Informe o sobrenome');
-  if (!Number.isInteger(franqueador.idade) || franqueador.idade < 18 || franqueador.idade > 120) {
-    recusar('Informe uma idade válida (18 anos ou mais)');
-  }
-  if (!cpfValido(franqueador.cpf)) recusar('CPF inválido');
-  if (franqueador.cep.length !== 8) recusar('CEP inválido');
-  if (!franqueador.rua) recusar('Informe a rua');
-  if (!franqueador.numero) recusar('Informe o número');
-  if (!franqueador.bairro) recusar('Informe o bairro');
-  if (!franqueador.cidade) recusar('Informe a cidade');
-  if (franqueador.estado.length !== 2) recusar('Informe o estado com 2 letras (ex.: SP)');
-
-  return franqueador;
 }
 
 // Formulário do franqueado: só o nome da unidade
@@ -109,7 +72,8 @@ export async function login(dados) {
 
   return {
     token,
-    usuario: { id: usuario.id, nome: usuario.nome, email: usuario.email, tipo: usuario.tipo },
+    // nome de exibição: razão social, nome da unidade ou nome da pessoa (repositories/nomeDeExibicao.js)
+    usuario: { id: usuario.id, nome: usuario.nome_exibicao, email: usuario.email, tipo: usuario.tipo },
   };
 }
 

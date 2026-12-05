@@ -12,7 +12,10 @@ export async function atualizarConta(dados) {
     const conta = await requisicao(`/usuarios/${antes.id}`, "PUT", dados);
 
     // O nome e o e-mail aparecem no cabeçalho e no Feed, que leem a sessão salva no navegador.
-    salvarSessao(obterToken(), { id: conta.id, nome: conta.nome, email: conta.email, tipo: conta.tipo });
+    // Lá vai o nome de exibição (razão social para franqueador, unidade para franqueado), e não
+    // conta.nome, que é o nome do responsável editado em Configurações.
+    const nome = conta.nomeExibicao ?? conta.nome;
+    salvarSessao(obterToken(), { id: conta.id, nome, email: conta.email, tipo: conta.tipo });
     if (conta.email !== antes.email) trocarDonoDasListas(antes.email, conta.email);
     return conta;
 }

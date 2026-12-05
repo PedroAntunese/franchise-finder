@@ -1,4 +1,5 @@
 // Toda resposta de erro sai no formato { erro: "mensagem" }, que é o que o front lê.
+// Erros de formulário podem trazer também { campo: "cnpj" }.
 export default function errorHandler(err, req, res, next) {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ erro: 'JSON inválido' });
@@ -13,5 +14,6 @@ export default function errorHandler(err, req, res, next) {
 
   res.status(status).json({
     erro: status === 500 ? 'Erro interno do servidor' : err.message,
+    ...(status !== 500 && err.campo ? { campo: err.campo } : {}),
   });
 }

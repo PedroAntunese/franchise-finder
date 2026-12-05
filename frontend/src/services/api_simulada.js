@@ -21,6 +21,13 @@ export async function respostaSimulada(url, metodo, dados) {
     if (url === "/auth/cadastro" && metodo === "POST") {
         return { id: 1, nome: dados.nome, email: dados.email, tipo: dados.tipo };
     }
+    if (url === "/auth/cadastro/franqueador" && metodo === "POST") {
+        const { nome, email } = dados.responsavel;
+        return { id: 1, nome, email, tipo: "franqueador" };
+    }
+    if (url.startsWith("/auth/disponibilidade") && metodo === "GET") {
+        return { disponivel: true };
+    }
     if (url === "/auth/eu" && metodo === "GET") {
         return { telefone: null, ...usuarioLogado() };
     }

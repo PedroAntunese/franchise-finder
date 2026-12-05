@@ -1,10 +1,11 @@
 // Única parte do código que conversa com o banco sobre posts. Aqui só tem SQL, nenhuma regra.
 import db from '../config/db.js';
+import { NOME_DE_EXIBICAO, JUNTAR_NOME_DE_EXIBICAO } from './nomeDeExibicao.js';
 
 // Colunas de um post no Feed. O "?" é o id de quem está vendo, para saber se essa pessoa já curtiu.
 const COLUNAS_DO_POST = `
   p.id, p.legenda, p.criado_em,
-  u.id AS autor_id, u.nome AS autor_nome, u.tipo AS autor_tipo,
+  u.id AS autor_id, ${NOME_DE_EXIBICAO} AS autor_nome, u.tipo AS autor_tipo,
   (SELECT COUNT(*) FROM post_curtidas c WHERE c.post_id = p.id) AS curtidas,
   (SELECT COUNT(*) FROM post_comentarios m WHERE m.post_id = p.id) AS comentarios,
   EXISTS (SELECT 1 FROM post_curtidas c WHERE c.post_id = p.id AND c.usuario_id = ?) AS curtiu`;
@@ -17,7 +18,7 @@ export async function listar(limite, usuarioId) {
   const [posts] = await db.query(
     `SELECT ${COLUNAS_DO_POST}
        FROM posts p
-       JOIN usuarios u ON u.id = p.usuario_id
+       JOIN usuarios u ON u.id = p.usuario_id ${JUNTAR_NOME_DE_EXIBICAO}
       ORDER BY p.criado_em DESC, p.id DESC
       LIMIT ?`,
     [usuarioId, limite]
@@ -29,7 +30,7 @@ export async function buscarPorId(id, usuarioId) {
   const [posts] = await db.query(
     `SELECT ${COLUNAS_DO_POST}
        FROM posts p
-       JOIN usuarios u ON u.id = p.usuario_id
+       JOIN usuarios u ON u.id = p.usuario_id ${JUNTAR_NOME_DE_EXIBICAO}
       WHERE p.id = ?`,
     [usuarioId, id]
   );
@@ -41,7 +42,7 @@ export async function listarDoAutor(autorId) {
   const [posts] = await db.query(
     `SELECT ${COLUNAS_DO_POST}
        FROM posts p
-       JOIN usuarios u ON u.id = p.usuario_id
+       JOIN usuarios u ON u.id = p.usuario_id ${JUNTAR_NOME_DE_EXIBICAO}
       WHERE p.usuario_id = ?
       ORDER BY p.criado_em DESC, p.id DESC`,
     [autorId, autorId]
@@ -143,14 +144,14 @@ export async function contarCurtidas(postId) {
 // ---------- Comentários ----------
 
 const COLUNAS_DO_COMENTARIO = `
-  m.id, m.texto, m.criado_em, u.id AS autor_id, u.nome AS autor_nome, u.tipo AS autor_tipo`;
+  m.id, m.texto, m.criado_em, u.id AS autor_id, ${NOME_DE_EXIBICAO} AS autor_nome, u.tipo AS autor_tipo`;
 
 // Do mais antigo para o mais novo, como numa conversa.
 export async function listarComentarios(postId) {
   const [linhas] = await db.query(
     `SELECT ${COLUNAS_DO_COMENTARIO}
        FROM post_comentarios m
-       JOIN usuarios u ON u.id = m.usuario_id
+       JOIN usuarios u ON u.id = m.usuario_id ${JUNTAR_NOME_DE_EXIBICAO}
       WHERE m.post_id = ?
       ORDER BY m.criado_em, m.id`,
     [postId]
@@ -166,7 +167,7 @@ export async function criarComentario(postId, usuarioId, texto) {
   const [linhas] = await db.query(
     `SELECT ${COLUNAS_DO_COMENTARIO}
        FROM post_comentarios m
-       JOIN usuarios u ON u.id = m.usuario_id
+       JOIN usuarios u ON u.id = m.usuario_id ${JUNTAR_NOME_DE_EXIBICAO}
       WHERE m.id = ?`,
     [resultado.insertId]
   );

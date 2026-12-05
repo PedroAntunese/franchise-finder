@@ -4,6 +4,7 @@ import CampoConta from "./CampoConta";
 import JanelaConfirmacao from "../JanelaConfirmacao";
 import { emailValido, mascaraTelefone, somenteDigitos, validarSenha } from "./validacoes";
 import { atualizarConta, excluirConta } from "../../services/usuarios";
+import { TIPOS_EMPRESA } from "../../utils/usuario";
 
 const SENHAS_VAZIAS = { atual: "", nova: "", confirmar: "" };
 
@@ -108,7 +109,8 @@ export default function SecaoConta({ conta, aoSalvar }) {
 
       <form className="config-form" onSubmit={salvar} noValidate>
         <div className="config-grade">
-          <CampoConta id="nome" label="Nome completo" autoComplete="name"
+          <CampoConta id="nome" label={TIPOS_EMPRESA.includes(conta.tipo) ? "Nome do responsável" : "Nome completo"}
+            autoComplete="name"
             value={valores.nome} onChange={mudar} erro={erros.nome} />
           <CampoConta id="email" label="Email" type="email" autoComplete="email"
             value={valores.email} onChange={mudar} erro={erros.email} />

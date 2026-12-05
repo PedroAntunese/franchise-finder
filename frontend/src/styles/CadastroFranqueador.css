@@ -1,0 +1,8 @@
+.split .titulo-etapa{font-size:1.15rem;margin-bottom:18px}
+.split .titulo-etapa:focus{outline:none}
+
+.split .acoes-etapa{display:flex;gap:12px;margin-top:4px}
+.split .acoes-etapa .btn-primario{flex:1}
+/* Aqui desabilitado quer dizer "falta preencher", e não "aguarde" como no global.css. */
+.split .acoes-etapa .btn-primario:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.split .acoes-etapa .btn-primario:disabled:hover{background:#0b3b8f}

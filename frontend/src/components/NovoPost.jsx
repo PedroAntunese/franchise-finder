@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { publicarPost } from "../services/posts";
 import { reduzirImagem } from "../utils/imagem";
-import { primeiroNome, iniciais } from "../utils/usuario";
+import { nomeDeTratamento, iniciais } from "../utils/usuario";
 import "../styles/Feed.css";
 
 const MAXIMO_DE_FOTOS = 5; // o mesmo limite do back-end (post.service.js)
@@ -63,7 +63,7 @@ export default function NovoPost({ usuario, aoPublicar }) {
         <textarea
           value={legenda}
           onChange={(e) => setLegenda(e.target.value)}
-          placeholder={`No que você está pensando, ${primeiroNome(usuario.nome)}?`}
+          placeholder={`No que você está pensando, ${nomeDeTratamento(usuario)}?`}
           aria-label="Legenda da publicação"
           maxLength={2000}
           rows={legenda ? 4 : 2}

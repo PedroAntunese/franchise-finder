@@ -1,0 +1,51 @@
+// SQL do cadastro do franqueador: usuário, responsável, empresa e endereço da empresa.
+import db from '../config/db.js';
+
+export async function cnpjEmUso(cnpj) {
+  const [linhas] = await db.query('SELECT 1 FROM empresas WHERE cnpj = ? LIMIT 1', [cnpj]);
+  return linhas.length > 0;
+}
+
+// As quatro gravações são tudo ou nada: se qualquer uma falhar, o rollback desfaz as anteriores.
+export async function criar({ usuario, responsavel, empresa, endereco }) {
+  const conexao = await db.getConnection();
+
+  try {
+    await conexao.beginTransaction();
+
+    const [resultado] = await conexao.query(
+      'INSERT INTO usuarios (nome, email, telefone, senha_hash, tipo) VALUES (?, ?, ?, ?, ?)',
+      [usuario.nome, usuario.email, usuario.telefone, usuario.senhaHash, usuario.tipo]
+    );
+    const usuarioId = resultado.insertId;
+
+    await conexao.query(
+      'INSERT INTO franqueadores (usuario_id, sobrenome, data_nascimento, cpf) VALUES (?, ?, ?, ?)',
+      [usuarioId, responsavel.sobrenome, responsavel.dataNascimento, responsavel.cpf]
+    );
+
+    const [empresaCriada] = await conexao.query(
+      'INSERT INTO empresas (usuario_id, cnpj, razao_social, segmento) VALUES (?, ?, ?, ?)',
+      [usuarioId, empresa.cnpj, empresa.razaoSocial, empresa.segmento]
+    );
+
+    await conexao.query(
+      `INSERT INTO enderecos_empresa
+         (empresa_id, cep, rua, numero, complemento, bairro, cidade, estado)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        empresaCriada.insertId, endereco.cep, endereco.rua, endereco.numero,
+        endereco.complemento || null, endereco.bairro, endereco.cidade, endereco.estado,
+      ]
+    );
+
+    await conexao.commit();
+    // O franqueador aparece no sistema pela razão social (veja nomeDeExibicao.js).
+    return { id: usuarioId, nome: empresa.razaoSocial, email: usuario.email, tipo: usuario.tipo };
+  } catch (erro) {
+    await conexao.rollback();
+    throw erro;
+  } finally {
+    conexao.release();
+  }
+}

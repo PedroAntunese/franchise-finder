@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import Icone from "../components/Icone";
 import { obterUsuario } from "../services/api";
-import { primeiroNome } from "../utils/usuario";
+import { nomeDeTratamento } from "../utils/usuario";
 import "../styles/Mensagens.css";
 
 function conversasIniciais(nomeUsuario) {
@@ -74,7 +74,7 @@ function Avatar({ conversa }) {
 export default function Mensagens() {
   const usuario = obterUsuario();
   const [conversas, setConversas] = useState(() =>
-    conversasIniciais(primeiroNome(usuario.nome))
+    conversasIniciais(nomeDeTratamento(usuario))
   );
   // A conversa aberta fica na URL (?conversa=id): no celular, o "voltar" do aparelho fecha a conversa e volta para a lista.
   const [params, setParams] = useSearchParams();

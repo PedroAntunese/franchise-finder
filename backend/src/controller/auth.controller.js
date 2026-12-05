@@ -1,8 +1,17 @@
 import * as service from '../services/auth.service.js';
 import * as usuarios from '../services/usuario.service.js';
+import * as franqueador from '../services/franqueador.service.js';
 
 export async function cadastrar(req, res) {
   res.status(201).json(await service.cadastrar(req.body ?? {}));
+}
+
+export async function cadastrarFranqueador(req, res) {
+  res.status(201).json(await franqueador.cadastrar(req.body ?? {}));
+}
+
+export async function disponibilidade(req, res) {
+  res.json(await franqueador.verificarDisponibilidade(req.query));
 }
 
 export async function login(req, res) {

@@ -36,13 +36,17 @@
 
 .split .voltar{display:inline-block;margin-bottom:24px;font-size:.9rem;text-decoration:none}
 .split .voltar:hover{text-decoration:underline}
-.split .etiqueta-perfil{display:inline-block;background:var(--azul-100);color:var(--azul-600);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.etiqueta-perfil{display:block;font-family:var(--fonte-titulo);color:var(--azul-900);font-weight:700;font-size:1.2rem;margin-bottom:12px}
 .split .campo{margin-bottom:18px}
 .split .campo label{display:block;font-weight:600;font-size:.9rem;color:var(--azul-900);margin-bottom:6px}
 .split .campo input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--borda);border-radius:8px;color:var(--azul-900)}
 .split .campo input:focus{border-color:var(--azul-600);outline:none;box-shadow:0 0 0 3px #d6e4fc}
 .split .campo.invalido input{border-color:var(--erro)}
+.split .campo select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--borda);border-radius:8px;color:var(--azul-900);background:#fff}
+.split .campo select:focus{border-color:var(--azul-600);outline:none;box-shadow:0 0 0 3px #d6e4fc}
+.split .campo.invalido select{border-color:var(--erro)}
 .split .erro{color:var(--erro);font-size:.82rem;margin-top:5px}
+.split .dica{color:#6b7891;font-size:.82rem;margin-top:5px}
 .split .senha{position:relative}
 .split .senha input{padding-right:78px}
 .split .senha button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--azul-600);font:600 .85rem var(--fonte-corpo);cursor:pointer;padding:6px 8px}

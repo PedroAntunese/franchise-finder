@@ -52,6 +52,7 @@ export default function SolicitacaoFranqueado() {
             <section className="conteudo">
                 <div className="conteudo-interno solicitacao">
                     <Link className="solicitacao-voltar" to="/">← Trocar perfil</Link>
+                    <span className="etiqueta-perfil">Acesso do Franqueado</span>
 
                     <h1>Solicitar acesso</h1>
                     <p className="subtitulo">
