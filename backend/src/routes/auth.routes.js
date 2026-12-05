@@ -9,6 +9,7 @@ router.post('/cadastro', controller.cadastrar);
 router.post('/cadastro/franqueador', controller.cadastrarFranqueador);
 // ?cnpj=... ou ?email=...: a tela avisa sobre duplicidade antes do envio final.
 router.get('/disponibilidade', controller.disponibilidade);
+router.post('/solicitacao-franqueado', controller.solicitacaoFranqueado);
 router.post('/login', controller.login);
 router.get('/eu', autenticar, controller.eu); // dados de quem está logado
 

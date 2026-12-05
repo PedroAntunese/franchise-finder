@@ -155,6 +155,7 @@ Todos os endpoints ficam sob `http://localhost:3001/api`.
 | `POST` | `/auth/cadastro` | Não | Cria uma conta de `franqueado` ou `investidor` (veja abaixo o que cada um envia). |
 | `POST` | `/auth/cadastro/franqueador` | Não | Cria a conta do franqueador com a empresa, o endereço dela e o responsável, numa transação só. O tipo é definido pela rota: um `tipo` no corpo é ignorado. |
 | `GET` | `/auth/disponibilidade?cnpj=...` ou `?email=...` | Não | Devolve `{ "disponivel": true }` se ainda não houver cadastro com esse CNPJ ou e-mail. Usado pela tela ao sair do campo. |
+| `POST` | `/auth/solicitacao-franqueado` | Não | Tela "Solicitar acesso" do franqueado: `{ "cnpj": "...", "email": "..." }`, com o CNPJ da franqueadora. Devolve `{ "parceira": true, "marca": "<razão social>" }` se esse CNPJ for de um franqueador cadastrado, ou `{ "parceira": false }`. O pedido ainda não é gravado. |
 | `POST` | `/auth/login` | Não | Retorna o token JWT e os dados do usuário. |
 | `GET` | `/auth/eu` | Sim | Dados do usuário logado, com o `telefone` (que não aparece nas outras rotas). Aqui `nome` é o do responsável, que a tela de Configurações edita, e `nomeExibicao` é o nome usado no resto do sistema (veja abaixo). Serve para conferir se o token ainda vale. |
 | `GET` | `/usuarios` | Sim | Lista os usuários. |

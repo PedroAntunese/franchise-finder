@@ -14,6 +14,10 @@ export async function disponibilidade(req, res) {
   res.json(await franqueador.verificarDisponibilidade(req.query));
 }
 
+export async function solicitacaoFranqueado(req, res) {
+  res.json(await franqueador.solicitarAcessoDeFranqueado(req.body ?? {}));
+}
+
 export async function login(req, res) {
   res.json(await service.login(req.body ?? {}));
 }

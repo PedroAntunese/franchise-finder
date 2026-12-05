@@ -16,6 +16,11 @@ export async function cadastrarFranqueador(dados) {
     return requisicao("/auth/cadastro/franqueador", "POST", dados);
 }
 
+// Devolve { parceira: true, marca } se o CNPJ for de uma franqueadora cadastrada, ou { parceira: false }.
+export async function solicitarAcessoFranqueado({ cnpj, email }) {
+    return requisicao("/auth/solicitacao-franqueado", "POST", { cnpj, email: email.trim() });
+}
+
 // campo é "cnpj" ou "email". Devolve true se ainda não houver cadastro com esse valor.
 export async function verificarDisponibilidade(campo, valor) {
     const resposta = await requisicao(`/auth/disponibilidade?${campo}=${encodeURIComponent(valor)}`);

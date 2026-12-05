@@ -62,6 +62,21 @@ export async function verificarDisponibilidade({ cnpj, email }) {
   recusar('Informe o cnpj ou o email a verificar');
 }
 
+// Tela "Solicitar acesso" do franqueado: o CNPJ informado é o da franqueadora da marca.
+// CNPJ fora da rede não é erro: a tela mostra um aviso próprio, então volta parceira: false.
+// O pedido ainda não é gravado; quando houver tabela de solicitações, ele entra aqui.
+export async function solicitarAcessoDeFranqueado(dados) {
+  const cnpj = limparDoc(dados.cnpj);
+  const email = texto(dados.email).toLowerCase();
+
+  if (!cnpj) recusar('Informe o CNPJ da unidade franqueadora', 'cnpj');
+  if (!cnpjValido(cnpj)) recusar('CNPJ inválido', 'cnpj');
+  if (!FORMATO_DE_EMAIL.test(email)) recusar('Informe um e-mail válido', 'email');
+
+  const empresa = await repositorio.buscarEmpresaPorCnpj(cnpj);
+  return empresa ? { parceira: true, marca: empresa.razaoSocial } : { parceira: false };
+}
+
 // ---------- Etapa 1: empresa ----------
 
 function lerEmpresa(dados) {

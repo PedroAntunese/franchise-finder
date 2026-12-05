@@ -98,7 +98,7 @@ function Home() {
                             <p>Você já tem uma loja de uma rede franqueada.</p>
                             <p className="perfil-exemplo">Ex.: o dono de uma das lanchonetes dessa rede de hambúrgueres.</p>
                             <p>Fale com a rede da sua marca e acompanhe os avisos.</p>
-                            <p className="perfil-acesso">Acesso: você não cria conta. Informe o CNPJ da sua unidade e o franqueador libera seu acesso.</p>
+                            <p className="perfil-acesso">Acesso: você não cria conta. Informe o CNPJ da unidade franqueadora e o franqueador libera seu acesso.</p>
                         </div>
 
                         <div className="perfil-explicacao">

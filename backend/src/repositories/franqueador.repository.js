@@ -6,6 +6,15 @@ export async function cnpjEmUso(cnpj) {
   return linhas.length > 0;
 }
 
+// Só franqueadores cadastram empresa, então achar o CNPJ aqui já basta para saber que é da rede.
+export async function buscarEmpresaPorCnpj(cnpj) {
+  const [linhas] = await db.query(
+    'SELECT razao_social AS razaoSocial FROM empresas WHERE cnpj = ? LIMIT 1',
+    [cnpj]
+  );
+  return linhas[0] ?? null;
+}
+
 // As quatro gravações são tudo ou nada: se qualquer uma falhar, o rollback desfaz as anteriores.
 export async function criar({ usuario, responsavel, empresa, endereco }) {
   const conexao = await db.getConnection();

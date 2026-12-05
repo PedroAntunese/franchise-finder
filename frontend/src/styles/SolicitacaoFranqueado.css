@@ -120,6 +120,16 @@
     font-weight: 700;
 }
 
+.solicitacao-confirmacao-icone.negativo {
+    background-color: #fdecea;
+    color: #d32f2f;
+}
+
+.solicitacao-enviar:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
 @media (max-width: 600px) {
     .solicitacao .subtitulo {
         margin-bottom: 24px;

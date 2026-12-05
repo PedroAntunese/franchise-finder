@@ -28,6 +28,9 @@ export async function respostaSimulada(url, metodo, dados) {
     if (url.startsWith("/auth/disponibilidade") && metodo === "GET") {
         return { disponivel: true };
     }
+    if (url === "/auth/solicitacao-franqueado" && metodo === "POST") {
+        return { parceira: true, marca: "Franquia Simulada" };
+    }
     if (url === "/auth/eu" && metodo === "GET") {
         return { telefone: null, ...usuarioLogado() };
     }
