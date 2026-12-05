@@ -253,6 +253,7 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `.env.example`: modelo das variáveis de ambiente, sem segredos. Copie para `backend/.env` e preencha.
 - `.gitignore`: exclui dependências, builds, logs e arquivos `.env`.
 - `.github/workflows/`: workflows do GitHub Actions.
+- `docs/TELAS.md`: capturas das telas do sistema, com a rota e o que cada uma faz. As imagens ficam em `docs/telas/`.
 - `README.md`: este documento.
 
 ### `backend/`
