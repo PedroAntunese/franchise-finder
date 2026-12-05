@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../layouts/AuthLayout";
 import CampoTexto from "../components/CampoTexto";
 import CamposEndereco from "../components/CamposEndereco";
+import AceiteTermos from "../components/AceiteTermos";
 import IndicadorEtapas from "../components/IndicadorEtapas";
 import { ICONE_SEGMENTO } from "../data/franquias";
 import { cadastrarFranqueador, login, verificarDisponibilidade } from "../services/auth";
@@ -282,11 +283,7 @@ export default function CadastroFranqueador() {
               dica="Mínimo de 8 caracteres." />
             <CampoTexto {...campo("confirmar")} label="Confirmar senha" senha autoComplete="new-password" />
 
-            <label className="check">
-              <input type="checkbox" name="termos" checked={valores.termos} onChange={mudar} />
-              <span>Li e aceito os <a href="#termos">termos de uso</a> e a <a href="#privacidade">política de privacidade</a>.</span>
-            </label>
-            {visiveis.termos && <div className="erro erro-termos">{visiveis.termos}</div>}
+            <AceiteTermos marcado={valores.termos} onChange={mudar} erro={visiveis.termos} />
           </>
         )}
 
