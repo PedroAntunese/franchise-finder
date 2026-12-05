@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import * as repo from '../repositories/usuario.repository.js';
 import * as franqueadores from '../repositories/franqueador.repository.js';
 import AppError from '../utils/AppError.js';
+import { lerEdicaoDaEmpresa } from './franqueador.service.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TAMANHO_MINIMO_DA_SENHA = 8; // o mesmo do cadastro (auth.service.js)
@@ -78,6 +79,13 @@ export async function atualizar(id, { nome, email, telefone, senhaAtual, novaSen
     if (err.code === 'ER_DUP_ENTRY') throw new AppError('E-mail já cadastrado', 409);
     throw err;
   }
+  return buscarConta(id);
+}
+
+// Dados da empresa e endereço do franqueador, editados nas Configurações.
+export async function atualizarEmpresa(id, dados) {
+  const ok = await franqueadores.atualizarEmpresa(id, lerEdicaoDaEmpresa(dados));
+  if (!ok) throw new AppError('Empresa não encontrada', 404);
   return buscarConta(id);
 }
 

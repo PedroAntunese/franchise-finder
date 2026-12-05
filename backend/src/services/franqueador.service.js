@@ -77,20 +77,28 @@ export async function solicitarAcessoDeFranqueado(dados) {
   return empresa ? { parceira: true, marca: empresa.razaoSocial } : { parceira: false };
 }
 
+// Edição pelas Configurações (PUT /usuarios/:id/empresa): as mesmas regras do cadastro, menos o CNPJ,
+// que não muda porque é por ele que o franqueado encontra a franqueadora (solicitarAcessoDeFranqueado).
+// A empresa é opcional: contas criadas antes do cadastro com empresa só têm o endereço.
+export function lerEdicaoDaEmpresa(dados) {
+  const empresa = dados.empresa ? lerRazaoESegmento(objeto(dados.empresa)) : null;
+  const endereco = lerEndereco(objeto(dados.endereco));
+  return { empresa, endereco: { ...endereco, complemento: endereco.complemento || null } };
+}
+
 // ---------- Etapa 1: empresa ----------
 
 function lerEmpresa(dados) {
-  const empresa = {
-    cnpj: limparDoc(dados.cnpj),
-    razaoSocial: texto(dados.razaoSocial),
-    segmento: texto(dados.segmento),
-  };
+  const cnpj = limparDoc(dados.cnpj);
+  if (!cnpj) recusar('Informe o CNPJ', 'cnpj');
+  if (!cnpjValido(cnpj)) recusar('CNPJ inválido', 'cnpj');
+  return { cnpj, ...lerRazaoESegmento(dados) };
+}
 
-  if (!empresa.cnpj) recusar('Informe o CNPJ', 'cnpj');
-  if (!cnpjValido(empresa.cnpj)) recusar('CNPJ inválido', 'cnpj');
+function lerRazaoESegmento(dados) {
+  const empresa = { razaoSocial: texto(dados.razaoSocial), segmento: texto(dados.segmento) };
   if (!empresa.razaoSocial) recusar('Informe a razão social', 'razaoSocial');
   if (!SEGMENTOS.includes(empresa.segmento)) recusar('Escolha um segmento', 'segmento');
-
   return empresa;
 }
 

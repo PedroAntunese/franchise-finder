@@ -16,6 +16,10 @@ export async function atualizar(req, res) {
   res.json(await service.atualizar(req.params.id, req.body ?? {}));
 }
 
+export async function atualizarEmpresa(req, res) {
+  res.json(await service.atualizarEmpresa(req.params.id, req.body ?? {}));
+}
+
 export async function remover(req, res) {
   await service.remover(req.params.id);
   res.status(204).send();

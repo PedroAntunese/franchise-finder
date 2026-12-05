@@ -31,7 +31,6 @@ function saudacao() {
 }
 
 export default function Feed() {
-  const [aba, setAba] = useState("para-voce");
   const usuario = obterUsuario();
   const postsSalvos = useListaSalva(LISTA_POSTS_SALVOS);
   const franquiasSalvas = useListaSalva(LISTA_FRANQUIAS_SALVAS);
@@ -64,28 +63,6 @@ export default function Feed() {
           <h1>Franquias para você em Sorocaba e região</h1>
         </div>
       </AppHeader>
-
-      <div className="fd-abas" role="tablist">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={aba === "para-voce"}
-          className={aba === "para-voce" ? "ativa" : ""}
-          onClick={() => setAba("para-voce")}
-        >
-          Para Você
-        </button>
-        <span className="fd-abas-divisor" aria-hidden="true" />
-        <button
-          type="button"
-          role="tab"
-          aria-selected={aba === "explorar"}
-          className={aba === "explorar" ? "ativa" : ""}
-          onClick={() => setAba("explorar")}
-        >
-          Explorar
-        </button>
-      </div>
 
       <main className="fd-main">
         <aside className="fd-coluna">
@@ -164,8 +141,6 @@ export default function Feed() {
             </Link>
           </section>
 
-          {franquiaAberta && <DetalhesFranquia franquia={franquiaAberta} aoFechar={fecharFranquia} />}
-
           <footer className="fd-rodape">
             <nav>
               <Link to="/sobre">Sobre</Link> · <Link to="/ajuda">Ajuda</Link> ·{" "}
@@ -176,6 +151,9 @@ export default function Feed() {
           </footer>
         </aside>
       </main>
+
+      {/* Fora das colunas: elas são sticky, e o sticky prenderia a janela abaixo do cabeçalho. */}
+      {franquiaAberta && <DetalhesFranquia franquia={franquiaAberta} aoFechar={fecharFranquia} />}
     </div>
   );
 }

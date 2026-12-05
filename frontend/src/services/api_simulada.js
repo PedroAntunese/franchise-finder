@@ -74,6 +74,15 @@ export async function respostaSimulada(url, metodo, dados) {
     if (url === "/auth/eu" && metodo === "GET") {
         return { telefone: null, ...contaSimulada() };
     }
+    if (/^\/usuarios\/\d+\/empresa$/.test(url) && metodo === "PUT") {
+        const conta = contaSimulada();
+        return {
+            ...conta,
+            nomeExibicao: dados.empresa.razaoSocial,
+            empresa: { ...conta.empresa, ...dados.empresa },
+            endereco: { ...dados.endereco, complemento: dados.endereco.complemento || null },
+        };
+    }
     if (/^\/usuarios\/\d+$/.test(url) && metodo === "PUT") {
         const { senhaAtual, novaSenha, ...resto } = dados;
         return { ...contaSimulada(), ...resto, telefone: resto.telefone || null };
