@@ -148,7 +148,7 @@ export default function SecaoConta({ conta, aoSalvar }) {
         </div>
       </form>
 
-      {conta.tipo === "franqueador" && <DadosEmpresa empresa={conta.empresa} endereco={conta.endereco} />}
+      {conta.tipo === "franqueador" && <DadosEmpresa conta={conta} aoSalvar={aoSalvar} />}
 
       <section className="config-perigo">
         <button className="config-excluir" type="button" onClick={() => setConfirmandoExclusao(true)} disabled={enviando}>

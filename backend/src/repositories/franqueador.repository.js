@@ -34,6 +34,41 @@ export async function buscarEmpresaDoUsuario(usuarioId) {
   return linhas[0] ?? null;
 }
 
+// Edição pelas Configurações. O CNPJ não muda. Contas criadas antes do cadastro com empresa não têm
+// empresa: nelas só o endereço é gravado, nas colunas antigas de franqueadores, e `empresa` é ignorada.
+// Devolve false se o usuário não for franqueador.
+export async function atualizarEmpresa(usuarioId, { empresa, endereco }) {
+  const conexao = await db.getConnection();
+
+  try {
+    await conexao.beginTransaction();
+
+    const [[existente]] = await conexao.query('SELECT id FROM empresas WHERE usuario_id = ?', [usuarioId]);
+    let alterou;
+    if (existente) {
+      if (empresa) {
+        await conexao.query(
+          'UPDATE empresas SET razao_social = ?, segmento = ? WHERE id = ?',
+          [empresa.razaoSocial, empresa.segmento, existente.id]
+        );
+      }
+      await conexao.query('UPDATE enderecos_empresa SET ? WHERE empresa_id = ?', [endereco, existente.id]);
+      alterou = true;
+    } else {
+      const [resultado] = await conexao.query('UPDATE franqueadores SET ? WHERE usuario_id = ?', [endereco, usuarioId]);
+      alterou = resultado.affectedRows > 0;
+    }
+
+    await conexao.commit();
+    return alterou;
+  } catch (erro) {
+    await conexao.rollback();
+    throw erro;
+  } finally {
+    conexao.release();
+  }
+}
+
 // As quatro gravações são tudo ou nada: se qualquer uma falhar, o rollback desfaz as anteriores.
 export async function criar({ usuario, responsavel, empresa, endereco }) {
   const conexao = await db.getConnection();

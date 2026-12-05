@@ -8,28 +8,27 @@ import SecaoConta from "./SecaoConta";
 import SecaoPublicacoes from "./SecaoPublicacoes";
 import SecaoDadosInvestidor from "./SecaoDadosInvestidor";
 import useDadosPendentes from "../../hooks/useDadosPendentes";
+import { TIPOS_EMPRESA } from "../../utils/usuario";
 import "./Configuracoes.css";
 
 // Seções do menu lateral. "Conta", "Minhas publicações" e, para o franqueador, "Dados do investidor"
 // estão prontas; as outras mostram "em construção".
-// "publicaPosts": só aparece para quem pode publicar no Feed (o investidor não publica).
+// "tipos": a seção só aparece para esses tipos de usuário. O investidor não publica no Feed e
+// não tem dados para investidores.
 const SECOES = [
   { id: "conta", rotulo: "Conta", icone: TbUserCog },
-  { id: "publicacoes", rotulo: "Minhas publicações", icone: TbArticle, publicaPosts: true },
+  { id: "publicacoes", rotulo: "Minhas publicações", icone: TbArticle, tipos: TIPOS_EMPRESA },
   { id: "privacidade", rotulo: "Privacidade", icone: TbLock },
   { id: "notificacoes", rotulo: "Notificações", icone: TbBellCog },
-  { id: "dados", rotulo: "Dados do investidor", icone: TbAdjustments },
+  { id: "dados", rotulo: "Dados do investidor", icone: TbAdjustments, tipos: TIPOS_EMPRESA },
   { id: "ajuda", rotulo: "Ajuda", icone: TbHelpCircle },
 ];
-
-const TIPOS_QUE_PUBLICAM = ["franqueador", "franqueado"];
 
 export default function Configuracoes() {
   const navigate = useNavigate();
   const tipo = obterUsuario()?.tipo;
-  const publica = TIPOS_QUE_PUBLICAM.includes(tipo);
   const dadosPendentes = useDadosPendentes();
-  const secoes = SECOES.filter((s) => !s.publicaPosts || publica);
+  const secoes = SECOES.filter((s) => !s.tipos || s.tipos.includes(tipo));
   const [secao, setSecao] = useState("conta");
   const atual = secoes.find((s) => s.id === secao);
   const [conta, setConta] = useState(null);

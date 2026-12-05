@@ -105,7 +105,7 @@ Telas internas vistas por quem quer abrir uma franquia. Todas compartilham o cab
 
 Rota: `/feed`
 
-Página principal depois do login. No centro fica o feed com as publicações das marcas, que o investidor pode curtir, comentar e salvar. Como o investidor não publica, não aparece a caixa de nova publicação. À esquerda, um resumo do perfil e dos interesses; à direita, as franquias cadastradas mais recentemente.
+Página principal depois do login. No centro fica o feed com as publicações das marcas, que o investidor pode curtir, comentar e salvar. Como o investidor não publica, não aparece a caixa de nova publicação. À esquerda, um resumo do perfil e dos interesses; à direita, as franquias cadastradas mais recentemente. Ao rolar a página, só o feed se move: as duas colunas laterais ficam fixas abaixo do cabeçalho.
 
 ![Início (Feed) do investidor](telas/11-feed-investidor.webp)
 
@@ -177,7 +177,7 @@ Central de avisos do usuário (respostas, novas franquias compatíveis, curtidas
 
 Rota: `/perfil`
 
-Área "Eu" do investidor. Permite editar nome, telefone e senha e excluir a conta. No menu lateral ficam as demais seções e a opção Sair; a seção Minhas publicações não aparece, porque o investidor não publica.
+Área "Eu" do investidor. Permite editar nome, telefone e senha e excluir a conta. No menu lateral ficam as demais seções e a opção Sair; as seções Minhas publicações e Dados do investidor não aparecem, porque o investidor não publica nem tem marca para apresentar.
 
 ![Configurações: Conta do investidor](telas/20-conta-investidor.webp)
 
@@ -197,7 +197,7 @@ O mesmo feed do investidor, com a caixa "No que você está pensando?" no topo p
 
 Rota: `/perfil`
 
-Além dos dados de acesso do responsável (nome, telefone e senha), o franqueador vê os dados da empresa informados no cadastro: razão social, CNPJ, segmento e endereço, só para leitura.
+Além dos dados de acesso do responsável (nome, telefone e senha), o franqueador edita os dados da empresa informados no cadastro: razão social, segmento e endereço (o CEP preenche rua, bairro, cidade e estado). O CNPJ aparece só para leitura, porque é por ele que o franqueado encontra a franqueadora.
 
 ![Configurações: Conta do franqueador](telas/22-conta-franqueador.webp)
 

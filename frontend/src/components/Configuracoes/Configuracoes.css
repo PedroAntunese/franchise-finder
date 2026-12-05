@@ -129,7 +129,8 @@
   color: #6b7280;
 }
 
-.config-campo input {
+.config-campo input,
+.config-campo select {
   width: 100%;
   height: 46px;
   padding: 0 12px;
@@ -141,12 +142,14 @@
   color: #1f2937;
 }
 
-.config-campo input:focus {
+.config-campo input:focus,
+.config-campo select:focus {
   outline: none;
   border-color: var(--azul-700);
 }
 
-.config-campo.invalido input {
+.config-campo.invalido input,
+.config-campo.invalido select {
   border-color: var(--erro);
 }
 
@@ -241,7 +244,7 @@
   cursor: not-allowed;
 }
 
-/* ---------- dados da empresa (franqueador, só leitura) ---------- */
+/* ---------- dados da empresa (franqueador) ---------- */
 .config-empresa {
   margin-top: 8px;
   padding-top: 18px;
@@ -259,10 +262,17 @@
   margin: 0 0 12px;
 }
 
-/* fundo cinza: deixa claro que estes campos não são editáveis, ao contrário dos de cima */
-.config-empresa .config-campo input {
+/* fundo cinza: deixa claro que o CNPJ não é editável, ao contrário dos outros campos */
+.config-empresa .config-campo input[readonly] {
   background: #f9fafb;
   color: #4b5563;
+}
+
+/* Cidade e UF dividem uma célula da grade: a UF tem só 2 letras. */
+.config-cidade-uf {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+  gap: 0 12px;
 }
 
 /* ---------- excluir conta ---------- */

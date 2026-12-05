@@ -10,14 +10,25 @@ export function buscarMinhaConta() {
 export async function atualizarConta(dados) {
     const antes = obterUsuario();
     const conta = await requisicao(`/usuarios/${antes.id}`, "PUT", dados);
-
-    // O nome e o e-mail aparecem no cabeçalho e no Feed, que leem a sessão salva no navegador.
-    // Lá vai o nome de exibição (razão social para franqueador, unidade para franqueado), e não
-    // conta.nome, que é o nome do responsável editado em Configurações.
-    const nome = conta.nomeExibicao ?? conta.nome;
-    salvarSessao(obterToken(), { id: conta.id, nome, email: conta.email, tipo: conta.tipo });
+    atualizarSessao(conta);
     if (conta.email !== antes.email) trocarDonoDasListas(antes.email, conta.email);
     return conta;
+}
+
+// Só o franqueador. dados: { empresa: { razaoSocial, segmento }, endereco: { cep, rua, ... } }.
+// O CNPJ não muda. Contas sem empresa (criadas antes do cadastro com empresa) mandam só o endereço.
+export async function atualizarEmpresa(dados) {
+    const conta = await requisicao(`/usuarios/${obterUsuario().id}/empresa`, "PUT", dados);
+    atualizarSessao(conta); // a razão social é o nome de exibição do franqueador
+    return conta;
+}
+
+// O nome e o e-mail aparecem no cabeçalho e no Feed, que leem a sessão salva no navegador.
+// Lá vai o nome de exibição (razão social para franqueador, unidade para franqueado), e não
+// conta.nome, que é o nome do responsável editado em Configurações.
+function atualizarSessao(conta) {
+    const nome = conta.nomeExibicao ?? conta.nome;
+    salvarSessao(obterToken(), { id: conta.id, nome, email: conta.email, tipo: conta.tipo });
 }
 
 // A sessão guarda o nome do momento do login. Se ele mudar depois (ex.: login feito antes de a
