@@ -1,15 +1,12 @@
 // Regras dos posts: o que pode ser publicado e o formato em que o post sai da API.
 import * as repositorio from '../repositories/post.repository.js';
 import AppError from '../utils/AppError.js';
+import { lerImagem } from '../utils/imagem.js';
 
 const MAXIMO_DE_IMAGENS = 5;
 const TAMANHO_MAXIMO_DA_LEGENDA = 2000; // caracteres
-const TAMANHO_MAXIMO_DA_IMAGEM = 2 * 1024 * 1024; // 2 MB por foto, já reduzida pelo front
 const POSTS_POR_PAGINA = 50;
 const TAMANHO_MAXIMO_DO_COMENTARIO = 1000; // caracteres
-
-// A foto chega como "data URL": data:image/jpeg;base64,/9j/4AAQ...
-const FORMATO_DA_IMAGEM = /^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/;
 
 // usuarioId é quem está vendo o Feed: serve para marcar os posts que essa pessoa já curtiu.
 export async function listar(usuarioId) {
@@ -109,17 +106,6 @@ async function garantirQueEDoAutor(postId, usuarioId) {
   const autorId = await repositorio.buscarAutor(postId);
   if (autorId === undefined) throw new AppError('Post não encontrado', 404);
   if (autorId !== usuarioId) throw new AppError('Sem permissão para esta ação', 403);
-}
-
-// Converte a data URL em { tipo, dados } para gravar no banco.
-function lerImagem(dataUrl) {
-  const partes = typeof dataUrl === 'string' ? dataUrl.match(FORMATO_DA_IMAGEM) : null;
-  if (!partes) recusar('Envie apenas imagens JPG, PNG, WEBP ou GIF');
-
-  const dados = Buffer.from(partes[2], 'base64');
-  if (dados.length > TAMANHO_MAXIMO_DA_IMAGEM) recusar('Cada foto pode ter no máximo 2 MB');
-
-  return { tipo: partes[1], dados };
 }
 
 // Formato que o front recebe. "imagens" são endereços relativos à API (ex.: /posts/imagens/7).

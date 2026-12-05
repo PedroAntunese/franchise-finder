@@ -2,18 +2,23 @@ import { useCallback, useState } from "react";
 import Icone from "./Icone";
 import DetalhesFranquia from "./DetalhesFranquia";
 import { ICONE_SEGMENTO } from "../data/franquias";
+import { enderecoDaImagem } from "../services/posts";
+import { faixaDeInvestimento } from "../utils/moeda";
 import "../styles/Franquias.css";
 
 export default function CardFranquia({ franquia, salva, aoSalvar }) {
   const [detalhesAbertos, setDetalhesAbertos] = useState(false);
   const fecharDetalhes = useCallback(() => setDetalhesAbertos(false), []);
+  const investimento = faixaDeInvestimento(franquia.investimentoMinimo, franquia.investimentoMaximo);
 
   return (
     <article className="fr-card">
-      <div className="fr-capa" style={{ background: franquia.cor }}>
-        <span className="fr-compat" title="Compatibilidade com o seu perfil">
-          {franquia.compatibilidade}%
-        </span>
+      <div
+        className="fr-capa"
+        style={franquia.foto
+          ? { background: `${franquia.cor} center / cover url("${enderecoDaImagem(franquia.foto)}")` }
+          : { background: franquia.cor }}
+      >
         <button
           type="button"
           className={`fr-salvar${salva ? " salva" : ""}`}
@@ -23,9 +28,11 @@ export default function CardFranquia({ franquia, salva, aoSalvar }) {
         >
           <Icone nome="salvar" tamanho={18} />
         </button>
-        <span className="fr-capa-icone">
-          <Icone nome={ICONE_SEGMENTO[franquia.segmento]} tamanho={36} />
-        </span>
+        {!franquia.foto && (
+          <span className="fr-capa-icone">
+            <Icone nome={ICONE_SEGMENTO[franquia.segmento]} tamanho={36} />
+          </span>
+        )}
       </div>
 
       <div className="fr-corpo">
@@ -34,7 +41,7 @@ export default function CardFranquia({ franquia, salva, aoSalvar }) {
           {franquia.segmento} · {franquia.cidade}
         </p>
         <p className="fr-numeros">
-          R$ {franquia.investimento} mil · {franquia.retorno[0]} a {franquia.retorno[1]} meses
+          {investimento ? `Investimento: ${investimento}` : "Investimento a informar"}
         </p>
         <button type="button" className="fr-detalhes" onClick={() => setDetalhesAbertos(true)}>
           Ver detalhes

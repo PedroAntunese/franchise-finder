@@ -4,8 +4,8 @@ import logoMarca from "./Assets/logo-ff.png";
 import "./Home/Tela-Inicial/Home.css";
 
 // Painel da direita das telas de entrada (Home, Entrar, Criar conta, franqueado e Esqueci a senha).
-// Fica num lugar só para a imagem e a frase não mudarem ao trocar de tela.
-export default function PainelMarca() {
+// Fica num lugar só para a imagem não mudar ao trocar de tela. A frase aparece só na Home.
+export default function PainelMarca({ comFrase = false }) {
     return (
         <aside className="painel">
             <img className="painel-imagem" src={imagemPainel} alt="Imagem do Franchise Finder" />
@@ -19,13 +19,15 @@ export default function PainelMarca() {
                         </div>
                     </Link>
                 </div>
-                <div className="painel-frase">
-                    <h1>Chegou a sua hora de crescer!</h1>
-                    <p>
-                        Encontre oportunidades, conecte-se a grandes marcas
-                        e descubra novos caminhos para empreender.
-                    </p>
-                </div>
+                {comFrase && (
+                    <div className="painel-frase">
+                        <h1>Chegou a sua hora de crescer!</h1>
+                        <p>
+                            Encontre oportunidades, conecte-se a grandes marcas
+                            e descubra novos caminhos para empreender.
+                        </p>
+                    </div>
+                )}
             </div>
         </aside>
     );

@@ -3,35 +3,35 @@ import AppHeader from "../components/AppHeader";
 import CardFranquia from "../components/CardFranquia";
 import Icone from "../components/Icone";
 import useListaSalva from "../hooks/useListaSalva";
-import { FRANQUIAS, LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
+import useFranquias from "../hooks/useFranquias";
+import { ICONE_SEGMENTO, LISTA_FRANQUIAS_SALVAS } from "../data/franquias";
 import "../styles/Franquias.css";
 
 // Cidades consideradas "Sorocaba e região", a mesma região que o Feed usa.
 const REGIAO = ["Sorocaba", "Votorantim", "Itu"];
-const SEGMENTOS = ["Alimentação", "Pets", "Beleza"];
-const TETO_INVESTIMENTO = 100;
+const SEGMENTOS = Object.keys(ICONE_SEGMENTO);
 const POR_PAGINA = 6;
 
+// Investimento, retorno e compatibilidade ainda não são cadastrados, então não há como ordenar por eles.
+// A API já devolve as mais recentes primeiro.
 const ORDENACOES = {
-  compativeis: { rotulo: "Mais compatíveis", comparar: (a, b) => b.compatibilidade - a.compatibilidade },
-  investimento: { rotulo: "Menor investimento", comparar: (a, b) => a.investimento - b.investimento },
-  retorno: { rotulo: "Retorno mais rápido", comparar: (a, b) => a.retorno[0] - b.retorno[0] },
+  recentes: { rotulo: "Mais recentes", comparar: () => 0 },
+  nome: { rotulo: "Nome (A a Z)", comparar: (a, b) => a.nome.localeCompare(b.nome, "pt-BR") },
 };
 
 export default function Franquias() {
+  const { franquias, carregando, erro } = useFranquias();
   const [segmento, setSegmento] = useState(null);
-  const [ateTeto, setAteTeto] = useState(false);
   const [soRegiao, setSoRegiao] = useState(false);
-  const [ordem, setOrdem] = useState("compativeis");
+  const [ordem, setOrdem] = useState("recentes");
   const [visiveis, setVisiveis] = useState(POR_PAGINA);
   const salvas = useListaSalva(LISTA_FRANQUIAS_SALVAS);
 
-  const semFiltro = !segmento && !ateTeto && !soRegiao;
+  const semFiltro = !segmento && !soRegiao;
 
-  const encontradas = FRANQUIAS.filter(
+  const encontradas = franquias.filter(
     (f) =>
       (!segmento || f.segmento === segmento) &&
-      (!ateTeto || f.investimento <= TETO_INVESTIMENTO) &&
       (!soRegiao || REGIAO.includes(f.cidade))
   ).sort(ORDENACOES[ordem].comparar);
 
@@ -45,7 +45,6 @@ export default function Franquias() {
   function limparFiltros() {
     mudarFiltro(() => {
       setSegmento(null);
-      setAteTeto(false);
       setSoRegiao(false);
     });
   }
@@ -69,7 +68,9 @@ export default function Franquias() {
       <main className="fr-main">
         <h1>Franquias</h1>
         <p className="fr-subtitulo">
-          {encontradas.length} {encontradas.length === 1 ? "marca encontrada" : "marcas encontradas"} para o seu perfil
+          {carregando
+            ? "Carregando marcas..."
+            : `${encontradas.length} ${encontradas.length === 1 ? "marca encontrada" : "marcas encontradas"}`}
         </p>
 
         <div className="fr-barra">
@@ -78,7 +79,6 @@ export default function Franquias() {
             {SEGMENTOS.map((s) =>
               chip(s, segmento === s, () => mudarFiltro(() => setSegmento(segmento === s ? null : s)))
             )}
-            {chip(`Até R$ ${TETO_INVESTIMENTO} mil`, ateTeto, () => mudarFiltro(() => setAteTeto(!ateTeto)))}
             {chip("Região", soRegiao, () => mudarFiltro(() => setSoRegiao(!soRegiao)))}
           </div>
 
@@ -98,7 +98,11 @@ export default function Franquias() {
           </label>
         </div>
 
-        {exibidas.length === 0 ? (
+        {carregando ? null : erro ? (
+          <p className="fr-vazio" role="alert">Não foi possível carregar as franquias. {erro}</p>
+        ) : franquias.length === 0 ? (
+          <p className="fr-vazio">Nenhuma franquia cadastrada ainda.</p>
+        ) : exibidas.length === 0 ? (
           <p className="fr-vazio">
             Nenhuma franquia com esses filtros.{" "}
             <button type="button" onClick={limparFiltros}>

@@ -13,6 +13,7 @@ function CardPerfil(props) {
                 <div className="card-icone">{props.icone}</div>
                 <div className="card-texto">
                     <h2>{props.titulo}</h2>
+                    {props.quemE && <p className="card-quem">{props.quemE}</p>}
                     <p>{props.descricao}</p>
                 </div>
                 

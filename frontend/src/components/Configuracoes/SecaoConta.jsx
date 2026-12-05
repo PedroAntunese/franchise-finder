@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CampoConta from "./CampoConta";
+import DadosEmpresa from "./DadosEmpresa";
 import JanelaConfirmacao from "../JanelaConfirmacao";
 import { emailValido, mascaraTelefone, somenteDigitos, validarSenha } from "./validacoes";
 import { atualizarConta, excluirConta } from "../../services/usuarios";
+import { TIPOS_EMPRESA } from "../../utils/usuario";
 
 const SENHAS_VAZIAS = { atual: "", nova: "", confirmar: "" };
 
@@ -108,7 +110,8 @@ export default function SecaoConta({ conta, aoSalvar }) {
 
       <form className="config-form" onSubmit={salvar} noValidate>
         <div className="config-grade">
-          <CampoConta id="nome" label="Nome completo" autoComplete="name"
+          <CampoConta id="nome" label={TIPOS_EMPRESA.includes(conta.tipo) ? "Nome do responsável" : "Nome completo"}
+            autoComplete="name"
             value={valores.nome} onChange={mudar} erro={erros.nome} />
           <CampoConta id="email" label="Email" type="email" autoComplete="email"
             value={valores.email} onChange={mudar} erro={erros.email} />
@@ -144,6 +147,8 @@ export default function SecaoConta({ conta, aoSalvar }) {
           {mensagem.texto && <p className={mensagem.erro ? "erro" : ""}>{mensagem.texto}</p>}
         </div>
       </form>
+
+      {conta.tipo === "franqueador" && <DadosEmpresa empresa={conta.empresa} endereco={conta.endereco} />}
 
       <section className="config-perigo">
         <button className="config-excluir" type="button" onClick={() => setConfirmandoExclusao(true)} disabled={enviando}>

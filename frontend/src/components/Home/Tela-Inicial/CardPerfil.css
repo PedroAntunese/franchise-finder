@@ -27,6 +27,13 @@
     color: #4b5563;
 }
 
+/* "Franqueador" e "Franqueado" quase não se diferenciam pelo nome, então o card diz quem é cada um. */
+.card-texto .card-quem {
+    margin-bottom: 6px;
+    color: #0b3b8f;
+    font-weight: 600;
+}
+
 .card-botao {
     display: flex;
     gap: 10px;

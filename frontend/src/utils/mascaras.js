@@ -10,7 +10,7 @@ const MASCARAS = {
   cep: (v) => aplicar(v, "#####-###", 8),
   cnpj: (v) => aplicar(v, "##.###.###/####-##", 14),
   cpf: (v) => aplicar(v, "###.###.###-##", 11),
-  idade: (v) => somenteDigitos(v).slice(0, 3),
+  telefone: (v) => aplicar(v, somenteDigitos(v).length > 10 ? "(##) #####-####" : "(##) ####-####", 11),
   estado: (v) => v.replace(/[^a-zA-Z]/g, "").slice(0, 2).toUpperCase(),
 };
 

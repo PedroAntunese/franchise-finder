@@ -98,7 +98,7 @@ cd backend
 npm run migrate
 ```
 
-Num banco vazio, isso cria as tabelas `usuarios`, `franqueadores`, `franqueados`, `posts`, `post_imagens`, `post_curtidas` e `post_comentarios`. O Knex registra na tabela `knex_migrations` o que já rodou em cada banco, então rodar de novo só aplica as migrations novas.
+Num banco vazio, isso cria as tabelas `usuarios`, `franqueadores`, `empresas`, `enderecos_empresa`, `franqueados`, `posts`, `post_imagens`, `post_curtidas`, `post_comentarios`, `dados_investidor` e `franquia_fotos`. O Knex registra na tabela `knex_migrations` o que já rodou em cada banco, então rodar de novo só aplica as migrations novas.
 
 | Comando | O que faz |
 |---|---|
@@ -152,14 +152,22 @@ Todos os endpoints ficam sob `http://localhost:3001/api`.
 
 | Método | Rota | Autenticação | Descrição |
 |---|---|---|---|
-| `POST` | `/auth/cadastro` | Não | Cria uma conta de `franqueador`, `franqueado` ou `investidor` (veja abaixo o que cada um envia). |
+| `POST` | `/auth/cadastro` | Não | Cria uma conta de `franqueado` ou `investidor` (veja abaixo o que cada um envia). |
+| `POST` | `/auth/cadastro/franqueador` | Não | Cria a conta do franqueador com a empresa, o endereço dela e o responsável, numa transação só. O tipo é definido pela rota: um `tipo` no corpo é ignorado. |
+| `GET` | `/auth/disponibilidade?cnpj=...` ou `?email=...` | Não | Devolve `{ "disponivel": true }` se ainda não houver cadastro com esse CNPJ ou e-mail. Usado pela tela ao sair do campo. |
+| `POST` | `/auth/solicitacao-franqueado` | Não | Tela "Solicitar acesso" do franqueado: `{ "cnpj": "...", "email": "..." }`, com o CNPJ da franqueadora. Devolve `{ "parceira": true, "marca": "<razão social>" }` se esse CNPJ for de um franqueador cadastrado, ou `{ "parceira": false }`. O pedido ainda não é gravado. |
 | `POST` | `/auth/login` | Não | Retorna o token JWT e os dados do usuário. |
-| `GET` | `/auth/eu` | Sim | Dados do usuário logado, com o `telefone` (que não aparece nas outras rotas). Serve para conferir se o token ainda vale. |
+| `GET` | `/auth/eu` | Sim | Dados do usuário logado, com o `telefone` (que não aparece nas outras rotas). Aqui `nome` é o do responsável, que a tela de Configurações edita, e `nomeExibicao` é o nome usado no resto do sistema (veja abaixo). Para o franqueador, traz também `empresa` (`cnpj`, `razaoSocial`, `segmento`) e `endereco` (`cep`, `rua`, `numero`, `complemento`, `bairro`, `cidade`, `estado`) do cadastro; contas criadas antes do cadastro com empresa recebem `empresa: null`. Serve para conferir se o token ainda vale. |
 | `GET` | `/usuarios` | Sim | Lista os usuários. |
 | `GET` | `/usuarios/:id` | Sim | Busca um usuário pelo id. |
 | `GET` | `/usuarios/:id/perfil` | Sim | Perfil público: `nome`, `tipo`, `membroDesde`, `cidade` (franqueador), `unidade` (franqueado) e o número de `publicacoes`. Sem e-mail, telefone ou documentos. |
-| `PUT` | `/usuarios/:id` | Sim, só a própria conta | Atualiza `nome`, `email` e `telefone` (opcional, com DDD). Para trocar a senha, envie também `senhaAtual` e `novaSenha`. Devolve a conta atualizada. |
+| `PUT` | `/usuarios/:id` | Sim, só a própria conta | Atualiza `nome` (do responsável), `email` e `telefone` (opcional, com DDD). Para trocar a senha, envie também `senhaAtual` e `novaSenha`. Devolve a conta atualizada, no mesmo formato do `/auth/eu`. |
 | `DELETE` | `/usuarios/:id` | Sim, só a própria conta | Remove a conta e, em cascata, o perfil, os posts, as curtidas e os comentários dela. |
+| `GET` | `/franquias` | Sim | Lista as franquias da vitrine: as empresas cadastradas pelos franqueadores, das mais recentes para as mais antigas. Cada uma traz `id`, `nome` (razão social), `segmento`, `cidade`, `estado` e `franqueadorId`, mais `investimentoMinimo`, `investimentoMaximo`, `paybackMeses` e `foto` (endereço da primeira foto), que vêm `null` até o franqueador preencher os dados do investidor. |
+| `GET` | `/franquias/:franqueadorId/dados-investidor` | Sim | Dados e fotos que uma franquia mostra aos investidores (mesmo formato de "Dados do investidor", sem `faltando` e `completo`). É o que a janela de detalhes da franquia exibe. |
+| `GET` | `/franquias/minha/dados-investidor` | Sim, só `franqueador` | Dados que a franquia mostra aos investidores (veja abaixo). Sem nada salvo, devolve os campos vazios. |
+| `PUT` | `/franquias/minha/dados-investidor` | Sim, só `franqueador` | Grava os dados e as fotos. Pode ser salvo pela metade. Devolve o mesmo formato do `GET`. |
+| `GET` | `/franquias/fotos/:id` | Não | Devolve o arquivo de uma foto da franquia, para usar no `<img src>`. |
 | `GET` | `/posts` | Sim | Lista os 50 posts mais recentes do Feed. |
 | `POST` | `/posts` | Sim, só `franqueador` e `franqueado` | Publica um post (veja abaixo). |
 | `GET` | `/posts/meus` | Sim | Lista todos os posts do usuário logado, no mesmo formato do Feed (aba "Minhas publicações"). |
@@ -171,17 +179,42 @@ Todos os endpoints ficam sob `http://localhost:3001/api`.
 | `GET` | `/posts/:id/comentarios` | Sim | Lista os comentários do post, do mais antigo para o mais novo. |
 | `POST` | `/posts/:id/comentarios` | Sim | Comenta no post: `{ "texto": "..." }`, até 1000 caracteres. |
 
+### Nome de exibição
+
+Em todo lugar onde o sistema mostra um usuário (login, Feed, comentários, perfil público e lista de usuários), o campo `nome` traz o nome de exibição: a **razão social** da empresa para o franqueador, o **nome da unidade** para o franqueado e o nome da pessoa para o investidor. Franqueadores cadastrados antes do cadastro com empresa não têm razão social e continuam aparecendo pelo nome. O nome do responsável fica em `usuarios.nome` e só aparece na própria conta (`/auth/eu`). A regra fica em `backend/src/repositories/nomeDeExibicao.js`.
+
 ### O que o cadastro espera
 
-Todo cadastro envia `tipo`, `nome`, `email` e `senha` (mínimo de 8 caracteres). Cada perfil acrescenta os campos do próprio formulário:
+O `POST /auth/cadastro` recebe `tipo`, `nome`, `email` e `senha` (mínimo de 8 caracteres). Cada perfil acrescenta os campos do próprio formulário:
 
 | `tipo` | Campos a mais | Onde fica gravado |
 |---|---|---|
-| `franqueador` | `sobrenome`, `idade` (18+), `cpf`, `cep`, `rua`, `numero`, `complemento` (opcional), `bairro`, `cidade`, `estado` (sigla) | `usuarios` + `franqueadores` |
 | `franqueado` | `nomeUnidade` | `usuarios` + `franqueados` |
 | `investidor` | nenhum | só `usuarios` |
 
 As regras ficam em `backend/src/services/auth.service.js` e as gravações, em `backend/src/repositories/usuario.repository.js`. Para pedir um campo novo no cadastro, mude os dois arquivos e crie uma migration para a coluna.
+
+O `POST /auth/cadastro/franqueador` recebe as três etapas da tela "Criar conta" do franqueador:
+
+| Parte | Campos | Onde fica gravado |
+|---|---|---|
+| `empresa` | `cnpj` (válido e único), `razaoSocial`, `segmento` (Alimentação, Pets, Beleza, Saúde ou Educação) | `empresas` |
+| `endereco` | `cep`, `rua`, `numero`, `complemento` (opcional), `bairro`, `cidade`, `estado` (sigla) | `enderecos_empresa` |
+| `responsavel` | `nome`, `sobrenome`, `dataNascimento` (`AAAA-MM-DD`, 18 anos ou mais), `cpf`, `telefone` (opcional, com DDD), `email` (único, vira o login), `senha` (mínimo de 8) | `usuarios` + `franqueadores` |
+
+CNPJ, CEP, CPF e telefone podem vir com ou sem máscara: a API tira a máscara antes de validar e grava só os dígitos. Os erros de validação trazem também o campo, por exemplo `{ "erro": "CNPJ já cadastrado", "campo": "cnpj" }`, para a tela abrir a etapa certa. As regras ficam em `backend/src/services/franqueador.service.js` e as gravações, em `backend/src/repositories/franqueador.repository.js`.
+
+### Dados do investidor
+
+O `PUT /franquias/minha/dados-investidor` recebe os campos abaixo (todos opcionais, vazio vira `null`) e `fotos`. Os campos marcados com * e pelo menos uma foto são obrigatórios para o perfil ficar completo; é isso que apaga o "!" vermelho da tela.
+
+- Investimento: `investimentoMinimo`*, `investimentoMaximo`*, `taxaFranquia`*, `royalties`* (%), `taxaMarketing` (%), `capitalGiro`, `custoInstalacao`.
+- Retorno: `faturamentoMedio`*, `paybackMeses`*, `margemLucro` (%), `ticketMedio`.
+- Rede: `unidadesProprias`*, `unidadesFranqueadas`*, `anoFundacao`.
+- Sobre a franquia: `areaMinima` (m²), `prazoContrato` (anos), `perfilFranqueado` (até 500 caracteres), `suporte` (até 1000).
+- `fotos`: até 5, mesmas regras dos posts (2 MB cada, o front reduz antes de enviar). Cada item é o endereço de uma foto que já estava salva (`/franquias/fotos/7`) ou uma data URL nova; quem não estiver na lista é apagada. Sem o campo, as fotos ficam como estão.
+
+A resposta traz os mesmos campos, `fotos` com os endereços, `faltando` (campos obrigatórios ainda vazios, com `"fotos"` quando não há foto) e `completo`. Erros de campo vêm como `{ "erro": "...", "campo": "royalties" }`. Os dados ficam nas tabelas `dados_investidor` e `franquia_fotos`.
 
 ### Posts do Feed
 
@@ -208,7 +241,7 @@ Nas rotas autenticadas, envie o token no cabeçalho `Authorization: Bearer <toke
 
 Cada pull request e cada push na `main` rodam o workflow `.github/workflows/ci.yml` no GitHub Actions:
 
-- **Backend:** instala as dependências, verifica o código e roda `npm run migrate` num MySQL vazio criado só para o teste, conferindo que as tabelas `usuarios`, `franqueadores`, `franqueados`, `posts`, `post_imagens`, `post_curtidas` e `post_comentarios` existem no final.
+- **Backend:** instala as dependências, verifica o código e roda `npm run migrate` num MySQL vazio criado só para o teste, conferindo que as tabelas `usuarios`, `franqueadores`, `empresas`, `enderecos_empresa`, `franqueados`, `posts`, `post_imagens`, `post_curtidas`, `post_comentarios`, `dados_investidor` e `franquia_fotos` existem no final.
 - **Frontend:** instala as dependências, roda os testes e gera o build de produção.
 
 O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o resultado aparece no pull request e na aba **Actions** do repositório.
@@ -245,11 +278,12 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/App.js`: componente raiz e rotas.
 - `src/components/Home/`: Tela-Inicial (escolha de perfil) e Esqueci-Senha, cada uma com seu CSS. A pasta `Login/` não é mais usada como tela; o `Login.css` dela ainda é importado pelo Esqueci-Senha.
 - `src/pages/Login.jsx` e `src/pages/Cadastro.jsx`: telas de Entrar e Criar conta de todos os perfis. O perfil vem na URL (`/login?perfil=franqueador`, `franqueado` ou `investidor`) e é lido por `src/hooks/usePerfil.js` a partir de `src/utils/perfis.js`.
+- `src/pages/CadastroFranqueador.jsx`: Criar conta do franqueador, em 3 etapas (empresa, endereço, responsável e acesso), aberta pelo `Cadastro.jsx`. O indicador de etapas é o `src/components/IndicadorEtapas.jsx`; estilos em `src/styles/CadastroFranqueador.css` e `IndicadorEtapas.css`.
 - `src/layouts/AuthLayout.jsx`: layout das telas de Entrar e Criar conta. Os estilos ficam em `src/styles/global.css`, com todas as regras dentro de `.split` para não afetar as outras telas.
 - `src/components/PainelMarca.jsx`: painel da direita (imagem, logo e frase) usado em todas as telas de entrada: tela inicial, Entrar, Criar conta, solicitação do franqueado e Esqueci a senha. Os estilos ficam no `Home.css` da Tela-Inicial.
 - `src/components/CampoTexto.jsx` e `CamposEndereco.jsx`: campos dos formulários de Entrar e Criar conta. O endereço é preenchido pelo CEP (`src/services/cep.js`, ViaCEP).
 - `src/services/auth.js`: `login()` e `cadastrar()`, que usam a `requisicao()` de `api.js`.
-- `src/utils/validacao.js`, `validacaoFranquia.js` e `mascaras.js`: validação e máscaras (CPF, CNPJ, CEP) dos formulários.
+- `src/utils/validacao.js`, `validacaoFranquia.js` e `mascaras.js`: validação e máscaras (CPF, CNPJ, CEP, telefone) dos formulários.
 - `src/components/Assets/`: imagens usadas nas telas de entrada.
 - `src/components/AppHeader.jsx`, `BannerCafe.jsx`, `Icone.jsx`: componentes compartilhados das telas pós-login.
 - `src/pages/Feed.jsx`: tela inicial depois do login. Lista os posts e, para franqueadores e franqueados, mostra o `NovoPost`.
@@ -260,8 +294,10 @@ O CI não usa o banco do Aiven nem precisa de nenhum `.env`. Se um job falhar, o
 - `src/components/JanelaConfirmacao.jsx`: janela de confirmação usada no lugar do `window.confirm` (excluir conta, excluir publicação). Estilos em `src/styles/JanelaConfirmacao.css`.
 - `src/components/DetalhesFranquia.jsx`: janela com os dados de uma franquia, aberta pela busca do cabeçalho (`AppHeader`) e pelo "Ver detalhes" do `CardFranquia`, sem sair da tela atual.
 - `src/services/posts.js`: chamadas da API de posts, curtidas e comentários.
+- `src/services/franquias.js` e `src/hooks/useFranquias.js`: busca as franquias cadastradas (`GET /franquias`), um pedido só por carregamento do app, compartilhado por Franquias, Salvas, a busca do cabeçalho e o bloco "Novas franquias" do Feed. As marcas de `src/data/franquias.js` só aparecem no modo simulado.
+- `src/services/investidor.js`, `src/hooks/useDadosPendentes.js` e `src/components/Configuracoes/SecaoDadosInvestidor.jsx`: aba "Dados do investidor" das Configurações (só franqueador): formulário financeiro e até 5 fotos. O hook decide o "!" vermelho no avatar do cabeçalho e no item do menu enquanto faltar algum campo obrigatório.
 - `src/services/usuarios.js`: busca, atualiza e exclui a conta logada (tela de Configurações) e mantém a sessão do navegador em dia.
-- `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed). `SecaoConta.jsx` cuida dos dados de acesso e `SecaoPublicacoes.jsx` da aba "Minhas publicações" (editar a legenda ou excluir os próprios posts), que só aparece para franqueador e franqueado.
+- `src/components/Configuracoes/`: tela de configurações da conta, aberta em `/perfil` (pelo "Eu" do cabeçalho e pelo avatar do Feed). `SecaoConta.jsx` cuida dos dados de acesso e, para o franqueador, mostra em `DadosEmpresa.jsx` a empresa e o endereço do cadastro (só leitura); `SecaoPublicacoes.jsx` da aba "Minhas publicações" (editar a legenda ou excluir os próprios posts), que só aparece para franqueador e franqueado.
 - `src/pages/EmConstrucao.jsx`: tela provisória dos links que ainda não têm página, e da página não encontrada.
 - `src/services/api.js`: `requisicao()` faz o `fetch`, envia JSON e o token. Também guarda e apaga a sessão no `localStorage`.
 - `src/services/api_simulada.js`: respostas falsas usadas quando `REACT_APP_SIMULAR_API=true`.

@@ -36,7 +36,7 @@ export function cpfValido(valor) {
   return n === base + d1 + d2;
 }
 
-function validarEndereco(v) {
+export function validarEndereco(v) {
   const e = {};
   if (somenteDigitos(v.cep).length !== 8) e.cep = "Informe um CEP válido.";
   if (!v.rua.trim()) e.rua = "Informe a rua.";
@@ -55,22 +55,44 @@ function validarAcesso(v) {
   return e;
 }
 
-export function validarFranquia(v) {
-  const e = { ...validarAcesso(v), ...validarEndereco(v) };
-  if (!cnpjValido(v.cnpj)) e.cnpj = "Informe um CNPJ válido.";
-  if (!v.nomeFantasia.trim()) e.nomeFantasia = "Informe o nome fantasia.";
-  if (!v.dataFundacao) e.dataFundacao = "Informe a data de fundação.";
-  else if (new Date(v.dataFundacao) > new Date()) e.dataFundacao = "A data não pode ser futura.";
+// Idade completa hoje para uma data "AAAA-MM-DD" (formato do <input type="date">),
+// ou null se a data não existir ou estiver no futuro. A API faz a mesma conta.
+export function idadeEm(data) {
+  const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(data || "");
+  if (!partes) return null;
+  const [ano, mes, dia] = partes.slice(1).map(Number);
+  const nascimento = new Date(ano, mes - 1, dia);
+  if (nascimento.getMonth() !== mes - 1 || nascimento.getDate() !== dia) return null;
+
+  const hoje = new Date();
+  if (nascimento > hoje) return null;
+  const jaFezAniversario = hoje.getMonth() + 1 > mes || (hoje.getMonth() + 1 === mes && hoje.getDate() >= dia);
+  return hoje.getFullYear() - ano - (jaFezAniversario ? 0 : 1);
+}
+
+// Etapa 1 do cadastro do franqueador
+export function validarEmpresa(v) {
+  const e = {};
+  if (!somenteDigitos(v.cnpj)) e.cnpj = "Informe o CNPJ.";
+  else if (!cnpjValido(v.cnpj)) e.cnpj = "Informe um CNPJ válido.";
+  if (!v.razaoSocial.trim()) e.razaoSocial = "Informe a razão social.";
+  if (!v.segmento) e.segmento = "Escolha um segmento.";
   return e;
 }
 
+// Etapa 3 do cadastro do franqueador. A etapa 2 usa validarEndereco.
 export function validarResponsavel(v) {
-  const e = { ...validarAcesso(v), ...validarEndereco(v) };
-  const idade = Number(v.idade);
+  const e = {};
+  const idade = idadeEm(v.dataNascimento);
+  const telefone = somenteDigitos(v.telefone).length;
   if (!v.nome.trim()) e.nome = "Informe o nome.";
   if (!v.sobrenome.trim()) e.sobrenome = "Informe o sobrenome.";
-  if (!idade || idade < 18 || idade > 120) e.idade = "Informe uma idade válida (18+).";
+  if (!v.dataNascimento) e.dataNascimento = "Informe a data de nascimento.";
+  else if (idade === null || idade > 120) e.dataNascimento = "Informe uma data válida.";
+  else if (idade < 18) e.dataNascimento = "O responsável precisa ter 18 anos ou mais.";
   if (!cpfValido(v.cpf)) e.cpf = "Informe um CPF válido.";
+  if (telefone && telefone !== 10 && telefone !== 11) e.telefone = "Informe o telefone com DDD.";
+  Object.assign(e, validarAcesso(v));
   if (!v.termos) e.termos = "É preciso aceitar os termos para continuar.";
   return e;
 }

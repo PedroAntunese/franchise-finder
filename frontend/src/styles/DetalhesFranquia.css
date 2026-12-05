@@ -10,8 +10,9 @@
 }
 
 .df-janela {
+  position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 640px;
   max-height: 100%;
   overflow-y: auto;
   border-radius: 18px;
@@ -41,7 +42,8 @@
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.45);
   color: #ffffff;
   font-size: 24px;
   line-height: 1;
@@ -49,11 +51,34 @@
 }
 
 .df-fechar:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.65);
+}
+
+/* Com fotos: dados à esquerda, galeria ao lado. A galeria fica à vista enquanto os dados rolam. */
+.df-janela.com-fotos {
+  max-width: 1140px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.df-galeria {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding: 24px 24px 24px 0;
+}
+
+.df-foto-principal {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--fq-fundo);
 }
 
 .df-corpo {
-  padding: 20px 22px 22px;
+  padding: 28px 30px 30px;
 }
 
 .df-titulo {
@@ -67,16 +92,7 @@
 .df-titulo h2 {
   margin: 0;
   color: var(--fq-azul-escuro);
-  font-size: 22px;
-}
-
-.df-compat {
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: #e3f5e6;
-  color: #1c6b2c;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 26px;
 }
 
 .df-dados {
@@ -101,6 +117,54 @@
   margin: 4px 0 0;
   font-size: 15px;
   font-weight: 700;
+}
+
+/* miniaturas das fotos: clicar troca a foto da capa */
+.df-fotos {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.df-fotos button {
+  display: block;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+
+.df-fotos button.ativa {
+  border-color: var(--fq-azul);
+}
+
+.df-fotos img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.df-texto {
+  margin: 0 0 16px;
+}
+
+.df-texto h3 {
+  margin: 0 0 4px;
+  color: var(--fq-azul-escuro);
+  font-size: 14px;
+}
+
+.df-texto p {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .df-salvar {
@@ -145,5 +209,21 @@
     max-height: 90%;
     border-radius: 18px 18px 0 0;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* No celular não há espaço lado a lado: a galeria vai para cima dos dados. */
+  .df-janela.com-fotos {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .df-galeria {
+    position: static;
+    order: -1;
+    padding: 16px 16px 0;
+  }
+
+  .df-corpo {
+    padding: 20px 18px 22px;
   }
 }

@@ -1,0 +1,12 @@
+.split .etapas{display:flex;align-items:center;list-style:none;padding:0;margin:0 0 28px}
+.split .etapas li{display:flex;align-items:center;flex:1}
+.split .etapas li:last-child{flex:none}
+/* Linha entre as esferas: fica azul depois de uma etapa concluída. */
+.split .etapas li:not(:last-child)::after{content:"";flex:1;height:2px;margin:0 12px;background:var(--borda)}
+.split .etapas li.concluida:not(:last-child)::after{background:#0b3b8f}
+
+.split .etapa-esfera{width:38px;height:38px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid transparent;font:700 .95rem var(--fonte-titulo);transition:background .15s,box-shadow .15s}
+.split .etapa-esfera.pendente{background:#e6eaf1;color:#7d879b;cursor:not-allowed}
+.split .etapa-esfera.atual{background:#fff;color:var(--azul-600);border-color:var(--azul-600);box-shadow:0 0 0 4px #d6e4fc;cursor:default}
+.split .etapa-esfera.concluida{background:#0b3b8f;color:#fff;cursor:pointer}
+.split .etapa-esfera.concluida:hover{background:#082d6d;box-shadow:0 0 0 4px var(--azul-100)}

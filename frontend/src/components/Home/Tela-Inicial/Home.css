@@ -281,6 +281,10 @@
     border-radius: 15px;
 
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+    /* O texto dos perfis passa da altura de telas pequenas. */
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
 }
 
 
@@ -321,6 +325,21 @@
     font-size: 14px;
     line-height: 1.5;
     margin: 0;
+}
+
+.perfil-explicacao .perfil-exemplo {
+    font-style: italic;
+    color: #6b7280;
+}
+
+.perfil-explicacao .perfil-acesso {
+    margin-top: 6px;
+    color: #0b2a6b;
+    font-weight: 600;
+}
+
+.perfil-explicacao:last-child {
+    margin-bottom: 0;
 }
 
 
